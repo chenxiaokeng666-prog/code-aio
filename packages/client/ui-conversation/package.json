@@ -1,0 +1,113 @@
+{
+  "name": "@code-aio/code-aio-client-ui-conversation",
+  "description": "Target-neutral Conversation assembly, shell, composer, queue, and view navigation",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/client/ui-conversation"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-session-controller",
+        "@code-aio/code-aio-api-workspace-controller",
+        "@code-aio/code-aio-client-file-upload",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-layout",
+        "@code-aio/code-aio-client-ui-renderer",
+        "@code-aio/code-aio-client-ui-session",
+        "@code-aio/code-aio-client-ui-settings",
+        "@code-aio/code-aio-client-ui-workspace",
+        "@code-aio/code-aio-client-ui-context-menu"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-controller": "workspace:*",
+    "@code-aio/code-aio-attachment": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-file-upload": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-dockkit": "workspace:*",
+    "@code-aio/code-aio-client-ui-layout": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-workspace": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-commands": "workspace:*",
+    "@code-aio/code-aio-goal": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-llm-retry": "workspace:*",
+    "@code-aio/code-aio-plan-mode": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/code-aio-token-meter": "workspace:*",
+    "@code-aio/code-aio-tool-todo": "workspace:*",
+    "@code-aio/code-aio-util-crypto": "workspace:*",
+    "@code-aio/code-aio-workspace": "workspace:*",
+    "@code-aio/code-aio-file-reference": "workspace:*",
+    "@code-aio/code-aio-util-workspace-path": "workspace:*",
+    "react": "^18.2.0",
+    "@lexical/headless": "^0.49.0",
+    "react-dom": "^18.2.0",
+    "lexical": "^0.49.0",
+    "clsx": "^2.0.0",
+    "@lexical/utils": "^0.49.0",
+    "@lexical/text": "^0.49.0",
+    "@lexical/plain-text": "^0.49.0",
+    "@lexical/history": "^0.49.0",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-settings": "workspace:*",
+    "@code-aio/code-aio-client-shortcuts": "workspace:*",
+    "@code-aio/code-aio-client-product-analytics": "workspace:*",
+    "@code-aio/code-aio-message-quotes": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "zod": "4.6.6",
+    "@code-aio/code-aio-client-ui-context-menu": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

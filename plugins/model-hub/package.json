@@ -1,0 +1,18 @@
+{
+  "name": "@code-aio/code-aio-model-hub",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Find, download and start local models from Code AIO's model catalog.",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "codeAio": {
+    "client": {
+      "platform": "web",
+      "inject": ["@code-aio/code-aio-client-ui-primitives"]
+    }
+  }
+}

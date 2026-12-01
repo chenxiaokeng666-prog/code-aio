@@ -1,0 +1,36 @@
+{
+  "name": "@code-aio/code-aio-office-templates",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "description": "Word and Excel template gallery, template-driven Office tools and business writing skills.",
+  "type": "module",
+  "files": ["index.js", "office-modes.js", "prepare-resources.mjs", "client.js", "lib", "business-skills", "sources", "cordis.patch.yml", "LICENSE"],
+  "peerDependencies": {
+    "@code-aio/code-aio-skill": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-skill-office": "workspace:*",
+    "@code-aio/code-aio-tool-workspace-dependencies": "workspace:*"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./modes": "./office-modes.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "codeAio": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@code-aio/code-aio-client-connection",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-conversation"
+      ]
+    }
+  },
+  "license": "MIT"
+}

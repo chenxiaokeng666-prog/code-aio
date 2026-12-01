@@ -1,0 +1,21 @@
+- insert:
+    - id: worktree
+      name: '@code-aio/code-aio-experimental-worktree'
+    - id: tool-worktree
+      name: '@code-aio/code-aio-experimental-tool-worktree'
+    - id: forge
+      name: '@code-aio/code-aio-experimental-forge'
+    - id: forge-github
+      name: '@code-aio/code-aio-experimental-forge-github'
+    - id: forge-session
+      name: '@code-aio/code-aio-experimental-forge-session'
+    - id: optional-forge-panel
+      name: cordis:group
+      group: true
+      isolate:
+        worktrees: true
+      config:
+        - id: forge-worktree
+          name: '@code-aio/code-aio-experimental-worktree'
+        - id: forge-panel
+          name: '@code-aio/code-aio-experimental-client-ui-forge'

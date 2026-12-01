@@ -1,0 +1,37 @@
+# The summary output cap inherits the 1,800-token headroom. A 1,000-token
+# request output reservation lowers the proactive trigger to 6,600 tokens.
+
+- id: agent-instructions
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- id: compaction-basic
+  name: '@code-aio/code-aio-compaction-basic'
+  config:
+    thresholdRatio: 0.8
+    headroomTokens: 1800
+    retainTokens: 20
+
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+                contextWindow: 9400
+                defaultMaxTokens: 1000
+    - id: compaction-working-directory
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/compaction-working-directory.ts'
+
+# Fixed-budget compaction scenario: keep the recorded tool set, whose token counts the thresholds were tuned to.
+- id: tool-fs
+  config:
+    applyPatch: false

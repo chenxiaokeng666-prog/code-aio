@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Control del escritorio",
+    "description": "Inspecciona ventanas nativas y aprueba acciones y capturas."
+  },
+  "approval": {
+    "action": "¿Permitir que Code AIO realice esta acción de escritorio una sola vez?",
+    "screenshot": "¿Permitir que Code AIO capture esta ventana una sola vez?"
+  }
+}

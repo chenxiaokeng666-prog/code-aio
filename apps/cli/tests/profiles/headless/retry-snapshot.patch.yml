@@ -1,0 +1,29 @@
+# Deterministic provider-retry patch over the shipped headless profile.
+- id: headless-startup
+  disabled: true
+
+- id: headless-runner
+  disabled: true
+
+- id: agent-loop
+  config:
+    agents:
+      - id: main
+        provider: tokamak-official
+        model: tokamak-1-preview
+        cwd: !!js process.cwd()
+
+- id: session-persistence-jsonl
+  config:
+    root: './.sessions'
+    compression: none
+
+- insert:
+    - id: retry-snapshot-backend
+      name: './tests/fixtures/retry-snapshot-backend.mjs'
+
+- id: sandbox-policy
+  inject: []
+  config:
+    mode: !!js process.env.CODE_AIO_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()

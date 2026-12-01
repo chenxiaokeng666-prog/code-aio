@@ -1,0 +1,54 @@
+{
+  "name": "@code-aio/code-aio-host-open-in-app",
+  "description": "Host half of open-in-app: resolved application catalog, icons, and the launch endpoint as three webServer routes",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/host/open-in-app"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./shared": {
+      "types": "./lib/types/shared.d.ts",
+      "default": "./lib/types/shared.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/code-aio-launch-environment": "workspace:*",
+    "@code-aio/code-aio-native-command": "workspace:*",
+    "@code-aio/code-aio-subprocess": "workspace:*",
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-host-webserver": "workspace:*"
+  }
+}

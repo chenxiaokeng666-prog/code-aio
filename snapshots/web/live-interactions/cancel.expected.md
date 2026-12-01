@@ -1,0 +1,25 @@
+- banner:
+  - navigation "Session hierarchy": Reply with a one-sentence description
+  - text: Standard mode
+  - button "More actions"
+  - button "Open right sidebar"
+  - tablist:
+    - tab "Chat" [selected]
+    - tab "Trajectory"
+  - button "More conversation views"
+- text: Reply with a one-sentence description of event sourcing, then stop. {{clock}}
+- button "Copy"
+- status: Stopped
+- button "Stopped" [disabled] [expanded]
+- button "Injected context"
+- paragraph: partial
+- text: Stopped
+- button "Copy"
+- button "Branch into a new conversation"
+- text: {{clock}}
+- textbox "Message or run a task, / commands, @ files or sessions"
+- button "Add files or run commands"
+- 'button "Access mode, current: Project Write"': Project Write
+- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Send message" [disabled]
+- button "1 turns 1 steps"

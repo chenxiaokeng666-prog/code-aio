@@ -1,0 +1,53 @@
+{
+  "name": "@code-aio/code-aio-session-persistence-jsonl",
+  "description": "JSONL durable session persistence backend for Code AIO",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/session/session-persistence-jsonl"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/worker.cjs",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session-format": "workspace:*",
+    "@code-aio/code-aio-session-format-catalog": "workspace:*",
+    "@code-aio/code-aio-session-format-v3-to-v4": "workspace:*",
+    "@code-aio/node-addon-system": "workspace:~",
+    "@code-aio/schemastery": "workspace:~",
+    "koffi": "3.1.1",
+    "p-limit": "7.3.3"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-format-v0-to-v1": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/cordis": "workspace:~"
+  }
+}

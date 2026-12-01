@@ -1,0 +1,70 @@
+# Minimal live counterpart for the apply-patch snapshot composition.
+- id: subprocess
+  name: '@code-aio/code-aio-subprocess-local'
+
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-1-pro
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: !!js 'process.env.CODE_AIO_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@code-aio/code-aio-agent-instructions'
+  disabled: true
+
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+  config:
+    personaPrefix: You are a concise snapshot agent.
+
+- id: tool-jobs
+  name: '@code-aio/code-aio-tool-jobs'
+  disabled: true
+
+- id: goal
+  name: '@code-aio/code-aio-goal'
+  disabled: true
+
+- id: goal-round-driver
+  name: '@code-aio/code-aio-goal-round-driver'
+  disabled: true
+
+- id: command-goal
+  name: '@code-aio/code-aio-command-goal'
+  disabled: true
+
+- id: tool-goal
+  name: '@code-aio/code-aio-tool-goal'
+  disabled: true
+
+- id: skill
+  name: '@code-aio/code-aio-skill'
+  disabled: true
+
+- id: skill-filesystem
+  name: '@code-aio/code-aio-skill-filesystem'
+  disabled: true
+
+- id: tool-skill
+  name: '@code-aio/code-aio-tool-skill'
+  disabled: true
+
+- id: tool-fs
+
+- id: spill-local
+  name: '@code-aio/code-aio-spill-local'
+  config:
+    root: !!js process.env.CODE_AIO_SNAPSHOT_SPILL_ROOT ?? './.spill'
+
+- insert:
+    - id: snapshot-spill-locators
+      name: ../../../scripts/snapshot-spill-locators.ts
+      config:
+        root: !!js process.env.CODE_AIO_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.CODE_AIO_SNAPSHOT_SPILL_LOCATOR_ROOT

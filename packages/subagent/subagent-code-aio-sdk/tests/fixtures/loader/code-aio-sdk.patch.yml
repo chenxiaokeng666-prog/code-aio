@@ -1,0 +1,63 @@
+# Test-only SDK provider patch over the shipped headless profile. The child
+# is a complete sdk profile; the parent omits `cwd` to exercise inheritance.
+- id: headless-startup
+  disabled: true
+
+- id: headless-runner
+  disabled: true
+
+- id: agent-loop
+  config:
+    agents:
+      - id: main
+        provider: mock
+        model: mock-delegate
+        cwd: !!js process.cwd()
+
+- id: session-persistence-jsonl
+  config:
+    root: './.sessions'
+    compression: none
+
+- id: tool-subagent
+  disabled: true
+
+- insert:
+    - id: mock-llm
+      name: './mock-delegating-llm.ts'
+
+    - id: subagent-model-selection-settings
+      name: '@code-aio/code-aio-tool-subagent/model-selection-settings'
+      config:
+        enabled: true
+        allowedModels:
+          - provider: mock
+            model: mock-routed
+
+    - id: test-tool-subagent
+      name: './scoped-tool-subagent.ts'
+      config:
+        provider: code-aio-sdk
+        toolName: subagent
+        agentOptions:
+          maxTokens: 777
+        maxDepth: 'provider-managed'
+
+    # providerName is omitted to exercise the shipped `code-aio-sdk` default.
+    - id: subagent-code-aio-sdk
+      name: '@code-aio/code-aio-subagent-code-aio-sdk'
+      config:
+        profile: sdk
+        patches: !!js JSON.parse(process.env.CODE_AIO_TEST_CHILD_PATCHES ?? '[]')
+        codeAioHome: !!js process.env.CODE_AIO_TEST_CHILD_HOME
+        provider: mock
+        model: mock-routed
+        env:
+          CODE_AIO_TELEMETRY_DISABLED: '1'
+          CODE_AIO_TEST_CHILD_FAILURE: !!js String(process.env.CODE_AIO_TEST_CHILD_FAILURE ?? '')
+
+- id: sandbox-policy
+  inject: []
+  config:
+    mode: !!js process.env.CODE_AIO_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()

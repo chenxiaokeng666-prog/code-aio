@@ -1,0 +1,85 @@
+{
+  "name": "@code-aio/code-aio-api-gateway",
+  "description": "Typert Remote Host dispatcher and Client API endpoint",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/api/gateway"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "node": "./lib/client.node.js",
+      "browser": "./lib/client.browser.js",
+      "default": "./lib/client.browser.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./stream-protocol": {
+      "types": "./lib/types/stream-protocol.d.ts",
+      "default": "./lib/types/stream-protocol.js"
+    },
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-typert-registry",
+        "@code-aio/code-aio-client-connection"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.browser.js",
+    "lib/client.node.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/code-aio-deque": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "ws": "^8.21.3",
+    "@code-aio/code-aio-typert-protocol": "workspace:*"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-api-remote-access": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-cmdline": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*",
+    "@code-aio/code-aio-remote-mock": "workspace:*",
+    "@code-aio/code-aio-typert-registry": "workspace:*",
+    "@code-aio/code-aio-util-crypto": "workspace:*",
+    "@types/ws": "^8.18.1",
+    "@code-aio/cordis": "workspace:~",
+    "zod": "4.6.6"
+  }
+}

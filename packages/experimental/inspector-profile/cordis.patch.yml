@@ -1,0 +1,10 @@
+- insert:
+    - id: experimental-inspector
+      name: '@code-aio/code-aio-experimental-inspector'
+      disabled: false
+      config:
+        captureFetch: true
+    - id: session-inspector
+      name: '@code-aio/code-aio-experimental-session-inspector'
+    - id: client-ui-stats
+      name: '@code-aio/code-aio-experimental-client-ui-stats'

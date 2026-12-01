@@ -1,0 +1,84 @@
+{
+  "name": "@code-aio/code-aio-agent-team",
+  "description": "Shared task DAG and change waits for subagent trees",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/team/agent-team"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    }
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-agent-loop": "workspace:*",
+    "@code-aio/code-aio-agent-loop-testkit": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/code-aio-session-persistence-jsonl": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-session-query": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-subagent-fork-in-process": "workspace:*",
+    "@code-aio/code-aio-subagent-spawn-in-process": "workspace:*",
+    "@code-aio/code-aio-commands": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@code-aio/code-aio-session-persistence",
+  "description": "Abstract durable session persistence seam (ctx.sessionPersistence) for Code AIO",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/session/session-persistence"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-util-values": "workspace:*"
+  }
+}

@@ -1,0 +1,39 @@
+# Minimal tool-pwsh composition: real app boot path, real pwsh executor, real
+# foreground + background tool calls; driven by the package's loader.spec.ts.
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+
+- id: fs
+  name: '@code-aio/code-aio-fs-local'
+
+- id: session-projections
+  name: '@code-aio/code-aio-session-projection'
+
+- id: working-directory
+  name: '@code-aio/code-aio-working-directory'
+
+- id: tools
+  name: '@code-aio/code-aio-tools'
+
+- id: tool-executor-native
+  name: '@code-aio/code-aio-tool-executor-native'
+
+- id: subprocess
+  name: '@code-aio/code-aio-subprocess-local'
+
+- id: bash
+  name: '@code-aio/code-aio-pwsh-local'
+  config:
+    graceMs: 200
+
+- id: shell-env
+  name: '@code-aio/code-aio-shell-env'
+
+- id: tasks
+  name: '@code-aio/code-aio-jobs-local'
+
+- id: tool-jobs
+  name: '@code-aio/code-aio-tool-jobs'
+
+- id: tool-pwsh
+  name: '@code-aio/code-aio-tool-pwsh'

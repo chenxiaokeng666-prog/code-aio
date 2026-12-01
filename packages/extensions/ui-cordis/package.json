@@ -1,0 +1,74 @@
+{
+  "name": "@code-aio/code-aio-client-ui-cordis",
+  "description": "Cordis dynamic-plugin definition card: the keyed cordis_define tool row with its run/stop switch",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/extensions/ui-cordis"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-client-connection",
+        "@code-aio/code-aio-cordis-client-runner",
+        "@code-aio/code-aio-api-remotes",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-renderer",
+        "@code-aio/code-aio-client-ui-session",
+        "@code-aio/code-aio-client-ui-tool",
+        "@code-aio/code-aio-client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-cordis-client-runner": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-client-ui-tool": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "react": "^18.2.0"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

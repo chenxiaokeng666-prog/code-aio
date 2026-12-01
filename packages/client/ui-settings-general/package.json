@@ -1,0 +1,88 @@
+{
+  "name": "@code-aio/code-aio-client-ui-settings-general",
+  "description": "Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/client/ui-settings-general"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-client-ui-settings",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-connection",
+        "@code-aio/code-aio-api-remotes",
+        "@code-aio/code-aio-client-ui-sidebar",
+        "@code-aio/code-aio-client-shortcuts",
+        "@code-aio/code-aio-client-modules",
+        "@code-aio/code-aio-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-api-remote-access": "workspace:*",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-modules": "workspace:*",
+    "@code-aio/code-aio-client-product-analytics": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-layout": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-remote-mock": "workspace:*",
+    "clsx": "^2.0.0",
+    "react": "^18.2.0",
+    "@code-aio/code-aio-settings": "workspace:*",
+    "react-dom": "^18.2.0",
+    "@code-aio/code-aio-client-shortcuts": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

@@ -1,0 +1,14 @@
+- dialog "Submit review":
+  - heading "Submit review" [level=2]
+  - button "Close"
+  - text: Pending comments (1)
+  - textbox "Review summary…": 需要补充边界检查
+  - status: Enter a review summary to request changes.
+  - radio "Comment"
+  - text: Comment
+  - radio "Approve"
+  - text: Approve
+  - radio "Request changes" [checked]
+  - text: Request changes
+  - button "Cancel"
+  - button "Submit review"

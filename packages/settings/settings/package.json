@@ -1,0 +1,60 @@
+{
+  "name": "@code-aio/code-aio-settings",
+  "description": "Abstract user-settings seam (ctx.settings) for Code AIO",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/settings/settings"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "@code-aio/cordis-plugin-timer": "workspace:~",
+    "@code-aio/code-aio-app-boot": "workspace:*",
+    "@code-aio/code-aio-hmr": "workspace:*",
+    "@code-aio/code-aio-agent-default-model": "workspace:*",
+    "yaml": "^2.8.1"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/code-aio-config-editor": "workspace:*",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/cosmokit": "workspace:~",
+    "yaml": "^2.8.1"
+  }
+}

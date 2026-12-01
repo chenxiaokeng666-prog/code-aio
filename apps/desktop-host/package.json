@@ -1,0 +1,45 @@
+{
+  "name": "@code-aio/code-aio-desktop-host",
+  "description": "Private Node-mode host process for the Electron desktop application",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "lib/cli.js"
+  ],
+  "dependencies": {
+    "koffi": "3.1.1",
+    "@deepseek-ai/libreoffice-kit": "^0.1.5",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio": "workspace:*",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-app-boot": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*",
+    "@code-aio/code-aio-home-paths": "workspace:*",
+    "@code-aio/code-aio-jobs": "workspace:*",
+    "@code-aio/code-aio-schedule": "workspace:*",
+    "@code-aio/code-aio-tool-workspace-dependencies": "workspace:*",
+    "@code-aio/code-aio-skill-office": "workspace:*",
+    "@code-aio/code-aio-tokamak-account": "workspace:*",
+    "@code-aio/code-aio-workspace": "workspace:*",
+    "@code-aio/code-aio-plugin-manager": "workspace:*",
+    "@code-aio/code-aio-desktop-app": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/cordis-plugin-include": "workspace:~",
+    "@code-aio/code-aio-skill": "workspace:*",
+    "@code-aio/code-aio-fs": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-util-workspace-path": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-tool-executor-native": "workspace:*"
+  }
+}

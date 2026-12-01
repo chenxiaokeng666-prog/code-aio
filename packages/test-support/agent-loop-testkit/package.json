@@ -1,0 +1,58 @@
+{
+  "name": "@code-aio/code-aio-agent-loop-testkit",
+  "description": "Prerequisite mounting, production AgentLoop drivers, and Inbox stubs for tests",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/test-support/agent-loop-testkit"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-agent-loop": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-working-directory": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-tool-executor-native": "workspace:*",
+    "@code-aio/code-aio-tool-executor-ptc": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-agent-loop": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-ptc-runtime": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-working-directory": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*"
+  }
+}

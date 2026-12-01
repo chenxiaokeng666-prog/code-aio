@@ -1,0 +1,22 @@
+- banner:
+  - navigation "Session hierarchy": Reply with a one-sentence description
+  - text: Standard mode
+  - button "More actions"
+  - button "Open right sidebar"
+  - tablist:
+    - tab "Chat" [selected]
+    - tab "Trajectory"
+  - button "More conversation views"
+- text: Reply with a one-sentence description of event sourcing, then stop. {{clock}}
+- button "Copy"
+- button "Context injection runtime-context"
+- button "Context injection time-context"
+- paragraph: partial
+- status: Deep diving
+- text: Deep diving for {{duration}} ···
+- textbox "Message or run a task, / commands, @ files or sessions":
+  - paragraph: Queue this follow-up while the current turn is running.
+- button "Add files or run commands"
+- 'button "Access mode, current: Project Write"': Project Write
+- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Queue message"

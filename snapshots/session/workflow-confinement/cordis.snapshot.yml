@@ -1,0 +1,20 @@
+# Replay the authored model turns through the shipped OS sandbox.
+- id: session-title-llm
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+              - id: tokamak-1-pro

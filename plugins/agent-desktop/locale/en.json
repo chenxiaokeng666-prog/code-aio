@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Desktop computer use",
+    "description": "Inspect native windows and approve actions and screenshots."
+  },
+  "approval": {
+    "action": "Allow Code AIO to perform this desktop action once?",
+    "screenshot": "Allow Code AIO to capture this window once?"
+  }
+}

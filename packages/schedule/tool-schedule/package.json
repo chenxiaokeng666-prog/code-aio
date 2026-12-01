@@ -1,0 +1,54 @@
+{
+  "name": "@code-aio/code-aio-tool-schedule",
+  "description": "Model-facing scheduled task tools (schedule_create, schedule_list, schedule_view, schedule_edit) over the Host ctx.schedule service",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/schedule/tool-schedule"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-schedule": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-ptc-runtime": "workspace:*",
+    "@code-aio/code-aio-schedule": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tool-executor-ptc": "workspace:*",
+    "@code-aio/code-aio-tool-testkit": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-agent-preset-registry": "workspace:*"
+  }
+}

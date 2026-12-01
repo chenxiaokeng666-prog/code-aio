@@ -1,0 +1,48 @@
+{
+  "name": "@code-aio/code-aio-typert-loader",
+  "description": "Loader integration for generated Typert package contributions",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/typert/loader"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-typert-registry": "workspace:*",
+    "@code-aio/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-app-boot": "workspace:*",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-typert-registry": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "typescript": "^6.0.3",
+    "zod": "4.6.6"
+  }
+}

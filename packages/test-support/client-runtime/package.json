@@ -1,0 +1,98 @@
+{
+  "name": "@code-aio/code-aio-client-test-runtime",
+  "description": "Browser test runtimes: a jsdom slot bench with test-owned Session and Workspace doubles, and a whole-client tier that boots the web roster through the production bootClient over an endpoint-named Remote mock",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/test-support/client-runtime"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.3",
+    "js-yaml": "^4.3.2",
+    "vitest": "^4.1.11"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-include": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-api-gateway": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-controller": "workspace:*",
+    "@code-aio/code-aio-attachment": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-hmr": "workspace:*",
+    "@code-aio/code-aio-client-modules": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-ui-chat": "workspace:*",
+    "@code-aio/code-aio-client-ui-conversation": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-client-web": "workspace:*",
+    "@code-aio/code-aio-remote-mock": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@code-aio/code-aio-client-ui-context-menu": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-include": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-api-gateway": "workspace:*",
+    "@code-aio/code-aio-api-remote-access": "workspace:*",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-controller": "workspace:*",
+    "@code-aio/code-aio-attachment": "workspace:*",
+    "@code-aio/code-aio-base": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-hmr": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-modules": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-ui-chat": "workspace:*",
+    "@code-aio/code-aio-client-ui-conversation": "workspace:*",
+    "@code-aio/code-aio-client-ui-layout": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-client-ui-workspace": "workspace:*",
+    "@code-aio/code-aio-client-web": "workspace:*",
+    "@code-aio/code-aio-remote-mock": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-settings": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-web-app": "workspace:*",
+    "@types/js-yaml": "^4.0.9",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@code-aio/code-aio-client-ui-context-menu": "workspace:*"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

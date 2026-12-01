@@ -1,0 +1,43 @@
+- tablist "Chat tabs":
+  - 'tab "Remember the project requirements: imple Close chat tab" [selected]':
+    - text: "Remember the project requirements: imple"
+    - button "Close chat tab"
+  - button "New tab"
+  - button "More actions"
+  - button "Open right sidebar"
+- navigation "Turn navigation":
+  - button "Jump to turn 1"
+  - button "Jump to turn 2"
+- text: "Remember the project requirements: implement image reading in minimal mode by reusing the existing filesystem tool. Preserve the fixed system prompt and keep standard mode unchanged. The new tool selection configuration must default to the full filesystem suite and reject unknown names, duplicate names, and empty lists. Minimal mode selects read_image only. Image reads must use the inherited filesystem authorization and durable attachment store, and the calling model must explicitly support image input. Do not register text read, write, or edit tools in minimal mode. Enable automatic compaction under context pressure and manual /compact while the agent is idle, using the existing backend to generate the summary. Keep the token meter shared and the compaction service isolated per preset. Preserve balanced tool-call and result pairs when replacing older history, retain recent context, and continue from the checkpoint. Dispose every tool, command, and listener with its owning plugin. Reply exactly MINIMAL_COMPACT_READY and stop. {{clock}}"
+- button "Copy"
+- status: Completed
+- button "Completed in {{duration}}"
+- paragraph: MINIMAL_COMPACT_READY
+- button "Copy"
+- button "Branch into a new conversation"
+- text: {{clock}}
+- button "compact Compacted 2 history items (~{{tokens}} tokens)" [expanded]
+- paragraph: Implement minimal image reading through the existing filesystem tool, preserving permissions, model capability checks, and standard mode. Enable automatic and manual compaction.
+- text: Continue using the project requirements. Reply exactly MINIMAL_COMPACT_OK and stop. {{clock}}
+- button "Copy"
+- status: Completed
+- button "Completed in {{duration}}"
+- paragraph: MINIMAL_COMPACT_OK
+- button "Copy"
+- button "Branch into a new conversation"
+- text: {{clock}}
+- textbox "Message or run a task, / commands, @ files or sessions"
+- button "Add files or run commands"
+- 'button "Access mode, current: Full access"': Full access
+- dialog "New chats use Full access":
+  - heading "New chats use Full access" [level=2]
+  - button "Got it"
+  - text: "New chats start with Full access: the agent can change files and run commands without asking. Change the default for new chats in Settings > General, or switch this chat here."
+  - button "Change default"
+- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Send message" [disabled]
+- button "Choose project" [disabled]
+- 'button "Switch the agent preset for this task: Minimal mode"': Minimal mode
+- button "2 turns 2 steps"
+- button "28 tok · Cache hit 0%": 28 tokCache hit 0%
+- button "0% of context used": 0%

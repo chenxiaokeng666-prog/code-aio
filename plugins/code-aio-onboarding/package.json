@@ -1,0 +1,24 @@
+{
+  "name": "@code-aio/code-aio-onboarding",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Personalize the first-run setup in Code AIO desktop.",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.mjs", "client.js", "client.setup.js", "client.view.js", "client.locale.js", "icon.svg", "locale/*.json"],
+  "dependencies": { "@code-aio/schemastery": "workspace:~" },
+  "codeAio": {
+    "client": {
+      "platform": "web",
+      "inject": ["@code-aio/code-aio-client-ui-settings-account", "@code-aio/code-aio-api-remotes", "@code-aio/code-aio-client-locale"]
+    }
+  }
+}

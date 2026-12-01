@@ -1,0 +1,126 @@
+{
+  "name": "@code-aio/code-aio-plugin-manager",
+  "description": "Current-profile plugin and bundle management shared by code-aio CLI, Web and agent tools",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/boot/plugin-manager"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./registry": {
+      "types": "./lib/types/registry.d.ts",
+      "default": "./lib/types/registry.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./operations": {
+      "types": "./lib/types/operations.d.ts",
+      "default": "./lib/types/operations.js"
+    },
+    "./tools": {
+      "types": "./lib/types/tools.d.ts",
+      "default": "./lib/types/tools.js"
+    },
+    "./tools/locale/*.json": "./locale/tools/*.json",
+    "./locale/*.json": "./locale/*.json",
+    "./diagnostic": {
+      "types": "./lib/types/diagnostic.d.ts",
+      "default": "./lib/types/diagnostic.js"
+    }
+  },
+  "files": [
+    "locale/*.json",
+    "locale/tools/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/code-aio-app-boot": "workspace:*",
+    "@code-aio/code-aio-atomic-write": "workspace:*",
+    "@code-aio/code-aio-official-bundles": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "execa": "^10.0.1",
+    "semver": "^7.8.5",
+    "yaml": "^2.9.0",
+    "zod": "4.6.6",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/code-aio-plugin-detail": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*",
+    "hosted-git-info": "^9.0.3"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-host-plugin-inventory": "workspace:*",
+    "@code-aio/code-aio-subprocess": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-hmr": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-user-approval": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@code-aio/code-aio-hmr": {
+      "optional": true
+    },
+    "@code-aio/code-aio-user-approval": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "chokidar": "^4.0.3",
+    "@types/semver": "^7.8.0",
+    "@code-aio/code-aio-package-manifest": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-host-plugin-inventory": "workspace:*",
+    "@code-aio/code-aio-subprocess": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-tool-executor-native": "workspace:*",
+    "@code-aio/code-aio-tool-testkit": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-hmr": "workspace:*",
+    "@code-aio/cordis-plugin-timer": "workspace:~",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-user-approval": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@types/hosted-git-info": "^3.0.5"
+  }
+}

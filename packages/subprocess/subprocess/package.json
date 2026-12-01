@@ -1,0 +1,43 @@
+{
+  "name": "@code-aio/code-aio-subprocess",
+  "description": "Subprocess seam (ctx.subprocess) for the Code AIO \u2014 managed process groups, bounded spill-backed output, and escalated kills behind one abstract service",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/subprocess/subprocess"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./control": {
+      "types": "./lib/types/control.d.ts",
+      "default": "./lib/control.js"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/control.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-http-proxy": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-http-proxy": "workspace:*",
+    "@code-aio/code-aio-launch-environment": "workspace:*"
+  }
+}

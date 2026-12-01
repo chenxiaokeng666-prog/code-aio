@@ -1,0 +1,100 @@
+{
+  "name": "@code-aio/code-aio-api-terminal-controller",
+  "description": "Session-owned interactive terminals with shell discovery, screen recovery and typed Remote control",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/api/terminal-controller"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-gateway"
+      ],
+      "external": [
+        "@code-aio/code-aio-api-gateway/client"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/code-aio-deque": "workspace:*",
+    "@code-aio/code-aio-lazy-require": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "@xterm/addon-serialize": "^0.14.0",
+    "@xterm/headless": "^6.0.0",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@code-aio/code-aio-subprocess": "workspace:*",
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-api-gateway": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-fs": "workspace:*",
+    "@code-aio/code-aio-remote-mock": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-subprocess": "workspace:*",
+    "@code-aio/code-aio-subprocess-local": "workspace:*",
+    "@code-aio/code-aio-util-crypto": "workspace:*",
+    "@code-aio/code-aio-working-directory": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ]
+}

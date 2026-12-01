@@ -1,0 +1,25 @@
+# The automation-only ACP application over code-aio-base. Stdout belongs to ACP.
+
+- id: system-prompt
+  config:
+    # tokamak-harness: the persona opener replaces the default harness identity sentence.
+    includeHarnessIdentity: false
+    personaPrefix: >-
+      You are Code AIO, an AI agent. You are a coding agent powered by the {{model}} model.
+
+- id: session-title-llm
+  disabled: true
+
+- insert:
+    - id: acp-app-startup
+      name: '@code-aio/code-aio-acp-app'
+
+    - id: acp
+      name: '@code-aio/code-aio-acp'
+      inject: [acpAppStartup]
+      config:
+        provider: tokamak
+        model: tokamak/auto
+
+- id: hmr
+  disabled: true

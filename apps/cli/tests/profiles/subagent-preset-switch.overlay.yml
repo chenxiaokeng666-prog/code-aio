@@ -1,0 +1,27 @@
+- insert:
+    - id: preset-delegate-a
+      name: '@code-aio/code-aio-agent-preset'
+      config:
+        id: delegate-a
+        plugins:
+          - name: '@code-aio/code-aio-tool-subagent'
+            config:
+              provider: spawn
+              allowedAgentPresets: [standard, ptc, minimal]
+          - name: '@code-aio/code-aio-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
+    - id: preset-delegate-b
+      name: '@code-aio/code-aio-agent-preset'
+      config:
+        id: delegate-b
+        plugins:
+          - name: '@code-aio/code-aio-tool-subagent'
+            config:
+              provider: spawn
+              allowedAgentPresets: [standard, ptc, minimal]
+          - name: '@code-aio/code-aio-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork

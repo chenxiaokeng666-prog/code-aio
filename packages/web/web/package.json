@@ -1,0 +1,61 @@
+{
+  "name": "@code-aio/code-aio-web",
+  "description": "Abstract web access capability seam (ctx.web) for the Code AIO — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/web/web"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-package-manifest": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "@code-aio/code-aio-typert-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/cordis": "workspace:~"
+  }
+}

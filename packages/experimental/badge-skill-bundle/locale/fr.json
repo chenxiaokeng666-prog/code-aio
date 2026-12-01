@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Compétence du badge Code AIO",
+    "description": "Laissez les agents ajouter un badge « propulsé par code-aio » aux documents, demandes d'extraction et autres sorties.",
+    "detail": "docs/DETAIL.md"
+  }
+}

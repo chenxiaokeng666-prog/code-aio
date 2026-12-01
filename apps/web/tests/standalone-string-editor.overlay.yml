@@ -1,0 +1,3 @@
+- insert:
+    - id: optional-tool-str-replace-editor
+      name: '@code-aio/code-aio-tool-str-replace-editor'

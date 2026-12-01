@@ -1,0 +1,31 @@
+- banner:
+  - navigation "Session hierarchy": /user-invoke-demo @"meeting notes-this-i
+  - text: Standard mode
+  - button "More actions"
+  - button "Open right sidebar"
+  - tablist:
+    - tab "Chat" [selected]
+    - tab "Trajectory"
+  - button "More conversation views"
+- button "/user-invoke-demo"
+- button "meeting notes-this-is-a-very-long-filename-for-testing-user-message-file-references-and-preview-layout.md"
+- text: and confirm the fixture wiring {{clock}}
+- button "Copy"
+- status: Completed
+- button "Completed in {{duration}}" [expanded]
+- button "Injected context" [expanded]
+- button "Inject context runtime-context"
+- button "Inject context user-invoke-demo"
+- button "Inject context time-context"
+- paragraph: USER_INVOKE_REPLY acknowledged; following the injected skill.
+- button "Copy"
+- button "Branch into a new conversation"
+- text: {{clock}}
+- textbox "Message or run a task, / commands, @ files or sessions"
+- button "Add files or run commands"
+- 'button "Access mode, current: Project Write"': Project Write
+- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Send message" [disabled]
+- button "1 turns 1 steps · {{throughput}} tok/s": 1 turns 1 steps{{throughput}} tok/s
+- button "272 tok · Cache hit 0%": 272 tokCache hit 0%
+- button "0% of context used": 0%

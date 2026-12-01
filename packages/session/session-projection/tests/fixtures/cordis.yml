@@ -1,0 +1,3 @@
+- name: '@code-aio/code-aio-session'
+- name: '@code-aio/code-aio-session-projection'
+- name: './legacy-plugin.ts'

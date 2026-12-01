@@ -1,0 +1,51 @@
+# Keyless replay combines PTC mode with the durable image store and an exact
+# image-capable replay route. The scenario generates its tiny PNG inside the
+# run_code program, then exercises read_image as a nested dispatch.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-1-vision
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- id: agent-instructions
+  name: '@code-aio/code-aio-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: tool-executor-native
+  disabled: true
+
+- id: tool-executor-ptc
+  disabled: false
+
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+                inputModalities: [text]
+              - id: tokamak-1-pro
+                inputModalities: [text]
+              - id: tokamak-1-vision
+                inputModalities: [text, image]
+
+- id: attachment-local
+  name: '@code-aio/code-aio-attachment-local'

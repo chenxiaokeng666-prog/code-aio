@@ -1,0 +1,15 @@
+- textbox "Filter options":
+  - /placeholder: Search models…
+- listbox "/model matches":
+  - group "Tokamak":
+    - text: Tokamak
+    - option "Tokamak 1 Preview"
+    - option "Tokamak 1 Vision Experimental"
+  - group "Origin Gateway":
+    - text: Origin Gateway
+    - option "Origin Large"
+  - group "Acme Gateway":
+    - text: Acme Gateway
+    - option "Acme Large" [selected]
+    - option "Acme Small"
+  - option "Tokamak Sign in or add an API key to load models"

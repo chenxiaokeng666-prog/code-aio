@@ -1,0 +1,81 @@
+{
+  "name": "@code-aio/code-aio-client-ui-sidebar-terminal",
+  "description": "Interactive shell tabs for the right Sidebar",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/client/ui-sidebar-terminal"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-terminal-controller",
+        "@code-aio/code-aio-client-ui-sidebar-right",
+        "@code-aio/code-aio-api-remotes",
+        "@code-aio/code-aio-client-ui-theme",
+        "@code-aio/code-aio-client-shortcuts"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-dockkit": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar-right": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "react": "^18.2.0",
+    "clsx": "^2.0.0",
+    "react-dom": "^18.2.0",
+    "@code-aio/code-aio-api-terminal-controller": "workspace:*",
+    "@xterm/xterm": "^6.0.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@code-aio/code-aio-client-ui-layout": "workspace:*",
+    "@code-aio/code-aio-client-ui-conversation": "workspace:*",
+    "@code-aio/code-aio-client-ui-theme": "workspace:*",
+    "@code-aio/code-aio-client-shortcuts": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/client.*.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

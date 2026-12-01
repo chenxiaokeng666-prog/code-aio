@@ -1,0 +1,79 @@
+# The SDK application over code-aio-base. Stdout belongs exclusively to JSON-RPC.
+
+- id: system-prompt
+  config:
+    # tokamak-harness: the persona opener replaces the default harness identity sentence.
+    includeHarnessIdentity: false
+    personaPrefix: >-
+      You are Code AIO, an AI agent. You are a coding agent powered by the {{model}} model.
+
+- id: session-title-llm
+  disabled: true
+
+- insert:
+    - id: sdk-app-startup
+      name: '@code-aio/code-aio-sdk-app'
+      config:
+        profile: sdk
+
+    - id: sdk-jsonrpc-server
+      name: '@code-aio/code-aio-sdk-jsonrpc-server'
+      inject: [sdkAppStartup, loader]
+      config:
+        maxTokensAsSuccess: !!js "process.env.CODE_AIO_MAX_TOKENS_AS_SUCCESS === undefined ? true : JSON.parse(process.env.CODE_AIO_MAX_TOKENS_AS_SUCCESS)"
+
+- id: hmr
+  disabled: true
+
+- id: tool-plugin-manager
+  disabled: false
+
+# The packaged carrier supplies a default; CODE_AIO_PRIMARY_RUNTIME overrides it,
+# including an empty-string opt-out. Each row can be patched independently.
+- insert:
+    - id: workspace-dependencies
+      name: '@code-aio/code-aio-tool-workspace-dependencies'
+      disabled: !!js "!(process.env.CODE_AIO_PRIMARY_RUNTIME ?? process.env.CODE_AIO_BUNDLED_PRIMARY_RUNTIME)"
+      config:
+        source: !!js "process.getBuiltinModule('node:path').resolve(process.env.CODE_AIO_PRIMARY_RUNTIME ?? process.env.CODE_AIO_BUNDLED_PRIMARY_RUNTIME ?? '')"
+
+    - id: skill-office
+      name: '@code-aio/code-aio-skill-office'
+      disabled: !!js "!(process.env.CODE_AIO_PRIMARY_RUNTIME ?? process.env.CODE_AIO_BUNDLED_PRIMARY_RUNTIME) && !process.env.CODE_AIO_BUNDLED_OFFICE_CLI"
+      config:
+        assetRoot: !!js "process.env.CODE_AIO_BUNDLED_OFFICE_SKILLS ?? process.getBuiltinModule('node:path').resolve(process.env.CODE_AIO_PRIMARY_RUNTIME ?? process.env.CODE_AIO_BUNDLED_PRIMARY_RUNTIME ?? '', '..', 'office-skills')"
+        cli: !!js "process.env.CODE_AIO_BUNDLED_OFFICE_CLI === '' ? false : process.env.CODE_AIO_BUNDLED_OFFICE_CLI"
+        node: !!js "process.env.CODE_AIO_BUNDLED_OFFICE_NODE ?? process.getBuiltinModule('node:path').resolve(process.env.CODE_AIO_PRIMARY_RUNTIME ?? process.env.CODE_AIO_BUNDLED_PRIMARY_RUNTIME ?? '', 'dependencies', 'node', 'bin', process.platform === 'win32' ? 'node.exe' : 'node')"
+
+# Share native desktop tools and model context without starting a Web server.
+- insert:
+    - id: connection
+      name: '@code-aio/code-aio-client-connection'
+
+    - id: file-upload
+      name: '@code-aio/code-aio-client-file-upload'
+
+    - id: workspace
+      name: '@code-aio/code-aio-workspace'
+
+    - id: schedule
+      name: '@code-aio/code-aio-schedule'
+      inject: [sdkSessionActivation]
+
+    - id: time-context
+      name: '@code-aio/code-aio-time-context'
+
+    - id: tool-schedule
+      name: '@code-aio/code-aio-tool-schedule'
+
+    - id: tool-ask-user
+      name: '@code-aio/code-aio-tool-ask-user'
+
+    - id: present
+      name: '@code-aio/code-aio-tool-present'
+
+    - id: file-reference-local
+      name: '@code-aio/code-aio-file-reference-local'
+
+    - id: deliverable-file-references
+      name: '@code-aio/code-aio-deliverable-file-references'

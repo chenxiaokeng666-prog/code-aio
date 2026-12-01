@@ -1,0 +1,9 @@
+- group "Model and reasoning effort":
+  - searchbox "Search models…": acme LARGE
+  - button "Clear search"
+  - text: Sign in to Tokamak or add an API key to load its models
+  - button "Retry"
+  - menu "Model":
+    - group "Acme Gateway":
+      - text: Acme Gateway
+      - menuitemradio "Acme Large"

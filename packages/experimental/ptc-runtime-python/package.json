@@ -1,0 +1,53 @@
+{
+  "name": "@code-aio/code-aio-experimental-ptc-runtime-python",
+  "description": "CPython subprocess implementation of the Code AIO PTC execution seam",
+  "version": "0.2.2-rc.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/experimental/ptc-runtime-python"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "py/**/*.py",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/code-aio-ptc-runtime": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-ptc-runtime": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-sandbox-local": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

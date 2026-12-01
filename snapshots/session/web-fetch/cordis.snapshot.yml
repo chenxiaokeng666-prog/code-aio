@@ -1,0 +1,27 @@
+# Keyless replay counterpart: deterministic HTTP remains real; only the model
+# adapter is replaced by replay.
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+              - id: tokamak-1-pro
+
+    - id: web-fetch-fixture
+      name: './web-fetch-fixture-server.mjs'
+
+- id: web
+  name: '@code-aio/code-aio-web'
+
+- id: web-fetch-http
+  name: '@code-aio/code-aio-web-fetch-http'
+  disabled: true
+
+- id: tool-web
+  name: '@code-aio/code-aio-tool-web'
+  config:
+    search: false

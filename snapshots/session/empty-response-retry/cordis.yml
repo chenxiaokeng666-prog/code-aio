@@ -1,0 +1,29 @@
+# Retry-scenario overlay. The overlay changes no tool or prompt composition, so
+# its scenarios share the default header class. Config patches replace whole
+# plugin configs: the app patch re-pins the recorded flash model and restates
+# its base fields. Re-recording needs a provider route whose `retryPolicy`
+# matches the deterministic 1 ms zero-jitter policy in `cordis.snapshot.yml`.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-1-preview
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: !!js 'process.env.CODE_AIO_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@code-aio/code-aio-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.

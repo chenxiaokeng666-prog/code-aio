@@ -1,0 +1,32 @@
+- button "New session"
+- button "Collapse sidebar"
+- button "Back" [disabled]
+- button "Forward" [disabled]
+- button "New session": New Session
+- navigation "Global panels":
+  - button "Plugins"
+  - button "Scheduled"
+  - button "Unpin Scheduled from sidebar"
+  - button "Artifacts"
+  - button "Unpin Artifacts from sidebar"
+  - button "More"
+- text: Projects
+- button "Search sessions"
+- textbox "Search session names"
+- button "View options"
+- button "Add project"
+- tree "Sessions":
+  - treeitem "workspace" [expanded]
+  - treeitem "New Session" [selected]
+- button "Account menu": Code AIO ·Local
+- banner:
+  - button "Open right sidebar"
+- text: Into the Unknown Preview
+- button "Choose project": workspace
+- button "Standard mode"
+- textbox "Describe what you want to build, / commands, @ files or sessions"
+- button "Add files or run commands"
+- 'button "Access mode, current: Project Write"': Project Write
+- button "Plan mode on, press to turn off": Plan
+- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Send message" [disabled]

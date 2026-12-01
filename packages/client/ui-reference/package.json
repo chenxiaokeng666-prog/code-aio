@@ -1,0 +1,81 @@
+{
+  "name": "@code-aio/code-aio-client-ui-reference",
+  "description": "Unified Web @file and @session reference source",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/client/ui-reference"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-remotes",
+        "@code-aio/code-aio-api-session-controller",
+        "@code-aio/code-aio-api-workspace-controller",
+        "@code-aio/code-aio-client-connection",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-conversation",
+        "@code-aio/code-aio-client-ui-renderer",
+        "@code-aio/code-aio-client-ui-input-trigger",
+        "@code-aio/code-aio-client-ui-sidebar-right",
+        "@code-aio/code-aio-client-ui-context-menu"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-controller": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-conversation": "workspace:*",
+    "react": "^18.2.0",
+    "@code-aio/code-aio-client-ui-input-trigger": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-file-reference": "workspace:*",
+    "@code-aio/code-aio-session-reference": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-util-workspace-path": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-client-ui-sidebar-right": "workspace:*",
+    "@code-aio/code-aio-client-ui-context-menu": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

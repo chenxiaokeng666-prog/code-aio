@@ -1,0 +1,9 @@
+- insert:
+    - id: office-templates-modes
+      name: "@code-aio/code-aio-office-templates/modes"
+    - id: office-templates
+      name: "@code-aio/code-aio-office-templates"
+      config:
+        resources: !!js process.env.CODE_AIO_OFFICE_RESOURCES
+        # Desktop's Host already registers the Office skills and load_workspace_dependencies.
+        runtime: host

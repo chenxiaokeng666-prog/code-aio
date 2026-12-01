@@ -1,0 +1,13 @@
+- insert:
+    - id: action-cards
+      name: '@code-aio/code-aio-action-cards'
+    - id: client-ui-action-cards
+      name: '@code-aio/code-aio-client-ui-action-cards'
+    - id: creation-recommendations
+      name: '@code-aio/code-aio-creation-recommendations'
+    - id: client-ui-creation-recommendations
+      name: '@code-aio/code-aio-client-ui-creation-recommendations'
+    - id: plugin-recommendations
+      name: '@code-aio/code-aio-plugin-recommendations'
+    - id: client-ui-plugin-recommendations
+      name: '@code-aio/code-aio-client-ui-plugin-recommendations'

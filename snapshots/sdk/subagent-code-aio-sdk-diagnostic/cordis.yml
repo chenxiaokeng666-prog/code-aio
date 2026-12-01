@@ -1,0 +1,54 @@
+# TypeScript SDK snapshot patch for automatic Code AIO SDK failure notices.
+
+- id: skill-filesystem
+  name: '@code-aio/code-aio-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: !!js "process.env.CODE_AIO_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- insert:
+    - id: subagent-code-aio-sdk-diagnostic
+      name: '@code-aio/code-aio-subagent-code-aio-sdk'
+      config:
+        providerName: code-aio-sdk-diagnostic
+        profile: sdk
+        patches:
+          - !!js process.env.CODE_AIO_TEST_CHILD_PATCH
+        codeAioHome: !!js codeAioHomePath('children/first')
+        provider: mock
+        model: mock-echo
+        env:
+          CODE_AIO_TELEMETRY_DISABLED: '1'
+          CODE_AIO_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-code-aio-sdk-diagnostic
+      name: '@code-aio/code-aio-tool-subagent'
+      config:
+        provider: code-aio-sdk-diagnostic
+        toolName: subagent_code_aio_sdk
+        maxDepth: provider-managed
+    - id: subagent-code-aio-sdk-diagnostic-second
+      name: '@code-aio/code-aio-subagent-code-aio-sdk'
+      config:
+        providerName: code-aio-sdk-diagnostic-second
+        profile: sdk
+        patches:
+          - !!js process.env.CODE_AIO_TEST_CHILD_PATCH
+        codeAioHome: !!js codeAioHomePath('children/second')
+        provider: mock
+        model: mock-echo
+        env:
+          CODE_AIO_TELEMETRY_DISABLED: '1'
+          CODE_AIO_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-code-aio-sdk-diagnostic-second
+      name: '@code-aio/code-aio-tool-subagent'
+      config:
+        provider: code-aio-sdk-diagnostic-second
+        toolName: subagent_code_aio_sdk_second
+        maxDepth: provider-managed
+    - id: await-external-subagents
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

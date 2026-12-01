@@ -1,0 +1,3 @@
+- insert:
+    - id: auto-review
+      name: '@code-aio/code-aio-experimental-auto-review'

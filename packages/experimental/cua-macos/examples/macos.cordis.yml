@@ -1,0 +1,9 @@
+- insert:
+    - id: cua-provider-registry
+      name: '../../../computer-use/computer-use/src/index.ts'
+    - id: cua
+      name: '../src/index.ts'
+      config:
+        agentPreset: false
+        # CODE_AIO_CUA_HELPER must name Code AIO Computer Use.app/Contents/MacOS/code-aio-cua-native.
+        helperPath: !!js process.env.CODE_AIO_CUA_HELPER

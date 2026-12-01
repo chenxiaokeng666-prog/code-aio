@@ -1,0 +1,27 @@
+# Keyless replay counterpart of system-prompt-in-history/cordis.yml: the
+# replay route declares the same in-history capability.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-flash
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-flash
+                systemPromptUpdate: in-history
+                inputModalities: [text, image]
+    - id: in-history-prompt-update
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/in-history-prompt-update.ts'

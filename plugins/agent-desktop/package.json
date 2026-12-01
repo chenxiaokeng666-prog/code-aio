@@ -1,0 +1,27 @@
+{
+  "name": "@code-aio/code-aio-agent-desktop",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Observe native desktop windows and request approval to act on them.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.mjs", "cli.mjs", "tools.mjs", "locale.mjs", "locale/*.json"],
+  "codeAio": {
+    "manifestVersion": 1
+  },
+  "dependencies": {
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-attachment": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*"
+  }
+}

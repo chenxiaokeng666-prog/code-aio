@@ -1,0 +1,29 @@
+# TypeScript SDK snapshot-record patch over `code-aio --profile sdk`.
+
+# The fixture corpus must not depend on the developer's personal skill roots.
+# Ordinary product launches retain the sdk profile's default skill discovery.
+- id: skill-filesystem
+  name: '@code-aio/code-aio-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: !!js "process.env.CODE_AIO_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- id: tool-subagent
+  name: '@code-aio/code-aio-tool-subagent'
+  config:
+    provider: spawn
+    toolName: subagent
+    maxDepth: 1
+
+- insert:
+    - id: agent-team
+      name: '@code-aio/code-aio-agent-team'
+    - id: tool-agent-team
+      name: '@code-aio/code-aio-tool-agent-team'
+    - id: team-session-mode-fixture
+      name: ../../../packages/team/agent-team/tests/session-mode-fixture.ts

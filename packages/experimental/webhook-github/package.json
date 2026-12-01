@@ -1,0 +1,60 @@
+{
+  "name": "@code-aio/code-aio-webhook-github",
+  "description": "Signed GitHub HTTP webhook adapter for the Code AIO webhook runtime",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/experimental/webhook-github"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./examples/*": "./examples/*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "examples/github-review/cordis.yml",
+    "examples/github-review/github-ready-review-rule.mjs",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-credentials": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-webhook": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "@octokit/webhooks": "^14.2.0"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-include": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-credentials": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-webhook": "workspace:*"
+  }
+}

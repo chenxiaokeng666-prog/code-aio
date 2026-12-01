@@ -1,0 +1,63 @@
+{
+  "name": "@code-aio/code-aio-agent-loop",
+  "description": "The concrete agent loop plugin for Code AIO",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/core/agent-loop"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-llm-pi-ai": "workspace:*",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-persistence": "workspace:*",
+    "@code-aio/code-aio-session-persistence-jsonl": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tool-executor-native": "workspace:*",
+    "@code-aio/code-aio-tool-executor-ptc": "workspace:*",
+    "@code-aio/code-aio-tool-testkit": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*"
+  }
+}

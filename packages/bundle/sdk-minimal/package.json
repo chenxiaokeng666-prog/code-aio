@@ -1,0 +1,77 @@
+{
+  "name": "@code-aio/code-aio-sdk-minimal",
+  "description": "The standalone minimal SDK profile bundle: JSON-RPC, the Tokamak model route, persistent shell, and JSONL sessions",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/bundle/sdk-minimal"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "codeAio": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@code-aio/cordis-plugin-timer": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-agent-loop": "workspace:*",
+    "@code-aio/code-aio-attachment-local": "workspace:*",
+    "@code-aio/code-aio-compaction-basic": "workspace:*",
+    "@code-aio/code-aio-compaction-image-offload": "workspace:*",
+    "@code-aio/code-aio-jobs-local": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-llm-pi-ai": "workspace:*",
+    "@code-aio/code-aio-llm-retry": "workspace:*",
+    "@code-aio/code-aio-mcp-resources": "workspace:*",
+    "@code-aio/code-aio-sandbox-local": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-sdk-app": "workspace:*",
+    "@code-aio/code-aio-sdk-jsonrpc-server": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-checkpoint-policy": "workspace:*",
+    "@code-aio/code-aio-session-persistence-jsonl": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-session-title": "workspace:*",
+    "@code-aio/code-aio-subprocess-local": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-terminal": "workspace:*",
+    "@code-aio/code-aio-terminal-bash": "workspace:*",
+    "@code-aio/code-aio-token-meter": "workspace:*",
+    "@code-aio/code-aio-tool-bash-persistent": "workspace:*",
+    "@code-aio/code-aio-tool-executor-native": "workspace:*",
+    "@code-aio/code-aio-tool-fs": "workspace:*",
+    "@code-aio/code-aio-tool-pwsh-persistent": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-working-directory": "workspace:*",
+    "@code-aio/code-aio-tool-working-directory": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  }
+}

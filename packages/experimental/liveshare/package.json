@@ -1,0 +1,171 @@
+{
+  "name": "@code-aio/code-aio-experimental-liveshare",
+  "description": "Opt-in LiveShare host bundle: share a Session through a separate Relay at the view or bounded-write tier, with forking and attachment uploads as independent switches",
+  "version": "0.2.2-rc.1",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/experimental/liveshare"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./types": {
+      "types": "./lib/types/share-api-types.d.ts"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "lib/owner-gateway/cli.js",
+    "lib/retry-backoff-*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@code-aio/code-aio-atomic-write": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-experimental-liveshare-protocol": "workspace:*",
+    "@code-aio/code-aio-http-proxy": "workspace:*",
+    "@code-aio/code-aio-official-bundles": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "undici": "8.12.2",
+    "ws": "^8.18.3",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-home-paths": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-agent-loop-testkit": "workspace:*",
+    "@code-aio/code-aio-api-gateway": "workspace:*",
+    "@code-aio/code-aio-api-remote-access": "workspace:*",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-api-settings-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-files": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-file-upload": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-modules": "workspace:*",
+    "@code-aio/code-aio-client-resources": "workspace:*",
+    "@code-aio/code-aio-client-shortcuts": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-agent-preset": "workspace:*",
+    "@code-aio/code-aio-client-ui-approval": "workspace:*",
+    "@code-aio/code-aio-client-ui-attachment": "workspace:*",
+    "@code-aio/code-aio-client-ui-brand-official": "workspace:*",
+    "@code-aio/code-aio-client-ui-chat": "workspace:*",
+    "@code-aio/code-aio-client-ui-commands": "workspace:*",
+    "@code-aio/code-aio-client-ui-context-menu": "workspace:*",
+    "@code-aio/code-aio-client-ui-conversation": "workspace:*",
+    "@code-aio/code-aio-client-ui-deliverables": "workspace:*",
+    "@code-aio/code-aio-client-ui-input-trigger": "workspace:*",
+    "@code-aio/code-aio-client-ui-jobs": "workspace:*",
+    "@code-aio/code-aio-client-ui-layout": "workspace:*",
+    "@code-aio/code-aio-client-ui-plan": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-reference": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar-right": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-client-ui-subagent": "workspace:*",
+    "@code-aio/code-aio-client-ui-theme": "workspace:*",
+    "@code-aio/code-aio-client-ui-tool": "workspace:*",
+    "@code-aio/code-aio-client-ui-trajectory": "workspace:*",
+    "@code-aio/code-aio-client-ui-user-questions": "workspace:*",
+    "@code-aio/code-aio-client-ui-workflow-run": "workspace:*",
+    "@code-aio/code-aio-client-ui-workspace": "workspace:*",
+    "@code-aio/code-aio-client-web": "workspace:*",
+    "@code-aio/code-aio-cua": "workspace:*",
+    "@code-aio/code-aio-experimental-api-speech-to-text": "workspace:*",
+    "@code-aio/code-aio-experimental-claude-code-mods": "workspace:*",
+    "@code-aio/code-aio-experimental-client-ui-cot-translation": "workspace:*",
+    "@code-aio/code-aio-fs": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*",
+    "@code-aio/code-aio-fs-observation-policy": "workspace:*",
+    "@code-aio/code-aio-fs-sandbox": "workspace:*",
+    "@code-aio/code-aio-home-paths": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-settings": "workspace:*",
+    "@code-aio/code-aio-tool-executor-native": "workspace:*",
+    "@code-aio/code-aio-tool-fs": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-typert-registry": "workspace:*",
+    "@code-aio/code-aio-workspace": "workspace:*",
+    "@types/ws": "^8.18.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "codeAio": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": false
+    },
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-remote-access",
+        "@code-aio/code-aio-api-remotes",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-conversation",
+        "@code-aio/code-aio-client-ui-primitives",
+        "@code-aio/code-aio-client-ui-renderer",
+        "@code-aio/code-aio-client-ui-session"
+      ],
+      "platform": "web"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

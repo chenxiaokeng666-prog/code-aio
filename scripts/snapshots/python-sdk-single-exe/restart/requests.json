@@ -1,0 +1,70 @@
+[
+  {
+    "model": "smoke-model",
+    "system": "{{system}}",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Current runtime context. This snapshot supersedes earlier runtime-context snapshots.\n\nCurrent working directory: \"{{cwd}}\".\n\nCurrent Code AIO file policy: danger-full-access. The Code AIO file sandbox does not restrict file modifications by available operations.\n\nApproval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`)."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Complete the first isolated Python SDK process turn.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      }
+    ],
+    "toolNames": [
+      "cordis_inspect_list",
+      "cordis_inspect_query",
+      "job_kill",
+      "job_list",
+      "job_output",
+      "job_watch",
+      "subagent",
+      "wake_after",
+      "workflow",
+      "working_directory"
+    ]
+  },
+  {
+    "model": "smoke-model",
+    "system": "{{system}}",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Current runtime context. This snapshot supersedes earlier runtime-context snapshots.\n\nCurrent working directory: \"{{cwd}}\".\n\nCurrent Code AIO file policy: danger-full-access. The Code AIO file sandbox does not restrict file modifications by available operations.\n\nApproval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`)."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Complete the second isolated Python SDK process turn.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      }
+    ],
+    "toolNames": [
+      "cordis_inspect_list",
+      "cordis_inspect_query",
+      "job_kill",
+      "job_list",
+      "job_output",
+      "job_watch",
+      "subagent",
+      "wake_after",
+      "workflow",
+      "working_directory"
+    ]
+  }
+]

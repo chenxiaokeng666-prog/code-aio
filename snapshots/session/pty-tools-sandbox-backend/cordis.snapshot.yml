@@ -1,0 +1,19 @@
+# Keyless replay counterpart to pty.cordis.yml.
+- insert:
+    - id: pty
+      name: '@code-aio/code-aio-terminal'
+    - id: pty-snapshot-backend
+      name: './pty-snapshot-backend.mjs'
+    - id: tool-terminal
+      name: '@code-aio/code-aio-tool-terminal'
+      config:
+        maxResultBytes: 64
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+              - id: tokamak-1-pro

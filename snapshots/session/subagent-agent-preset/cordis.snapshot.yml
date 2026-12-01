@@ -1,0 +1,80 @@
+# Replay patch shared by the ordinary headless snapshot composition. The model
+# script comes from the scenario's committed session JSONL.
+
+- id: session-title-llm
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- id: sandbox
+  name: '@code-aio/code-aio-sandbox-local'
+  config:
+    runnerCommand:
+      - bash
+      - -c
+      - while [ "$1" != "--" ]; do shift; done; shift; exec "$@"
+      - passthrough-runner
+    runnerFailureSignatures:
+      - 'passthrough-runner: profile rejected'
+
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+              - id: tokamak-1-pro
+
+- insert:
+    - id: subagent-model-selection-settings
+      name: '@code-aio/code-aio-tool-subagent/model-selection-settings'
+    - id: agent-preset-registry
+      name: '@code-aio/code-aio-agent-preset-registry'
+      config:
+        default: parent
+    - id: preset-parent
+      name: '@code-aio/code-aio-agent-preset'
+      config:
+        id: parent
+        name: Parent
+        description: Headless parent tools.
+        plugins: []
+    - id: preset-reviewer
+      name: '@code-aio/code-aio-agent-preset'
+      config:
+        id: reviewer
+        name: Reviewer
+        description: File review.
+        plugins:
+          - id: persona
+            name: '@code-aio/code-aio-persona'
+            config:
+              prefix: You are a file reviewer. Inspect the requested files and report your findings.
+          - id: tool-fs
+            name: '@code-aio/code-aio-tool-fs'
+          - id: tool-subagent
+            name: '@code-aio/code-aio-tool-subagent'
+            config:
+              provider: spawn
+              toolName: reviewer_delegate
+              allowedAgentPresets: [reviewer]
+    - id: parent-agent-preset
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/parent-agent-preset.ts'
+      config:
+        presets: [parent, reviewer, parent, reviewer, parent]
+
+- id: tool-subagent
+  name: '@code-aio/code-aio-tool-subagent'
+  inject: [agentPresets]
+  config:
+    provider: spawn
+    toolName: subagent
+    maxDepth: 1
+    allowedAgentPresets: [reviewer]

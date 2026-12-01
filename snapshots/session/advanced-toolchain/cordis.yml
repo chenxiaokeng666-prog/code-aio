@@ -1,0 +1,41 @@
+# Native inspection, scoped PTC, then native subagents and workflow.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-1-pro
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: !!js 'process.env.CODE_AIO_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@code-aio/code-aio-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: tool-executor-native
+  disabled: false
+
+- id: tool-executor-ptc
+  disabled: true
+
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- insert:
+    - id: cordis-host-runner
+      name: '@code-aio/code-aio-cordis-host-runner'
+    - id: cordis-inspect-providers
+      name: '@code-aio/code-aio-tool-cordis/host'
+    - id: tool-cordis
+      name: '@code-aio/code-aio-tool-cordis'
+    - id: advanced-toolchain-presentation
+      name: './presentation.mjs'

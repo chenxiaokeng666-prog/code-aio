@@ -1,0 +1,2 @@
+- button "Choose project": workspace
+- button "Standard mode"

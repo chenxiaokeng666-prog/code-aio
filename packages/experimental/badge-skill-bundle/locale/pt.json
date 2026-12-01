@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Code AIO habilidade de distintivo",
+    "description": "Permita que os agentes adicionem um selo “powered by code-aio” a documentos, pull requests e outros resultados.",
+    "detail": "docs/DETAIL.md"
+  }
+}

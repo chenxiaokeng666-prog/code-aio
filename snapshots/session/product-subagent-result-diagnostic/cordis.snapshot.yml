@@ -1,0 +1,20 @@
+# Keyless twin of subagent-result-diagnostic.cordis.yml: keep the same test
+# provider/tool and replace only the external model adapter.
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+              - id: tokamak-1-pro
+    - id: subagent-result-diagnostic
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-result-diagnostic.ts'
+    - id: tool-subagent-codex
+      name: '@code-aio/code-aio-tool-subagent'
+      config:
+        provider: snapshot-diagnostic
+        toolName: subagent_codex
+        maxDepth: provider-managed

@@ -1,0 +1,114 @@
+/* Shared message IconActions row (user + assistant). Parent modules own
+   layout offsets via the composed className. Row containers gate visibility
+   by recency through data-actions-reveal. */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(28px + var(--code-aio-content-font-delta, 0px));
+}
+
+/* Message clocks are metadata: one tier (secondary size - 1px, tertiary ink) on both the user
+   and assistant rows, spaced from the action icons by the row's own 8px gap. */
+.timeStart,
+.timeEnd {
+  font-size: calc(var(--code-aio-content-font-size-secondary, 13px) - 1px);
+  line-height: calc(24px + var(--code-aio-content-font-delta, 0px));
+  white-space: nowrap;
+}
+
+.timeStart {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* The assistant clock sits in endInfo, which already carries the tertiary ink. */
+.timeEnd {
+  color: inherit;
+}
+
+/* The usage pill follows the action buttons at the row's 8px gap, so its first icon keeps the
+   actions' glyph rhythm; the clock sits 12px past the pill's last figure (its 6px inset plus
+   this 6px gap), the gap between the figures themselves. */
+.endInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* Earlier user-authored flow rows and opted-in turn tails reveal the complete
+   actions row on hover or focus-within. Opacity keeps layout stable, and
+   devices without hover keep every row visible. */
+@media (hover: hover) {
+  [data-actions-reveal='hover'] .actions,
+  :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']):has(
+    ~ :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])
+  ) .actions {
+    opacity: 0;
+    transition: opacity 80ms ease;
+  }
+
+  [data-actions-reveal='hover']:hover .actions,
+  [data-actions-reveal='hover']:focus-within .actions,
+  :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']):has(
+    ~ :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])
+  ):hover .actions,
+  :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']):has(
+    ~ :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])
+  ):focus-within .actions {
+    opacity: 1;
+  }
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(28px + var(--code-aio-content-font-delta, 0px));
+  height: calc(28px + var(--code-aio-content-font-delta, 0px));
+  padding: 6px;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+}
+
+/* Action glyphs render at the artwork's own 16px grid (scaling a 1px-stroke icon to 15 or 17
+   blurs it), which also fills the 28px button's content box exactly; they follow the text's
+   px delta. */
+.action svg {
+  width: calc(16px + var(--code-aio-content-font-delta, 0px));
+  height: calc(16px + var(--code-aio-content-font-delta, 0px));
+}
+
+@media (hover: hover) {
+  .action:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+    color: var(--dsw-alias-label-secondary);
+  }
+}
+
+/* Unavailable stays focusable and hoverable so Tooltip can explain why. */
+.action[data-unavailable] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  .action[data-unavailable]:hover {
+    background: transparent;
+    color: var(--dsw-alias-label-tertiary);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

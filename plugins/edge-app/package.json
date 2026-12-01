@@ -1,0 +1,23 @@
+{
+  "name": "@code-aio/code-aio-edge-app",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A small Code AIO Host for a Raspberry Pi, Radxa or another board: the web UI and remote models, without local models or developer tools.",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "dependencies": {
+    "@code-aio/code-aio-hosts": "workspace:*"
+  },
+  "codeAio": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "@code-aio/code-aio-experimental-forge-session",
+  "description": "Binds change requests to the Session that created, pushed, or tracked them",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/experimental/forge-session"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-timeout": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "shell-quote": "^1.12.0",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-experimental-forge": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-shell": "workspace:*",
+    "@code-aio/code-aio-shell-env": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-include": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-agent-loop": "workspace:*",
+    "@code-aio/code-aio-bash-local": "workspace:*",
+    "@code-aio/code-aio-experimental-forge": "workspace:*",
+    "@code-aio/code-aio-experimental-forge-github": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-shell-env": "workspace:*",
+    "@code-aio/code-aio-subprocess-local": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-tool-bash": "workspace:*",
+    "@code-aio/code-aio-tool-executor-native": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-working-directory": "workspace:*",
+    "@code-aio/code-aio-shell": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@code-aio/code-aio-shell": {
+      "optional": true
+    },
+    "@code-aio/code-aio-shell-env": {
+      "optional": true
+    },
+    "@code-aio/code-aio-tools": {
+      "optional": true
+    },
+    "@code-aio/code-aio-sandbox-policy": {
+      "optional": true
+    }
+  }
+}

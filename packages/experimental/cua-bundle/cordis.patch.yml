@@ -1,0 +1,10 @@
+- insert:
+    - id: cua-provider-registry
+      name: '@code-aio/code-aio-computer-use'
+    - id: cua
+      name: '@code-aio/code-aio-experimental-cua-macos'
+      disabled: !!js process.platform !== 'darwin'
+      config:
+        agentPreset: ptc
+    - id: ui-cua
+      name: '@code-aio/code-aio-cua'

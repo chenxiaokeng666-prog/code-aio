@@ -1,0 +1,59 @@
+# Keyless session-title composition. Main-agent chunks derive from session.jsonl;
+# the auxiliary route consumes replay.override.json with pacing so its accepted
+# title commits only after the main turn has closed.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-1-preview
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- id: agent-instructions
+  name: '@code-aio/code-aio-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- insert:
+    - id: llm-replay-main
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        overrideFile: ./.missing-main-replay-override.json
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+    - id: llm-replay-title
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        paceMs: 10
+        providers:
+          - id: title-replay
+            name: Title replay
+            models:
+              - id: title-model
+                reasoningEfforts: [low, high]
+                defaultReasoningEffort: high
+    - id: session-title-provider
+      name: '@code-aio/code-aio-session-title-first-prompt-llm'
+      config:
+        targetWords: 5
+        targetCjkCharacters: 10
+        maxInputBytes: 4096
+        maxOutputTokens: 32
+        timeoutMs: 5000
+        provider: title-replay
+        model: title-model

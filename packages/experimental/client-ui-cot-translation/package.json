@@ -1,0 +1,101 @@
+{
+  "name": "@code-aio/code-aio-experimental-client-ui-cot-translation",
+  "description": "Optional machine translation of expanded reasoning, preserving original Session text",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/experimental/client-ui-cot-translation"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    }
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-remotes",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-chat",
+        "@code-aio/code-aio-client-ui-plugin-manager",
+        "@code-aio/code-aio-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-experimental-translator": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~",
+    "zod": "^4.6.6",
+    "@code-aio/code-aio-typert-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-settings": "workspace:*",
+    "@code-aio/code-aio-experimental-translator": "workspace:*",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-chat": "workspace:*",
+    "@code-aio/code-aio-client-ui-plugin-manager": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@testing-library/react": "^16.3.3",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-api-remote-access": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-agent-loop-testkit": "workspace:*",
+    "@code-aio/code-aio-session-persistence-jsonl": "workspace:*",
+    "@code-aio/code-aio-session-query": "workspace:*",
+    "@code-aio/code-aio-typert-registry": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ]
+}

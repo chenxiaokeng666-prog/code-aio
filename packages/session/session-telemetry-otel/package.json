@@ -1,0 +1,64 @@
+{
+  "name": "@code-aio/code-aio-session-telemetry-otel",
+  "description": "Feedback-authorized Session logs over byte-bounded OpenTelemetry HTTP requests",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/session/session-telemetry-otel"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@opentelemetry/api-logs": "0.222.0",
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@code-aio/code-aio-command-feedback": "workspace:*",
+    "@code-aio/code-aio-message-feedback": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-telemetry": "workspace:*",
+    "@code-aio/code-aio-anonymous-user-id": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-otel": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis-plugin-logger-console": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-app-boot": "workspace:*",
+    "@code-aio/code-aio-bash-local": "workspace:*",
+    "@code-aio/code-aio-command-feedback": "workspace:*",
+    "@code-aio/code-aio-message-feedback": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-loader-smoke": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-checkpoint-policy": "workspace:*",
+    "@code-aio/code-aio-session-persistence-jsonl": "workspace:*",
+    "@code-aio/code-aio-session-telemetry": "workspace:*",
+    "@code-aio/code-aio-subprocess-local": "workspace:*",
+    "@code-aio/code-aio-anonymous-user-id": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-http-proxy": "workspace:*",
+    "@code-aio/code-aio-otel": "workspace:*"
+  }
+}

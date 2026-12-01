@@ -1,0 +1,22 @@
+/* Align with the shared compact Button used by the adjacent More action. */
+.button {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* The left sidebar's collapse button draws this same artwork at 16px. */
+.button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.expanded {
+  visibility: hidden;
+}
+
+/* The left sidebar's panel icon, mirrored: the divider moves to the right side. */
+.icon {
+  transform: scaleX(-1);
+}

@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "Code AIO Tool": { "command": "node", "env": { "KEY": "code-aio-fixture-token" }, "active": true, "description": "Old Code AIO tool" },
+    "remote": { "type": "streamable-http", "url": "https://example.com/code-aio", "headers": { "X-Token": "code-aio-header-token" } }
+  }
+}

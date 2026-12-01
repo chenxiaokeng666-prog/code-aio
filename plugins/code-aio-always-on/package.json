@@ -1,0 +1,31 @@
+{
+  "name": "@code-aio/code-aio-always-on",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Chat with persistent project bots and run their routines while Code AIO is open.",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["*.mjs", "client.js", "client.bots.js", "client.copy.js", "client.avatar.js", "client.open-bot-avatar.js", "LICENSE.open-bot-avatar", "README.md"],
+  "dependencies": {
+    "@code-aio/dsh-superagent": "workspace:~",
+    "@code-aio/code-aio-atomic-write": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-plugin-api": "workspace:*",
+    "@code-aio/code-aio-schedule": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "scripts": {
+    "test": "node --test tests/*.spec.mjs"
+  },
+  "codeAio": {
+    "client": {
+      "platform": "web",
+      "inject": ["@code-aio/code-aio-client-ui-agent-preset", "@code-aio/code-aio-client-ui-approval"]
+    }
+  }
+}

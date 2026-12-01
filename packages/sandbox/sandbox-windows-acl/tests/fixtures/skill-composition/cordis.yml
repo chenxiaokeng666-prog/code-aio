@@ -1,0 +1,4 @@
+- id: sandbox
+  name: '@code-aio/code-aio-sandbox-local'
+- id: skills
+  name: '@code-aio/code-aio-skill'

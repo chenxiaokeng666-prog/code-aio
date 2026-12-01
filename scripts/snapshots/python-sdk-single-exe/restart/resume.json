@@ -1,0 +1,25 @@
+{
+  "model": "resumed-smoke-model",
+  "final_response": "RESUMED_PROCESS_OK",
+  "eventTypes": [
+    "agent/inbox/spliced",
+    "turn/start",
+    "agent/inbox/spliced",
+    "step/start",
+    "user/message",
+    "request/header",
+    "request/context",
+    "assistant/message",
+    "step/end",
+    "turn/end"
+  ],
+  "selectionEvents": [
+    {
+      "type": "model/selection",
+      "data": {
+        "provider": "tokamak",
+        "model": "resumed-smoke-model"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+- insert:
+    - id: speech-to-text
+      name: '@code-aio/code-aio-experimental-speech-to-text'
+      config:
+        defaultProvider: sensevoice-local
+    - id: speech-to-text-sensevoice
+      name: '@code-aio/code-aio-experimental-speech-to-text-sensevoice'
+      config:
+        dataRoot: !!js codeAioHomePath('speech-to-text', 'sensevoice')
+    - id: api-speech-to-text
+      name: '@code-aio/code-aio-experimental-api-speech-to-text'
+    - id: ui-voice-input
+      name: '@code-aio/code-aio-experimental-client-ui-voice-input'

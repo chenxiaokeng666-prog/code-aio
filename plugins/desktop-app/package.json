@@ -1,0 +1,53 @@
+{
+  "name": "@code-aio/code-aio-desktop-app",
+  "description": "The Code AIO desktop bundle: the Code AIO theme, the read-only import of chats from the earlier Code AIO desktop app, the Preset Square catalog, the Downloads page and the Chat mode preset over code-aio-web-app",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./chat-policy": "./chat-policy.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "chat-policy.mjs",
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "codeAio": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@code-aio/dsh-generative-ui": "workspace:~",
+    "@code-aio/code-aio-agent-desktop": "workspace:*",
+    "@code-aio/code-aio-agent-preset": "workspace:*",
+    "@code-aio/code-aio-agent-settings": "workspace:*",
+    "@code-aio/code-aio-always-on": "workspace:*",
+    "@code-aio/code-aio-annotate": "workspace:*",
+    "@code-aio/code-aio-browser-use": "workspace:*",
+    "@code-aio/code-aio-client-ui-code-aio-theme": "workspace:*",
+    "@code-aio/code-aio-command-compact": "workspace:*",
+    "@code-aio/code-aio-compaction-basic": "workspace:*",
+    "@code-aio/code-aio-compaction-tool-result-pruner": "workspace:*",
+    "@code-aio/code-aio-diagnostics": "workspace:*",
+    "@code-aio/code-aio-downloads": "workspace:*",
+    "@code-aio/code-aio-hosts": "workspace:*",
+    "@code-aio/code-aio-browser": "workspace:*",
+    "@code-aio/code-aio-legacy-import": "workspace:*",
+    "@code-aio/code-aio-model-hub": "workspace:*",
+    "@code-aio/code-aio-notifications": "workspace:*",
+    "@code-aio/code-aio-onboarding": "workspace:*",
+    "@code-aio/code-aio-persona": "workspace:*",
+    "@code-aio/code-aio-preset-square": "workspace:*",
+    "@code-aio/code-aio-time-context": "workspace:*",
+    "@code-aio/code-aio-tokamak": "workspace:*",
+    "@code-aio/code-aio-tool-fs": "workspace:*",
+    "@code-aio/code-aio-tool-present": "workspace:*",
+    "@code-aio/code-aio-tool-skill": "workspace:*",
+    "@code-aio/code-aio-tool-web": "workspace:*",
+    "@code-aio/code-aio-status-bar": "workspace:*",
+    "@code-aio/code-aio-wall-of-quotes": "workspace:*"
+  }
+}

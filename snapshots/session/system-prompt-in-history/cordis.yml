@@ -1,0 +1,19 @@
+# In-history system prompt patch: the route must declare `systemPromptUpdate:
+# in-history` (re-recording needs such a provider route), and a fixture section
+# changes the rendered prompt after the first read, so the second step appends
+# a `system/message` after the cached history instead of replacing node 0.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-flash
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: !!js 'process.env.CODE_AIO_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- insert:
+    - id: in-history-prompt-update
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/in-history-prompt-update.ts'

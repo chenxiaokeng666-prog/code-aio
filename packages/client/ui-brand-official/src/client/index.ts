@@ -1,0 +1,25 @@
+/** Code AIO brand occupants: the sidebar and conversation-hero marks, and the sidebar name with its release stage. */
+import type { Context as ClientContext } from '@code-aio/cordis'
+import type {} from '@code-aio/code-aio-client-ui-renderer/client'
+import type {} from '@code-aio/code-aio-client-ui-sidebar/client'
+import type {} from '@code-aio/code-aio-client-ui-conversation/client'
+import type {} from '@code-aio/code-aio-client-locale/client'
+import { OfficialBrandMark, OfficialBrandName } from './Brand.tsx'
+import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
+
+/** Required services: the UI slot registry and the copy dictionaries. */
+export const inject = ['slots', 'locale']
+
+/**
+ * Fill the sidebar and hero marks with the Code AIO logo, and the sidebar name with "Code AIO" and its release
+ * stage, in every build profile. The sidebar's local-build label (name plus build number) is replaced.
+ * @param ctx - Client root context.
+ */
+export function apply(ctx: ClientContext): void {
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'brand: copy dictionaries')
+  ctx.slots.inject('conversation.hero.brand.mark', () =>
+    ctx.slots.register({ name: 'conversation.hero.brand.mark' }, OfficialBrandMark))
+  ctx.slots.inject('sidebar.brand.mark', () => ctx.slots.register({ name: 'sidebar.brand.mark' }, OfficialBrandMark))
+  ctx.slots.inject('sidebar.brand.name', () =>
+    ctx.slots.register({ name: 'sidebar.brand.name', locale: NS }, OfficialBrandName))
+}

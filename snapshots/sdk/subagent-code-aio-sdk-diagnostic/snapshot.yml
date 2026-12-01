@@ -1,0 +1,8 @@
+version: 1
+scenario: subagent-code-aio-sdk-diagnostic
+profile: sdk
+composition: sdk-code-aio-sdk-diagnostic
+recording: live
+header:
+  class: sdk-code-aio-sdk-diagnostic
+  pin: true

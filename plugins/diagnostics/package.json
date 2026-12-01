@@ -1,0 +1,24 @@
+{
+  "name": "@code-aio/code-aio-diagnostics",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Copy or save a redacted diagnostic report and open Code AIO's logs, from a failed chat and from Settings > About.",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.mjs", "report.mjs", "client.js", "client.locale.js", "README.md"],
+  "dependencies": {
+    "@code-aio/code-aio-native-command": "workspace:*",
+    "@code-aio/code-aio-plugin-api": "workspace:*"
+  },
+  "codeAio": {
+    "client": {
+      "platform": "web",
+      "inject": ["@code-aio/code-aio-client-ui-primitives"]
+    }
+  }
+}

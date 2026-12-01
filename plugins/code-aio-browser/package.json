@@ -1,0 +1,30 @@
+{
+  "name": "@code-aio/code-aio-browser",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Control a connected Chrome profile through the Code AIO Browser extension.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.mjs", "bridge.mjs", "tools.mjs"],
+  "scripts": {
+    "test": "node --test tests/*.spec.mjs"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-browser-use": "workspace:*",
+    "@code-aio/code-aio-tools": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-mcp-client": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-tool-testkit": "workspace:*",
+    "@types/ws": "^8.18.1"
+  }
+}

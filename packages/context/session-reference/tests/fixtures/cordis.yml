@@ -1,0 +1,11 @@
+- name: '@code-aio/code-aio-session'
+- name: '@code-aio/code-aio-system-prompt'
+- name: '@code-aio/code-aio-tools'
+- name: '@code-aio/code-aio-tool-executor-native'
+- name: '@code-aio/code-aio-session-projection'
+- name: '@code-aio/code-aio-session-query-sqlite'
+  config:
+    path: ':memory:'
+    openAt: never
+- name: '@code-aio/code-aio-session-reference'
+- name: './source-session.ts'

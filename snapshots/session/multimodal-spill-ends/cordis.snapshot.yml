@@ -1,0 +1,67 @@
+# Keyless replay for the read-image success scenario. This profile patch swaps
+# the adapter and re-pins the recorded vision model. The replay catalog declares image input,
+# so the strict read_image gate accepts the route and the tool result carries
+# the durable image block.
+- id: agent-default-model
+  name: '@code-aio/code-aio-agent-default-model'
+  config:
+    provider: tokamak-official
+    model: tokamak-1-vision
+
+- id: session-persistence-jsonl
+  name: '@code-aio/code-aio-session-persistence-jsonl'
+  config:
+    root: !!js codeAioHomePath('sessions')
+    compression: none
+
+- id: agent-instructions
+  name: '@code-aio/code-aio-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: system-prompt
+  name: '@code-aio/code-aio-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-1-preview
+                inputModalities: [text]
+              - id: tokamak-1-pro
+                inputModalities: [text]
+              - id: tokamak-1-vision
+                inputModalities: [text, image]
+                imageRequestTokens: 169
+
+- id: attachment-local
+  name: '@code-aio/code-aio-attachment-local'
+
+- id: spill-policy
+  name: '@code-aio/code-aio-spill-policy'
+  config:
+    maxInlineTokens: 1000
+
+- insert:
+    - name: './fixture.mjs'
+
+- id: spill-local
+  name: '@code-aio/code-aio-spill-local'
+  config:
+    root: !!js process.env.CODE_AIO_SNAPSHOT_SPILL_ROOT ?? './.spill'
+
+- insert:
+    - id: snapshot-spill-locators
+      name: ../../../scripts/snapshot-spill-locators.ts
+      config:
+        root: !!js process.env.CODE_AIO_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.CODE_AIO_SNAPSHOT_SPILL_LOCATOR_ROOT

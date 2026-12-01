@@ -1,0 +1,14 @@
+- menu:
+  - text: Group by
+  - menuitem "Project"
+  - menuitem "Project tree"
+  - menuitem "In one list"
+  - separator
+  - text: Order by
+  - menuitem "Manual"
+  - menuitem "Last updated"
+  - separator
+  - text: Filter sessions
+  - menuitem "Hide archived"
+  - menuitem "All conversations (show archived)"
+  - menuitem "Archived only"

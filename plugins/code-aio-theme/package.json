@@ -1,0 +1,31 @@
+{
+  "name": "@code-aio/code-aio-client-ui-code-aio-theme",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Code AIO's look for the desktop app: palette, sidebar, appearance and agent settings, and window controls.",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-credentials": "workspace:*",
+    "@code-aio/code-aio-http-proxy": "workspace:*",
+    "@code-aio/code-aio-mcp-client": "workspace:*",
+    "@code-aio/code-aio-plugin-api": "workspace:*",
+    "@code-aio/code-aio-skill-filesystem": "workspace:*",
+    "@code-aio/schemastery": "workspace:~",
+    "js-yaml": "^4.3.2",
+    "@modelcontextprotocol/client": "2.2.0"
+  },
+  "codeAio": {
+    "client": {
+      "platform": "web",
+      "external": [
+        "@code-aio/code-aio-api-workspace-controller/client"
+      ],
+      "inject": []
+    }
+  }
+}

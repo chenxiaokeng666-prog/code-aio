@@ -1,0 +1,18 @@
+- insert:
+    - id: llm-replay
+      name: '@code-aio/code-aio-llm-replay'
+      config:
+        providers:
+          - id: tokamak-official
+            name: Tokamak
+            models:
+              - id: tokamak-flash
+                inputModalities: [text, image]
+                contextWindow: 1000000
+
+- id: compaction-basic
+  config:
+    thresholdRatio: 0.001
+    headroomTokens: 256
+    retainTokens: 64
+    maxTokens: 256

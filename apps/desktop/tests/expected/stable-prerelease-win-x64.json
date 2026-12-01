@@ -1,0 +1,38 @@
+[
+  {
+    "environment": "test",
+    "version": "1.2.3-alpha.1",
+    "keys": [
+      "code-aio-desk/0123456789abcdef0123456789abcdef/bin/win-x64/stable/code-aio-1.2.3-alpha.1-win-x64.exe",
+      "code-aio-desk/0123456789abcdef0123456789abcdef/bin/win-x64/stable/code-aio-1.2.3-alpha.1-win-x64.exe.blockmap",
+      "code-aio-desk/0123456789abcdef0123456789abcdef/feeds/win-x64/stable.yml"
+    ]
+  },
+  {
+    "environment": "test",
+    "version": "1.2.3-rc.1",
+    "keys": [
+      "code-aio-desk/0123456789abcdef0123456789abcdef/bin/win-x64/stable/code-aio-1.2.3-rc.1-win-x64.exe",
+      "code-aio-desk/0123456789abcdef0123456789abcdef/bin/win-x64/stable/code-aio-1.2.3-rc.1-win-x64.exe.blockmap",
+      "code-aio-desk/0123456789abcdef0123456789abcdef/feeds/win-x64/stable.yml"
+    ]
+  },
+  {
+    "environment": "production",
+    "version": "1.2.3-alpha.1",
+    "keys": [
+      "code-aio-desk/bin/win-x64/stable/code-aio-1.2.3-alpha.1-win-x64.exe",
+      "code-aio-desk/bin/win-x64/stable/code-aio-1.2.3-alpha.1-win-x64.exe.blockmap",
+      "code-aio-desk/feeds/win-x64/stable.yml"
+    ]
+  },
+  {
+    "environment": "production",
+    "version": "1.2.3-rc.1",
+    "keys": [
+      "code-aio-desk/bin/win-x64/stable/code-aio-1.2.3-rc.1-win-x64.exe",
+      "code-aio-desk/bin/win-x64/stable/code-aio-1.2.3-rc.1-win-x64.exe.blockmap",
+      "code-aio-desk/feeds/win-x64/stable.yml"
+    ]
+  }
+]

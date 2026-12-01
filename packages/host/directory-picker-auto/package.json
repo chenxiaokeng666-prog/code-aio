@@ -1,0 +1,56 @@
+{
+  "name": "@code-aio/code-aio-host-directory-picker-auto",
+  "description": "Adaptive chooser of the directory-picker seam: resolves the host situation at boot and mounts the native or browse backend for the Code AIO web GUI host",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/host/directory-picker-auto"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-ui-directory-picker-browse": "workspace:*",
+    "@code-aio/code-aio-client-ui-directory-picker-native": "workspace:*",
+    "@code-aio/code-aio-host-directory-picker-browse": "workspace:*",
+    "@code-aio/code-aio-host-directory-picker-native": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cordis-plugin-include": "workspace:~",
+    "@code-aio/cordis-plugin-loader": "workspace:~",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-ui-directory-picker-browse": "workspace:*",
+    "@code-aio/code-aio-client-ui-directory-picker-native": "workspace:*",
+    "@code-aio/code-aio-host-directory-picker": "workspace:*",
+    "@code-aio/code-aio-host-directory-picker-browse": "workspace:*",
+    "@code-aio/code-aio-host-directory-picker-native": "workspace:*",
+    "@code-aio/code-aio-host-webserver": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-launch-environment": "workspace:*"
+  }
+}

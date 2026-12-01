@@ -1,0 +1,106 @@
+/* Icon-row Turn-usage pill (data icon + turn total); its click-open dialog
+   wears the shared stat-dialog.module.css skin. */
+
+.root {
+  display: inline-flex;
+  min-width: 0;
+}
+
+/* Adjacent stat pills (usage then time) rebate part of their combined internal
+   padding so the pair reads as one cluster inside the row's 8px flex gap,
+   while keeping 2px clear between their hover backgrounds. */
+.root + .root {
+  margin-left: -6px;
+}
+
+/* The information pills use the action icons' resting color and their 6px inset, so the first
+   figure's icon follows the action icons at their own 20px glyph-to-glyph rhythm. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: calc(28px + var(--code-aio-content-font-delta, 0px));
+  padding: 6px;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: calc(var(--code-aio-content-font-size-secondary, 13px) - 1px);
+  font-variant-numeric: tabular-nums;
+  line-height: calc(24px + var(--code-aio-content-font-delta, 0px));
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The figures sit in one row of icon-plus-value groups, 12px apart (the gap the clock keeps
+   too); a narrow column clips the trailing groups instead of overflowing the pill. */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* Only the collapsed narrow pill shows a lone icon. */
+.narrowIcon {
+  display: none;
+}
+
+/* A pictorial stat icon beside 12px figures is 14px, the inline-meta pairing used across the
+   app; the lone narrow icon stands in for an action, so it takes the action icons' 16px. */
+.label svg {
+  width: calc(14px + var(--code-aio-content-font-delta, 0px));
+  height: calc(14px + var(--code-aio-content-font-delta, 0px));
+  flex: none;
+}
+
+.narrowIcon {
+  width: calc(16px + var(--code-aio-content-font-delta, 0px));
+  height: calc(16px + var(--code-aio-content-font-delta, 0px));
+  flex: none;
+}
+
+.trigger[aria-expanded='true'] {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-tertiary);
+}
+
+@media (hover: hover) {
+  .trigger:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+    color: var(--dsw-alias-label-tertiary);
+  }
+}
+
+/* Narrow viewport: the pills collapse to bare icons with the sibling
+   `.action` geometry (28px circle, 6px padding, centered glyph); the
+   label-padding rebate no longer applies, so the pair keeps the row's plain
+   8px rhythm. The dialogs keep the words. */
+@media (max-width: 480px) {
+  .trigger {
+    justify-content: center;
+    width: calc(28px + var(--code-aio-content-font-delta, 0px));
+    padding: 6px;
+  }
+
+  .trigger .label {
+    display: none;
+  }
+
+  .trigger .narrowIcon {
+    display: block;
+  }
+
+  .root + .root {
+    margin-left: 0;
+  }
+}

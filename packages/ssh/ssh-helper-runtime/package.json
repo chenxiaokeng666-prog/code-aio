@@ -1,0 +1,64 @@
+{
+  "name": "@code-aio/code-aio-ssh-helper-runtime",
+  "description": "Private executable carrier for the POSIX SSH helper and managed workers",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-app-boot": "workspace:*",
+    "@code-aio/code-aio-fs-ssh": "workspace:*",
+    "@code-aio/code-aio-subprocess-ssh": "workspace:*",
+    "@code-aio/code-aio-sandbox-ssh": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/cosmokit": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-fs": "workspace:*",
+    "@code-aio/code-aio-fs-local": "workspace:*",
+    "@code-aio/code-aio-fs-sandbox": "workspace:*",
+    "@code-aio/code-aio-http-proxy": "workspace:*",
+    "@code-aio/code-aio-lazy-require": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-ptc-runtime": "workspace:*",
+    "@code-aio/code-aio-ptc-runtime-node": "workspace:*",
+    "@code-aio/code-aio-sandbox": "workspace:*",
+    "@code-aio/code-aio-sandbox-local": "workspace:*",
+    "@code-aio/code-aio-sandbox-policy": "workspace:*",
+    "@code-aio/code-aio-sandbox-windows-acl": "workspace:*",
+    "@code-aio/code-aio-scope": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-projection": "workspace:*",
+    "@code-aio/code-aio-skill": "workspace:*",
+    "@code-aio/code-aio-ssh": "workspace:*",
+    "@code-aio/code-aio-subprocess": "workspace:*",
+    "@code-aio/code-aio-subprocess-local": "workspace:*",
+    "@code-aio/code-aio-system-prompt": "workspace:*",
+    "@code-aio/code-aio-timeout": "workspace:*",
+    "@code-aio/code-aio-typert-protocol": "workspace:*",
+    "@code-aio/code-aio-util-crypto": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@code-aio/code-aio-win32-process": "workspace:*",
+    "@code-aio/node-addon-system": "workspace:~",
+    "@code-aio/schemastery": "workspace:~"
+  }
+}

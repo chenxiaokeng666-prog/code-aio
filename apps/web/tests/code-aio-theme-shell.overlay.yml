@@ -1,0 +1,8 @@
+# Test-only composition: mount the Code AIO theme and the model Hub over the shipped
+# Web surface, the way the desktop bundle patch inserts them, so the sidebar,
+# the project page, the model menu rows and the hover motion run in a real browser.
+- insert:
+    - id: code-aio-theme
+      name: '@code-aio/code-aio-client-ui-code-aio-theme'
+    - id: code-aio-model-hub
+      name: '@code-aio/code-aio-model-hub'

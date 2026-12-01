@@ -1,0 +1,62 @@
+{
+  "finalResponse": "MAIN_RESPONSE",
+  "auditEvents": [
+    {
+      "type": "plugin:translator/request",
+      "seq": 3,
+      "time": 0,
+      "ignorable": true,
+      "data": {
+        "provider": "bing",
+        "text": "Original paragraph",
+        "sourceLanguage": "auto",
+        "targetLanguage": "zh",
+        "recipe": "[\"bing-edge-v1\",\"f429fd40084d6abb2692ac00636bb2c1f09d7ffb4e8066921a2a2a07575d4d39\"]"
+      }
+    },
+    {
+      "type": "plugin:translator/result",
+      "seq": 4,
+      "time": 0,
+      "ignorable": true,
+      "data": {
+        "requestSeq": 3,
+        "text": "翻译结果"
+      }
+    }
+  ],
+  "auditNotifications": [
+    {
+      "method": "session.event",
+      "event": {
+        "type": "plugin:translator/request",
+        "seq": 3,
+        "time": 0,
+        "ignorable": true,
+        "data": {
+          "provider": "bing",
+          "text": "Original paragraph",
+          "sourceLanguage": "auto",
+          "targetLanguage": "zh",
+          "recipe": "[\"bing-edge-v1\",\"f429fd40084d6abb2692ac00636bb2c1f09d7ffb4e8066921a2a2a07575d4d39\"]"
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "event": {
+        "type": "plugin:translator/result",
+        "seq": 4,
+        "time": 0,
+        "ignorable": true,
+        "data": {
+          "requestSeq": 3,
+          "text": "翻译结果"
+        }
+      }
+    }
+  ],
+  "assistantTexts": [
+    "MAIN_RESPONSE"
+  ]
+}

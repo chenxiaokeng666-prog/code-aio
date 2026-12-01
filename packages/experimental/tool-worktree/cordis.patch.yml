@@ -1,0 +1,5 @@
+- insert:
+    - id: worktree
+      name: '@code-aio/code-aio-experimental-worktree'
+    - id: tool-worktree
+      name: '@code-aio/code-aio-experimental-tool-worktree'

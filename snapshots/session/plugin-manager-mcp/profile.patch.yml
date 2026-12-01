@@ -1,0 +1,9 @@
+- insert:
+    - id: demo
+      name: '@code-aio/code-aio-mcp-client'
+      disabled: true
+      config:
+        serverName: demo
+        transport: streamable-http
+        url: !!js process.env.CODE_AIO_MCP_DEMO_URL
+        failOnStartupError: true

@@ -1,0 +1,87 @@
+/**
+ * A per-agent persona as a composable row.
+ *
+ * `code-aio-system-prompt` owns the global persona as its own config, and registers
+ * that section unconditionally — so this row is **scope-only**. Mounted inside
+ * an agent preset it shadows the deployment persona for that one session,
+ * exactly like the per-child persona `code-aio-subagent` installs; mounted globally
+ * it collides with the registry's own registration and fails loud.
+ *
+ * That constraint is the reason the row exists. An agent preset cannot mount
+ * the prompt registry itself, so without a row of its own a preset could
+ * change an agent's tools but never its identity.
+ * @module @code-aio/code-aio-persona
+ */
+
+import type { Context } from '@code-aio/cordis'
+import z from '@code-aio/schemastery'
+import type { } from '@code-aio/code-aio-system-prompt'
+import { PERSONA_PREFIX_SECTION, PERSONA_SUFFIX_SECTION } from '@code-aio/code-aio-system-prompt'
+
+export { PERSONA_PREFIX_SECTION, PERSONA_SUFFIX_SECTION }
+
+/** Cordis plugin name. */
+export const name = 'persona'
+
+/** The prompt registry this row contributes to. */
+export const inject = ['systemPrompt']
+
+/** Plugin config: the persona text this composition contributes. */
+export interface Config {
+  /**
+   * Persona prose rendered as the `deployment:persona-prefix` section. A template:
+   * complete `{{…}}` groups interpolate strictly against registered prompt
+   * variables. Empty text drops the section at render, matching the registry.
+   */
+  prefix: string
+  /**
+   * Persona suffix template rendered after first-party guidance. Omitted or empty
+   * text shadows the deployment suffix away; interpolation is strict.
+   */
+  suffix?: string
+  /** Make the prefix the complete system prompt, suppressing the suffix and every other section except {@link keep}. */
+  complete?: boolean
+  /** With `complete`, prompt section names kept after the prefix whenever a mounted plugin registers them. */
+  keep?: string[]
+  /** Suppress dynamic runtime-context snapshots for this persona's agent scope. */
+  includeRuntimeContext?: boolean
+  /**
+   * Resolve `{{variable}}` groups in the prefix and suffix; defaults to true.
+   * False keeps imported persona prose literal, so braces a user wrote are not
+   * re-read as prompt variables.
+   */
+  interpolate?: boolean
+}
+
+/** Runtime schema for the persona row. */
+export const Config: z<Config> = z.object({
+  prefix: z.string().required(),
+  suffix: z.string().default(''),
+  complete: z.boolean().default(false),
+  keep: z.array(z.string()).default([]),
+  includeRuntimeContext: z.boolean().default(true),
+  interpolate: z.boolean().default(true),
+})
+
+/**
+ * Register the persona prefix and suffix sections for the mounting context's scope.
+ * @param ctx - an agent scope context; an unscoped context collides with the
+ * prompt registry's own persona registration and rejects.
+ * @param config - the prefix, suffix, and complete-prompt policy.
+ */
+export function apply(ctx: Context, config: Config): void {
+  ctx.effect(() => ctx.systemPrompt.section({
+    name: PERSONA_PREFIX_SECTION,
+    order: ctx.systemPrompt.getSectionOrder('DEPLOYMENT_PERSONA_PREFIX'),
+    text: config.prefix,
+    ...(config.complete ? { complete: true, keep: config.keep ?? [] } : {}),
+    ...(config.interpolate === false ? { interpolate: false } : {}),
+  }), 'persona.section()')
+  ctx.effect(() => ctx.systemPrompt.section({
+    name: PERSONA_SUFFIX_SECTION,
+    order: ctx.systemPrompt.getSectionOrder('DEPLOYMENT_PERSONA_SUFFIX'),
+    text: config.suffix ?? '',
+    ...(config.interpolate === false ? { interpolate: false } : {}),
+  }), 'persona.suffix()')
+  if (!(config.includeRuntimeContext ?? true)) ctx.systemPrompt.suppressRuntimeContext()
+}

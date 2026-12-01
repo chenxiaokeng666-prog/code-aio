@@ -1,0 +1,23 @@
+{
+  "name": "@code-aio/code-aio-wall-of-quotes",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Show a random quote on the new-chat page instead of a fixed greeting, from built-in and your own quote lists.",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.mjs", "client.js", "client.quotes.js", "README.md"],
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "codeAio": {
+    "client": {
+      "platform": "web",
+      "inject": ["@code-aio/code-aio-client-ui-primitives"]
+    }
+  }
+}

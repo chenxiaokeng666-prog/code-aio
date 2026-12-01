@@ -1,0 +1,17 @@
+- text: code-aio-{{worktree}} Worktree · from release
+- button "Copy worktree path"
+- heading "Change requests of this Session · 1" [level=3]
+- button "Refresh status"
+- list:
+  - listitem:
+    - 'img "Change request state: Needs attention"'
+    - link "Add the pull request panel":
+      - /url: https://github.com/octo/demo/pull/7
+    - text: "#7 feat → main"
+    - button "Open in browser"
+    - button "Copy change request link"
+    - 'button "Remove #7 from this Session"'
+    - 'button "Collapse #7" [expanded]'
+    - button "Checks 1 checks loaded; more available"
+    - text: Review Review required · 1 unresolved Merge No conflicts
+    - 'button "View the changes of #7: 128 lines added, 14 lines deleted"': Changes +128 −14

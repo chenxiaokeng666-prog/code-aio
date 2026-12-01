@@ -1,0 +1,132 @@
+name: E2E (real Tokamak API)
+
+# Real-API end-to-end suite (`pnpm run test:e2e`). Unlike ci.yml this job
+# consumes the TOKAMAK_API_KEY secret (exposed as the env var the tests
+# read) and hits the external API at
+# https://api.tokamak.sh/v1 (TOKAMAK_BASE_URL is pinned explicitly so a
+# stray repo-root .env can't redirect the run).
+#
+# pull_request IS a trigger, but GitHub withholds repo secrets from BOTH forked
+# PRs and Dependabot PRs (the latter are same-repo, fork==false, but still
+# keyless). The job-level `if:` below skips the whole job for those untrusted
+# PRs. The Dependabot test keys on the PR AUTHOR (pull_request.user.login), not
+# github.actor (the run trigger) — a maintainer reopening a Dependabot PR would
+# make github.actor human while the PR is still keyless. On trusted events the
+# `secret` job checks whether the repository secret is configured; without it
+# the suite is disabled with a notice instead of failing, and the e2e job is
+# skipped rather than reporting a self-skipped false green. Adding the secret
+# re-enables the suite without a workflow change. A job skipped by a job-level
+# `if:` reports as a SUCCESSFUL check, so this workflow is safe to use as a
+# required status check if desired.
+#
+# SECURITY — NEVER change this trigger to `pull_request_target`. `pull_request`
+# checks out and runs the PR's HEAD code WITHOUT secrets for forks, which is what
+# keeps an untrusted fork from exfiltrating the key. `pull_request_target` runs
+# in the BASE repo's context WITH secrets while still able to check out untrusted
+# fork code — a textbook key-leak vector, especially once this repo is public.
+# The fork/secret model and its public-repo implications are recorded in
+# .agents/notes/implemented/testing/2026-06-19-real-api-e2e-ci.md.
+#
+# Note: scheduled triggers are auto-disabled after 60 days of repo inactivity;
+# push/pull_request/workflow_dispatch act as backstops.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # 00:17 UTC nightly = 08:17 Asia/Shanghai — off the top-of-hour cron stampede.
+    - cron: '17 0 * * *'
+
+# Keep only the newest validation in each workflow/ref, including main
+# pushes, nightly runs, and manual dispatches.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: this job only reads the repo to run tests.
+permissions:
+  contents: read
+
+env:
+  # CI runs must never report to the production telemetry endpoint baked
+  # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
+  CODE_AIO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  secret:
+    runs-on: ubuntu-latest
+    name: e2e secret check
+    # Run on every trusted event. Skip untrusted PRs (forks + Dependabot) where
+    # the secret is withheld by GitHub rather than unconfigured.
+    if: >-
+      github.event_name != 'pull_request'
+      || !(github.event.pull_request.head.repo.fork || github.event.pull_request.user.login == 'dependabot[bot]')
+    timeout-minutes: 5
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - name: Check TOKAMAK_API_KEY
+        id: check
+        env:
+          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
+        run: |
+          if [ -z "${TOKAMAK_API_KEY:-}" ]; then
+            echo "::notice title=Real-API e2e disabled::The TOKAMAK_API_KEY repository secret is not configured, so the real-API e2e suite is disabled. An admin can add the secret to enable it."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  e2e:
+    runs-on: >-
+      ${{ vars.CODE_AIO_CI_FAILOVER_LINUX == 'blacksmith'
+          && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    name: e2e
+    needs: secret
+    if: needs.secret.outputs.configured == 'true'
+    # Profile e2e files can each own several complete code-aio subprocess trees, so
+    # four file workers preserve process/PTY headroom. Tests retain 120s/test
+    # and retry 2; 45m still bounds retry storms against a slow API.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v5.0.0
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install (immutable)
+        run: pnpm install --frozen-lockfile
+
+      # The with-key escalation e2e self-skips without a usable runner. Prepare
+      # bwrap so trusted CI exercises it; the functional probe remains the
+      # authority on whether the runner can use the sandbox.
+      - name: Prepare bubblewrap (unrestrict userns)
+        run: bash scripts/prepare-ci-bubblewrap.sh
+
+      # The e2e suites boot the example bins in `lib` mode (CODE_AIO_EXAMPLE_MODE=lib):
+      # the built artifact under plain Node, resolving plugins through real package
+      # exports — the shape a real consumer runs. That requires a prior build.
+      - name: Build (lib for the e2e example bins)
+        run: ${{ github.event_name == 'pull_request' && 'pnpm run build:artifacts --profile official' || 'pnpm run build:official' }}
+
+      - name: Prepare Office runtime
+        run: pnpm run prepare:primary-runtime --target linux-x64 --output .cache/e2e-office
+
+      # Real-API end-to-end tests only. The keyless gates (lint/typecheck/
+      # coverage/snapshot/etc.) already run in ci.yml (pull requests) and
+      # ci-master.yml (main push standby).
+      # TOKAMAK_BASE_URL is pinned to the external API; the secret is scoped to
+      # this step (and the secret check) only — never exposed to checkout/setup/install.
+      - name: E2E tests (real Tokamak API)
+        env:
+          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
+          TOKAMAK_BASE_URL: https://api.tokamak.sh/v1
+          CODE_AIO_PRIMARY_RUNTIME: ${{ github.workspace }}/.cache/e2e-office/primary-runtime
+          CODE_AIO_E2E_MAX_WORKERS: 6
+          CODE_AIO_EXAMPLE_MODE: lib
+        run: pnpm run test:e2e

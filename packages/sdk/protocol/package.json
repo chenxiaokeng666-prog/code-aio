@@ -1,0 +1,44 @@
+{
+  "name": "@code-aio/code-aio-sdk-protocol",
+  "description": "Shared wire protocol for the Code AIO SDK runtime: the newline-delimited JSON-RPC stdio transport and the named request, result, and notification types spoken between the runtime server and SDK clients",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/sdk/protocol"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/code-aio-commands": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-user-questions": "workspace:*"
+  },
+  "devDependencies": {
+    "@code-aio/code-aio-commands": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-user-questions": "workspace:*"
+  }
+}

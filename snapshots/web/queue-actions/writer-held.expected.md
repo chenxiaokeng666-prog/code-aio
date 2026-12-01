@@ -1,0 +1,7 @@
+- alert: This session is already in use, possibly by another running Code AIO instance (such as code-aio web or the desktop app). Quit other running Code AIO instances and try again.
+- textbox "Message or run a task, / commands, @ files or sessions":
+  - paragraph: Queue submission to retry
+- button "Add files or run commands"
+- 'button "Access mode, current: Project Write"': Project Write
+- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Queue message"

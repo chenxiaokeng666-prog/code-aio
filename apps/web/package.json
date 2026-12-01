@@ -1,0 +1,81 @@
+{
+  "name": "@code-aio/code-aio-web-frontend",
+  "description": "Web application entry: vite build over the @code-aio/code-aio-client-web shell library; dist/ served by apps/cli's code-aio web",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "apps/web"
+  },
+  "type": "module",
+  "exports": {
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/preview.html",
+    "!dist/preview"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "watch": "vite build --watch --no-emptyOutDir",
+    "build:preview": "pnpm --filter @code-aio/code-aio-experimental-webworker-runtime exec tsdown && pnpm --filter @code-aio/code-aio-experimental-webworker-packer exec tsdown && vite build && code-aio-pack-vfs-image --out dist/preview/vfs-image.tar.gz",
+    "serve:preview": "http-server dist -a 0.0.0.0 -p 4173 -c-1",
+    "render:app-icons": "tsx scripts/render-app-icons.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@code-aio/cordis-plugin-group": "workspace:~",
+    "@code-aio/code-aio-client-modules": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-llm-mock-server": "workspace:*",
+    "@code-aio/code-aio-client-test-runtime": "workspace:*",
+    "@code-aio/code-aio-client-ui-deliverables": "workspace:*",
+    "@code-aio/code-aio-client-ui-dockkit": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-client-web": "workspace:*",
+    "@code-aio/code-aio-cmdline": "workspace:*",
+    "@code-aio/code-aio-pwsh-local": "workspace:*",
+    "@code-aio/code-aio-agent-team": "workspace:*",
+    "@code-aio/code-aio-experimental-webworker-packer": "workspace:*",
+    "@code-aio/code-aio-experimental-webworker-runtime": "workspace:*",
+    "@code-aio/code-aio-remote-mock": "workspace:*",
+    "@code-aio/code-aio-session-projection-cache": "workspace:*",
+    "@code-aio/code-aio-tool-testkit": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@types/node": "^22.20.1",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "http-server": "^14.1.1",
+    "fflate": "^0.8.2",
+    "playwright": "^1.49.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "0.35.5",
+    "typescript": "^6.0.3",
+    "vite": "^6.4.4",
+    "vitest": "^4.1.11",
+    "ws": "8.21.3",
+    "@code-aio/code-aio-client-ui-theme": "workspace:*",
+    "@code-aio/code-aio-launch-environment": "workspace:*",
+    "@code-aio/code-aio-workspace-changes": "workspace:*",
+    "@code-aio/code-aio-subprocess-local": "workspace:*",
+    "@code-aio/code-aio-experimental-auto-review": "workspace:*",
+    "@code-aio/code-aio-experimental-speech-to-text": "workspace:*",
+    "@code-aio/code-aio-experimental-voice-input-bundle": "workspace:*",
+    "@code-aio/code-aio-experimental-cot-translation-bundle": "workspace:*",
+    "@code-aio/code-aio-experimental-worktree": "workspace:*",
+    "@code-aio/code-aio-experimental-plugin-market-bundle": "workspace:*",
+    "@code-aio/code-aio-experimental-forge-bundle": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/code-aio-message-quotes": "workspace:*"
+  }
+}

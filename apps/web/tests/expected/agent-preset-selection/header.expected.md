@@ -1,0 +1,4 @@
+- navigation "Session hierarchy": Seeded turn
+- button "1 subagent"
+- button "More actions"
+- button "Open right sidebar"

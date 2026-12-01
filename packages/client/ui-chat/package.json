@@ -1,0 +1,117 @@
+{
+  "name": "@code-aio/code-aio-client-ui-chat",
+  "description": "Chat Conversation target, node definitions, renderers, and details surface",
+  "version": "0.2.2-rc.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/locnguyen1986/code-aio.git",
+    "directory": "packages/client/ui-chat"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./assets/*": "./lib/assets/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "codeAio": {
+    "client": {
+      "inject": [
+        "@code-aio/code-aio-api-session-controller",
+        "@code-aio/code-aio-api-workspace-controller",
+        "@code-aio/code-aio-client-connection",
+        "@code-aio/code-aio-client-locale",
+        "@code-aio/code-aio-client-ui-conversation",
+        "@code-aio/code-aio-client-ui-input-trigger",
+        "@code-aio/code-aio-client-ui-layout",
+        "@code-aio/code-aio-client-ui-renderer",
+        "@code-aio/code-aio-client-ui-session",
+        "@code-aio/code-aio-client-ui-settings",
+        "@code-aio/code-aio-client-ui-settings-general",
+        "@code-aio/code-aio-client-ui-sidebar-right",
+        "@code-aio/code-aio-client-ui-workspace",
+        "@code-aio/code-aio-client-ui-file-drag",
+        "@code-aio/code-aio-client-ui-context-menu"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@code-aio/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@code-aio/cordis": "workspace:~",
+    "@code-aio/code-aio-agent": "workspace:*",
+    "@code-aio/code-aio-api-llama-cpp-controller": "workspace:*",
+    "@code-aio/code-aio-api-remotes": "workspace:*",
+    "@code-aio/code-aio-api-session-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-controller": "workspace:*",
+    "@code-aio/code-aio-api-workspace-files": "workspace:*",
+    "@code-aio/code-aio-attachment": "workspace:*",
+    "@code-aio/code-aio-brand": "workspace:*",
+    "@code-aio/code-aio-client-connection": "workspace:*",
+    "@code-aio/code-aio-client-locale": "workspace:*",
+    "@code-aio/code-aio-client-store": "workspace:*",
+    "@code-aio/code-aio-client-ui-approval": "workspace:*",
+    "@code-aio/code-aio-client-ui-conversation": "workspace:*",
+    "@code-aio/code-aio-client-ui-input-trigger": "workspace:*",
+    "@code-aio/code-aio-client-ui-layout": "workspace:*",
+    "@code-aio/code-aio-client-ui-primitives": "workspace:*",
+    "@code-aio/code-aio-client-ui-renderer": "workspace:*",
+    "@code-aio/code-aio-client-ui-session": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings": "workspace:*",
+    "@code-aio/code-aio-client-ui-settings-general": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar-browser": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar-documentpreview": "workspace:*",
+    "@code-aio/code-aio-client-ui-sidebar-right": "workspace:*",
+    "@code-aio/code-aio-client-ui-slots": "workspace:*",
+    "@code-aio/code-aio-client-ui-workspace": "workspace:*",
+    "@code-aio/code-aio-commands": "workspace:*",
+    "@code-aio/code-aio-compaction": "workspace:*",
+    "@code-aio/code-aio-llm": "workspace:*",
+    "@code-aio/code-aio-llm-retry": "workspace:*",
+    "@code-aio/code-aio-session": "workspace:*",
+    "@code-aio/code-aio-session-stats": "workspace:*",
+    "@code-aio/code-aio-session-turn-outline": "workspace:*",
+    "@code-aio/code-aio-subagent": "workspace:*",
+    "@code-aio/code-aio-token-meter": "workspace:*",
+    "@code-aio/code-aio-util-workspace-path": "workspace:*",
+    "@code-aio/code-aio-tool-executor-ptc": "workspace:*",
+    "@code-aio/code-aio-util-values": "workspace:*",
+    "@tanstack/react-virtual": "3.14.10",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@code-aio/code-aio-settings": "workspace:*",
+    "@code-aio/code-aio-client-product-analytics": "workspace:*",
+    "@code-aio/code-aio-client-ui-file-drag": "workspace:*",
+    "@code-aio/code-aio-client-ui-context-menu": "workspace:*"
+  },
+  "dependencies": {
+    "@code-aio/schemastery": "workspace:~"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/assets",
+    "lib/types/**/*.d.ts"
+  ]
+}
