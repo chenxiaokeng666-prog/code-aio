@@ -15,12 +15,12 @@ afterEach(async () => {
   await Promise.all(contexts.splice(0).map(ctx => ctx.fiber.dispose()))
 })
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('first-prompt title provider with real Tokamak API', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('first-prompt title provider with real Gateway API', () => {
   it('replaces the fallback with a short model title', async () => {
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmPiAi, { providers: { tokamak: { api: 'openai-completions', baseURL: process.env.TOKAMAK_BASE_URL ?? 'https://api.tokamak.sh/v1', apiKeyEnv: 'TOKAMAK_API_KEY', models: [{ id: 'tokamak-1-preview' }], reasoning: 'off' } } })
+    await ctx.plugin(LlmPiAi, { providers: { gateway: { api: 'openai-completions', baseURL: process.env.CODE_AIO_LLM_BASE_URL ?? 'https://gateway.example/v1', apiKeyEnv: 'CODE_AIO_LLM_API_KEY', models: [{ id: 'replay-1-preview' }], reasoning: 'off' } } })
     await ctx.plugin(SessionStore)
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(AgentRegistry)
@@ -35,8 +35,8 @@ describe.skipIf(!process.env.TOKAMAK_API_KEY)('first-prompt title provider with 
       maxInputBytes: 4_096,
       maxOutputTokens: 64,
       timeoutMs: 60_000,
-      provider: 'tokamak',
-      model: 'tokamak-1-preview',
+      provider: 'gateway',
+      model: 'replay-1-preview',
     })
     const session = ctx.sessions.create(SessionId('real-title-provider'))
     session.append('turn/start', {
@@ -54,7 +54,7 @@ describe.skipIf(!process.env.TOKAMAK_API_KEY)('first-prompt title provider with 
       source: {
         kind: 'provider',
         provider: 'session-title-first-prompt-llm',
-        model: { provider: 'tokamak', model: 'tokamak-1-preview' },
+        model: { provider: 'gateway', model: 'replay-1-preview' },
       },
     })
     expect(title?.title.length).toBeGreaterThan(0)

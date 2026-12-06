@@ -8,7 +8,6 @@
 
 import type {} from '@code-aio/code-aio-api-session-controller/remote-events'
 import type { SessionId } from '@code-aio/code-aio-session/types'
-import type {} from '@code-aio/code-aio-tokamak-account/types'
 import type {} from '@code-aio/code-aio-permission-presets/types'
 import type {} from '@code-aio/code-aio-plugin-manager/types'
 import type {} from '@code-aio/code-aio-host-plugin-i18n/types'
@@ -34,8 +33,6 @@ export const API_REMOTE_FORWARDED_EVENTS = [
   { event: 'api-session/removed', mode: 'emit', resources: { session: (sessionId): SessionId => sessionId } },
   { event: 'api-session/status', mode: 'emit', resources: { session: (sessionId): SessionId => sessionId } },
   { event: 'commands/change', mode: 'emit' },
-  { event: 'tokamak-account/session-expired', mode: 'emit' },
-  { event: 'tokamak-account/model-sign-in-required', mode: 'emit' },
   { event: 'credentials/record-updated', mode: 'emit' },
   { event: 'credentials/reference-updated', mode: 'emit' },
   { event: 'goal/activation-changed', mode: 'emit' },

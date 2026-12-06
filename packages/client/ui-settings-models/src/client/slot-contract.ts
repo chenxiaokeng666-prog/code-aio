@@ -32,7 +32,6 @@ declare module '@code-aio/code-aio-client-ui-slots' {
      */
     'settings.models.provider-card': { kind: 'keyed'; scope: 'root'; owner: ProviderCardExtrasOwnerProps }
     /** Optional account login choice before the credential editor. */
-    'settings.models.sign-in': { kind: 'single'; scope: 'root'; owner: { complete: () => void; useApiKey: () => void } }
     /**
      * First-run local model option inside the "Get started" chooser. Collapsed it
      * renders an offer; expanded it owns the step body (download progress).

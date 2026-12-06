@@ -32,8 +32,8 @@ class RestartableServer {
       env: {
         ...process.env, NODE_OPTIONS: '',
         CODE_AIO_HOME: join(this.world, 'home'), CODE_AIO_AGENTS_HOME: join(this.world, 'agents'),
-        CODE_AIO_TELEMETRY_DISABLED: '1', TOKAMAK_API_KEY: 'keyless-server-restart-fixture',
-        TOKAMAK_BASE_URL: this.modelUrl,
+        CODE_AIO_TELEMETRY_DISABLED: '1', CODE_AIO_LLM_API_KEY: 'keyless-server-restart-fixture',
+        CODE_AIO_LLM_BASE_URL: this.modelUrl,
         CODE_AIO_WEB_RESTART_HOLD_STARTUP: holdStartup ? '1' : '0',
       },
       stdio: ['ignore', 'pipe', 'pipe', 'ipc'],

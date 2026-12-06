@@ -55,7 +55,7 @@ A Code AIO child uses the product launcher and an explicit absolute `CODE_AIO_HO
     permission: reject
     env:
       CODE_AIO_HOME: /absolute/path/to/isolated-child-home
-      TOKAMAK_API_KEY: !!js process.env.TOKAMAK_API_KEY
+      CODE_AIO_LLM_API_KEY: !!js process.env.CODE_AIO_LLM_API_KEY
 ```
 
 ### What you get

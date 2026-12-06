@@ -50,8 +50,6 @@ flowchart LR
   cfg --> plugin_code_aio_base_settings
   plugin_code_aio_base_authorization["authorization<br/>@code-aio/code-aio-authorization"]
   cfg --> plugin_code_aio_base_authorization
-  plugin_code_aio_base_tokamak_account["tokamak-account<br/>@code-aio/code-aio-tokamak-account"]
-  cfg --> plugin_code_aio_base_tokamak_account
   plugin_code_aio_base_credentials["credentials<br/>@code-aio/code-aio-credentials-local"]
   cfg --> plugin_code_aio_base_credentials
   plugin_code_aio_base_llm_pi_ai["llm-pi-ai<br/>@code-aio/code-aio-llm-pi-ai"]
@@ -261,7 +259,6 @@ flowchart LR
 | `config-editor` | `@code-aio/code-aio-config-editor` |
 | `settings` | `@code-aio/code-aio-settings` |
 | `authorization` | `@code-aio/code-aio-authorization` |
-| `tokamak-account` | `@code-aio/code-aio-tokamak-account` |
 | `credentials` | `@code-aio/code-aio-credentials-local` |
 | `llm-pi-ai` | `@code-aio/code-aio-llm-pi-ai` |
 | `local` | `Jan v3.5 4B (local)` |

@@ -23,7 +23,7 @@ it('boots the built plugin graph and renders a fixture session end to end', asyn
   // The sidebar renders from the boot graph: every inject layer activated.
   const tree = await screen.findByRole('tree', { name: 'Sessions' }, { timeout: 10_000 })
   expect(document.querySelector('img[data-brand-mark="code-aio"]')).not.toBeNull()
-  // tokamak-harness: every profile names the product and its stage instead of the build-number label.
+  // Every profile names the product and its stage instead of the build-number label.
   expect(document.querySelector('[data-brand-name="code-aio"]')?.textContent).toBe('CodeAIO')
   expect(document.querySelector('[data-copy-version]')).toBeNull()
   // The compact layout dropped group session counts; the fixture workspace

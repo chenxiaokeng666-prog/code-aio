@@ -10,9 +10,23 @@
   config:
     agents:
       - id: main
-        provider: tokamak
-        model: tokamak/auto
+        provider: gateway
+        model: !!js process.env.CODE_AIO_LLM_MODEL ?? 'gateway/auto'
         cwd: !!js process.cwd()
+
+# The live route: CODE_AIO_LLM_BASE_URL names any OpenAI-compatible endpoint and
+# CODE_AIO_LLM_API_KEY its key; the suites self-skip without the key.
+- id: llm-pi-ai
+  config:
+    providers:
+      gateway:
+        displayName: Gateway
+        api: openai-completions
+        baseURLEnv: CODE_AIO_LLM_BASE_URL
+        apiKeyEnv: CODE_AIO_LLM_API_KEY
+        modelListing:
+          refreshIntervalMs: 600000
+          timeoutMs: 15000
 
 - id: session-persistence-jsonl
   config:

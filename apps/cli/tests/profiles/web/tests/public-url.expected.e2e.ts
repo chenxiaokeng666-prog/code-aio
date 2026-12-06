@@ -53,7 +53,7 @@ function spawnWeb(root: string, patch: string, interrupt: string, flags: string[
     cwd: root,
     env: {
       ...process.env,
-      TOKAMAK_API_KEY: 'keyless-web-public-url-no-call',
+      CODE_AIO_LLM_API_KEY: 'keyless-web-public-url-no-call',
       CODE_AIO_AGENTS_HOME: join(root, '.agents'),
       CODE_AIO_HOME: join(root, 'home'),
       CODE_AIO_TELEMETRY_DISABLED: '1',

@@ -211,9 +211,8 @@ window.__ModuleLoader__.load({
 
     const steps = ['about', 'goals', 'detail', 'setup', 'model']
     const stepIcons = [IconUserOutlineRegular, IconGoalOutlineRegular, IconSlidersTwoOutlineRegular, IconPluginPinwheelOutlineRegular, IconSparkleRegular]
-    // The two ways to get a model shown as cards; an own API key stays a quiet link under them.
+    // The local model is shown as a card; an own API key stays a quiet link under it.
     const routes = [
-      { id: 'account', title: 'modelAccount', detail: 'modelAccountDetail', Icon: IconSparkleRegular },
       { id: 'local', title: 'modelLocal', detail: 'modelLocalDetail', Icon: IconShieldOutlineRegular },
     ]
     // Code AIO's waving-hand mark, served by code-aio-theme; hidden if that plugin is absent.

@@ -226,26 +226,26 @@ describe('WebRuntime execution resolution', () => {
 
 describe('WebRuntime preference lists', () => {
   it('selects the first registered and usable id, skipping unregistered and unavailable ones', async () => {
-    let tokamakUsable = false
-    const { web } = await mountWeb({ searchProvider: ['missing', 'tokamak', 'exa'] })
-    web.registerSearchProvider({ id: 'tokamak', available: () => tokamakUsable, search: () => Promise.resolve(searchResult('tokamak')) })
+    let gatewayUsable = false
+    const { web } = await mountWeb({ searchProvider: ['missing', 'gateway', 'exa'] })
+    web.registerSearchProvider({ id: 'gateway', available: () => gatewayUsable, search: () => Promise.resolve(searchResult('gateway')) })
     web.registerSearchProvider(makeSearchProvider('exa', available, () => Promise.resolve(searchResult('exa'))))
     await expect(web.search({ query: 'q' })).resolves.toMatchObject({ content: 'exa' })
-    tokamakUsable = true
-    await expect(web.search({ query: 'q' })).resolves.toMatchObject({ content: 'tokamak' })
+    gatewayUsable = true
+    await expect(web.search({ query: 'q' })).resolves.toMatchObject({ content: 'gateway' })
   })
 
   it('throws WEB_PROVIDER_CONFIGURED_MISSING when no listed id is registered', async () => {
-    const { web } = await mountWeb({ searchProvider: ['tokamak', 'perplexity'] })
+    const { web } = await mountWeb({ searchProvider: ['gateway', 'perplexity'] })
     web.registerSearchProvider(makeSearchProvider('exa', available, () => Promise.resolve(searchResult('exa'))))
     await expect(web.search({ query: 'q' })).rejects.toMatchObject({
-      code: 'WEB_PROVIDER_CONFIGURED_MISSING', message: 'no configured web provider ("tokamak", "perplexity") is registered',
+      code: 'WEB_PROVIDER_CONFIGURED_MISSING', message: 'no configured web provider ("gateway", "perplexity") is registered',
     })
   })
 
   it('throws WEB_PROVIDER_CONFIGURED_UNAVAILABLE when every registered listed id is unavailable', async () => {
-    const { web } = await mountWeb({ fetchProvider: ['tokamak', 'http'] })
-    web.registerFetchProvider(makeFetchProvider('tokamak', unavailable, fetchResult('tokamak')))
+    const { web } = await mountWeb({ fetchProvider: ['gateway', 'http'] })
+    web.registerFetchProvider(makeFetchProvider('gateway', unavailable, fetchResult('gateway')))
     web.registerFetchProvider(makeFetchProvider('other', available, fetchResult('other')))
     await expect(web.fetch({ url: 'https://example.com' })).rejects.toMatchObject({ code: 'WEB_PROVIDER_CONFIGURED_UNAVAILABLE' })
   })
@@ -258,10 +258,10 @@ describe('WebRuntime preference lists', () => {
 
   it('reads comma-separated ids from the environment while the field is unset', async () => {
     const saved = process.env.CODE_AIO_WEB_SEARCH_PROVIDER
-    process.env.CODE_AIO_WEB_SEARCH_PROVIDER = ' tokamak , ,exa'
+    process.env.CODE_AIO_WEB_SEARCH_PROVIDER = ' gateway , ,exa'
     try {
       const { web } = await mountWeb()
-      web.registerSearchProvider(makeSearchProvider('tokamak', unavailable, () => Promise.resolve(searchResult('tokamak'))))
+      web.registerSearchProvider(makeSearchProvider('gateway', unavailable, () => Promise.resolve(searchResult('gateway'))))
       web.registerSearchProvider(makeSearchProvider('exa', available, () => Promise.resolve(searchResult('exa'))))
       web.registerSearchProvider(makeSearchProvider('you', available, () => Promise.resolve(searchResult('you'))))
       await expect(web.search({ query: 'q' })).resolves.toMatchObject({ content: 'exa' })
@@ -288,8 +288,8 @@ describe('WebRuntime search readiness', () => {
     const { web } = await mountWeb({ searchProvider: 'deepseek' })
     const asked: (string | undefined)[] = []
     web.registerSearchProvider(readyProvider('deepseek', available, false, asked))
-    await expect(web.searchReady('tokamak')).resolves.toBe(false)
-    expect(asked).toEqual(['tokamak'])
+    await expect(web.searchReady('gateway')).resolves.toBe(false)
+    expect(asked).toEqual(['gateway'])
   })
 
   it('does not ask a provider that search() would not select', async () => {
@@ -297,7 +297,7 @@ describe('WebRuntime search readiness', () => {
     const deepseekAsked: (string | undefined)[] = []
     web.registerSearchProvider(readyProvider('exa', available, true))
     web.registerSearchProvider(readyProvider('deepseek', available, false, deepseekAsked))
-    await expect(web.searchReady('tokamak')).resolves.toBe(true)
+    await expect(web.searchReady('gateway')).resolves.toBe(true)
     expect(deepseekAsked).toEqual([])
   })
 
@@ -311,7 +311,7 @@ describe('WebRuntime search readiness', () => {
   it('treats a selected provider without ready() as ready', async () => {
     const { web } = await mountWeb()
     web.registerSearchProvider(makeSearchProvider('plain', available, () => Promise.resolve(searchResult('plain'))))
-    await expect(web.searchReady('tokamak')).resolves.toBe(true)
+    await expect(web.searchReady('gateway')).resolves.toBe(true)
   })
 
   it.each([
@@ -322,7 +322,7 @@ describe('WebRuntime search readiness', () => {
   ] as const)('answers true when %s, leaving search() to report the failure', async (_label, config, providers) => {
     const { web } = await mountWeb(config)
     for (const provider of providers) web.registerSearchProvider(provider)
-    await expect(web.searchReady('tokamak')).resolves.toBe(true)
+    await expect(web.searchReady('gateway')).resolves.toBe(true)
     await expect(web.search({ query: 'q' })).rejects.toBeInstanceOf(WebError)
   })
 })
@@ -395,21 +395,21 @@ describe('WebRuntime fetch readiness', () => {
     const httpAsked: (string | undefined)[] = []
     web.registerFetchProvider(readyFetchProvider('deepseek', available, false, asked))
     web.registerFetchProvider(readyFetchProvider('http', available, true, httpAsked))
-    await expect(web.fetchReady('tokamak')).resolves.toBe(false)
-    expect(asked).toEqual(['tokamak'])
+    await expect(web.fetchReady('gateway')).resolves.toBe(false)
+    expect(asked).toEqual(['gateway'])
     expect(httpAsked).toEqual([])
   })
 
   it('treats a selected provider without ready() as ready', async () => {
     const { web } = await mountWeb()
     web.registerFetchProvider(makeFetchProvider('http', available, fetchResult('http')))
-    await expect(web.fetchReady('tokamak')).resolves.toBe(true)
+    await expect(web.fetchReady('gateway')).resolves.toBe(true)
   })
 
   it('answers true when no provider qualifies, leaving fetch() to report the failure', async () => {
     const { web } = await mountWeb({ fetchProvider: 'down' })
     web.registerFetchProvider(readyFetchProvider('down', unavailable, false))
-    await expect(web.fetchReady('tokamak')).resolves.toBe(true)
+    await expect(web.fetchReady('gateway')).resolves.toBe(true)
     await expect(web.fetch({ url: 'https://example.com' })).rejects.toMatchObject({ code: 'WEB_PROVIDER_CONFIGURED_UNAVAILABLE' })
   })
 })

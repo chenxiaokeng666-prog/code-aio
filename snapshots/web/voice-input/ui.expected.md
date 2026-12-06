@@ -5,7 +5,7 @@
   - paragraph: "Use the bash tool to run exactly: echo WEB_E2E_OK. Then reply with the single word DONE and stop."
 - button "Add files or run commands"
 - 'button "Access mode, current: Project Write"': Project Write
-- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Select model, current Replay 1 Preview": Replay 1 Preview
 - button "Start recording"
 - button "Send message"
 - button "Choose project": Default project

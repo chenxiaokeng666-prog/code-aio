@@ -37,7 +37,7 @@ Use it when you own a Codex `hooks.json` and its command hooks should gate promp
 - name: '@code-aio/code-aio-hooks-codex'
   config:
     configPath: ./.codex/hooks.json
-    model: tokamak-1-preview
+    model: replay-1-preview
 ```
 
 | Field | Default | Meaning |

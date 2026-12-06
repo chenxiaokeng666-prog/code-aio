@@ -955,7 +955,7 @@ it('keeps the agent default on a model this route serves, and moves it to the al
     services.llm = ctx.get('llm') as never
   } })
   const defaults = services.defaults!
-  defaults.selection = { provider: 'tokamak', model: 'x' }
+  defaults.selection = { provider: 'gateway', model: 'x' }
   f.llama.install()
   await f.until(s => s.phase === 'running')
   // A default route that cannot serve gives way to the local alias.
@@ -970,10 +970,10 @@ it('keeps the agent default on a model this route serves, and moves it to the al
   await f.llama.removeModel(id)
   expect(defaults.selection).toEqual({ provider: 'local', model: 'local' })
 
-  services.llm!.usable.add('tokamak')
-  defaults.selection = { provider: 'tokamak', model: 'x' }
+  services.llm!.usable.add('gateway')
+  defaults.selection = { provider: 'gateway', model: 'x' }
   await f.llama.setDefault('jan-v3.5-4b')
-  expect(defaults.selection).toEqual({ provider: 'tokamak', model: 'x' })
+  expect(defaults.selection).toEqual({ provider: 'gateway', model: 'x' })
 }, 30_000)
 
 it('reads a repository from typed text and refuses other hosts', () => {

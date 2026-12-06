@@ -1,9 +1,9 @@
-name: E2E (real Tokamak API)
+name: E2E (real Gateway API)
 
 # Real-API end-to-end suite (`pnpm run test:e2e`). Unlike ci.yml this job
-# consumes the TOKAMAK_API_KEY secret (exposed as the env var the tests
+# consumes the CODE_AIO_LLM_API_KEY secret (exposed as the env var the tests
 # read) and hits the external API at
-# https://api.tokamak.sh/v1 (TOKAMAK_BASE_URL is pinned explicitly so a
+# https://gateway.example/v1 (CODE_AIO_LLM_BASE_URL is pinned explicitly so a
 # stray repo-root .env can't redirect the run).
 #
 # pull_request IS a trigger, but GitHub withholds repo secrets from BOTH forked
@@ -66,13 +66,13 @@ jobs:
     outputs:
       configured: ${{ steps.check.outputs.configured }}
     steps:
-      - name: Check TOKAMAK_API_KEY
+      - name: Check CODE_AIO_LLM_API_KEY
         id: check
         env:
-          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
+          CODE_AIO_LLM_API_KEY: ${{ secrets.CODE_AIO_LLM_API_KEY }}
         run: |
-          if [ -z "${TOKAMAK_API_KEY:-}" ]; then
-            echo "::notice title=Real-API e2e disabled::The TOKAMAK_API_KEY repository secret is not configured, so the real-API e2e suite is disabled. An admin can add the secret to enable it."
+          if [ -z "${CODE_AIO_LLM_API_KEY:-}" ]; then
+            echo "::notice title=Real-API e2e disabled::The CODE_AIO_LLM_API_KEY repository secret is not configured, so the real-API e2e suite is disabled. An admin can add the secret to enable it."
             echo "configured=false" >> "$GITHUB_OUTPUT"
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
@@ -120,12 +120,12 @@ jobs:
       # Real-API end-to-end tests only. The keyless gates (lint/typecheck/
       # coverage/snapshot/etc.) already run in ci.yml (pull requests) and
       # ci-master.yml (main push standby).
-      # TOKAMAK_BASE_URL is pinned to the external API; the secret is scoped to
+      # CODE_AIO_LLM_BASE_URL is pinned to the external API; the secret is scoped to
       # this step (and the secret check) only — never exposed to checkout/setup/install.
-      - name: E2E tests (real Tokamak API)
+      - name: E2E tests (real Gateway API)
         env:
-          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
-          TOKAMAK_BASE_URL: https://api.tokamak.sh/v1
+          CODE_AIO_LLM_API_KEY: ${{ secrets.CODE_AIO_LLM_API_KEY }}
+          CODE_AIO_LLM_BASE_URL: https://gateway.example/v1
           CODE_AIO_PRIMARY_RUNTIME: ${{ github.workspace }}/.cache/e2e-office/primary-runtime
           CODE_AIO_E2E_MAX_WORKERS: 6
           CODE_AIO_EXAMPLE_MODE: lib

@@ -1,29 +1,19 @@
 /** Operations available to the isolated native welcome renderer. */
 
-import type { AccountView, SignInAttemptId } from '@code-aio/code-aio-tokamak-account/types'
 import type { ProductEventMap } from '@code-aio/code-aio-client-product-analytics/types'
 import type { DesktopLocale } from './locale.ts'
 
 /** Private native welcome channels, installed only while its window exists. */
 export const WELCOME_IPC = {
-  saveApiKey: 'code-aio-welcome:save-api-key',
   analytics: 'code-aio-welcome:analytics',
   analyticsEnabled: 'code-aio-welcome:analytics-enabled',
   skip: 'code-aio-welcome:skip',
-  start: 'code-aio-welcome:start',
-  cancel: 'code-aio-welcome:cancel',
-  copyLink: 'code-aio-welcome:copy-link',
-  state: 'code-aio-welcome:state',
-  takeNotice: 'code-aio-welcome:take-notice',
   localStart: 'code-aio-welcome:local-start',
   localState: 'code-aio-welcome:local-state',
   localCancel: 'code-aio-welcome:local-cancel',
 } as const
 
-/**
- * tokamak-harness: what the welcome window shows of the local model setup. A path-free subset of
- * the Host's llama.cpp state.
- */
+/** What the welcome window shows of the local model setup: a path-free subset of the Host's llama.cpp state. */
 export interface WelcomeLocalModel {
   /** Host lifecycle phase (`missing`, `downloading`, `starting`, `running`, `failed`, …). */
   readonly phase: string
@@ -41,16 +31,10 @@ export interface WelcomeLocalModel {
   readonly error?: string
 }
 
-/** Credential writes return a safe outcome without exposing Host diagnostics. */
-export type WelcomeSaveResult = { readonly ok: true } | { readonly ok: false }
-
-/** One-time notification retained by the main process until Welcome receives it. */
-export type WelcomeNotice = 'session-expired'
-
 /** Workspace page Welcome can open on arrival: the local model Hub. */
 export type WelcomeDestination = 'hub'
 
-type WelcomeEventName = 'auth_page_view' | 'auth_page_click' | 'api_key_save_click'
+type WelcomeEventName = 'auth_page_view' | 'auth_page_click'
 
 /** Host-owned operations used by the welcome window. */
 export interface WelcomeOperations {
@@ -58,21 +42,6 @@ export interface WelcomeOperations {
   analytics?<K extends WelcomeEventName>(eventName: K, attributes: ProductEventMap[K]): Promise<void>
   /** @returns the Host's current effective collection policy. */
   analyticsEnabled(): Promise<boolean>
-  /** @returns the pending notification, clearing it before another renderer can receive it. */
-  takeNotice(): Promise<WelcomeNotice | undefined>
-  /** @returns account state after starting a login attempt. */
-  startSignIn(): Promise<AccountView>
-  /** @param id - attempt to cancel. @returns the settled state. */
-  cancelSignIn(id: SignInAttemptId): Promise<AccountView>
-  /** @param id - current waiting attempt whose authorization URL is copied to the system clipboard. */
-  copySignInLink(id: SignInAttemptId): Promise<void>
-
-  /**
-   * Store the official provider's key before entering the workspace.
-   * @param value - validated, trimmed API key.
-   * @returns whether the write completed, without private error details.
-   */
-  saveApiKey(value: string): Promise<WelcomeSaveResult>
   /** @returns the local model state after asking the Host to download and start the first-run model. */
   startLocalModel(): Promise<WelcomeLocalModel>
   /** @returns the local model state, or undefined when this build has no local model. */
@@ -87,25 +56,22 @@ export interface WelcomeOperations {
   skip(open?: WelcomeDestination): Promise<void>
 }
 
-/** The renderer receives localized copy, login operations, and safe account snapshots. */
-export type WelcomeApi = DesktopLocale & WelcomeOperations & {
-  /** @param listener - safe account snapshot recipient. @returns subscription disposer. */
-  onAccountState(listener: (state: AccountView) => void): () => void
-}
+/** The renderer receives localized copy and the welcome operations. */
+export type WelcomeApi = DesktopLocale & WelcomeOperations
 
-/** Authentication facts supplied at cold start or after a completed sign-out. */
+/** Model access facts supplied at cold start. */
 export interface WelcomeAuthentication {
-  readonly loggedIn: boolean
+  /** Some configured model provider has a stored credential. */
   readonly hasApiKey: boolean
-  /** tokamak-harness: a local model is installed, so the workspace can serve without an account. */
+  /** A local model is installed, so the workspace can serve without a cloud provider. */
   readonly hasLocalModel?: boolean
 }
 
 /**
- * Decide whether a startup or sign-out requires the welcome entry.
- * @param authentication - current account and independently stored API-key facts.
- * @returns true only when no authentication route is configured and no local model is installed.
+ * Decide whether startup shows the welcome entry.
+ * @param authentication - stored provider credential and local model facts.
+ * @returns true only when no provider credential is stored and no local model is installed.
  */
 export function needsWelcome(authentication: WelcomeAuthentication): boolean {
-  return !authentication.loggedIn && !authentication.hasApiKey && authentication.hasLocalModel !== true
+  return !authentication.hasApiKey && authentication.hasLocalModel !== true
 }

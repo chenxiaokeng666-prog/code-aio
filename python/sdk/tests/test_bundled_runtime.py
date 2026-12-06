@@ -34,8 +34,8 @@ def _client(tmp_path: Path, mode: str, monkeypatch: pytest.MonkeyPatch, *patches
             patches=tuple(str(patch) for patch in patches),
             cwd=str(tmp_path),
             env={
-                "TOKAMAK_API_KEY": "sk-dummy-for-boot",
-                "TOKAMAK_BASE_URL": "http://127.0.0.1:9",
+                "CODE_AIO_LLM_API_KEY": "sk-dummy-for-boot",
+                "CODE_AIO_LLM_BASE_URL": "http://127.0.0.1:9",
                 "CODE_AIO_PERMISSION_MODE": "danger-full-access",
                 "CODE_AIO_TELEMETRY_DISABLED": "1",
             },
@@ -49,7 +49,7 @@ def test_bundled_runtime_boots_the_sdk_profile(
     tmp_path: Path, mode: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     with _client(tmp_path, mode, monkeypatch) as client:
-        init = client.initialize(provider="tokamak", cwd=str(tmp_path), model="tokamak/auto")
+        init = client.initialize(provider="gateway", cwd=str(tmp_path), model="gateway/auto")
 
     assert init.serverInfo is not None
     assert init.serverInfo.name == "code-aio-sdk-runtime"
@@ -97,7 +97,7 @@ def test_bundled_runtime_surfaces_unbundled_plugin_failure(
     client.start()
     try:
         with pytest.raises((JsonRpcError, TransportClosedError, TimeoutError)) as excinfo:
-            client.initialize(provider="tokamak", cwd=str(tmp_path), model="tokamak/auto")
+            client.initialize(provider="gateway", cwd=str(tmp_path), model="gateway/auto")
     finally:
         client.close()
 

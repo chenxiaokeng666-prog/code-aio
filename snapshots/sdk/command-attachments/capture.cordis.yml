@@ -2,9 +2,9 @@
   config:
     providers:
       - id: snapshot-command-images
-        name: Tokamak
+        name: Replay
         models:
-          - id: tokamak-flash
+          - id: replay-flash
             inputModalities: [text, image]
 
 - insert:

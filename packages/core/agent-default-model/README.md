@@ -32,8 +32,8 @@ The composition requires a provider and model. Consumers read the live reference
 ```yaml
 - name: '@code-aio/code-aio-agent-default-model'
   config:
-    provider: tokamak
-    model: tokamak-1-preview
+    provider: local
+    model: local
 ```
 
 | Field | Default | Meaning |

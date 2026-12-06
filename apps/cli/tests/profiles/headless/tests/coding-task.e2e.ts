@@ -44,7 +44,7 @@ afterEach(async () => {
   workdir = undefined
 })
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('coding task: fix a failing test via bash', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('coding task: fix a failing test via bash', () => {
   it('repairs add.js so node add.test.js passes', async () => {
     workdir = await mkdtemp(join(tmpdir(), 'code-aio-coding-task-'))
     await writeFile(join(workdir, 'add.js'), BUGGY_ADD)

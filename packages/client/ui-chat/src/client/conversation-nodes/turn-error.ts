@@ -30,8 +30,7 @@ function lastStep(context: ConversationNodeContext<TurnErrorState>): number {
 }
 
 /**
- * Failure shown for a turn ending: a recorded error, a sign-out cancellation,
- * or a turn that restart recovery closed because the Code AIO process exited mid-turn.
+ * Failure shown for a turn ending: a recorded error, or a turn that restart recovery closed because the Code AIO process exited mid-turn.
  */
 function endFailure(reason: TurnEndReason): { readonly message: string; readonly code?: string } | undefined {
   switch (reason.kind) {
@@ -39,9 +38,7 @@ function endFailure(reason: TurnEndReason): { readonly message: string; readonly
       return reason.error
     case 'aborted':
       // User and parent cancellations show only the stopped turn summary.
-      return reason.reason.kind === 'hook' && reason.reason.reason === 'tokamak-account/signed-out'
-        ? { message: 'Stopped because you signed out of Tokamak.', code: 'ACCOUNT_SIGNED_OUT' }
-        : undefined
+      return undefined
     case 'interrupted':
       return { message: 'The Code AIO process exited before this turn finished.', code: 'INTERRUPTED' }
     default:

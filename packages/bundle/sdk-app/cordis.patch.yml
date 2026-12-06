@@ -2,7 +2,7 @@
 
 - id: system-prompt
   config:
-    # tokamak-harness: the persona opener replaces the default harness identity sentence.
+    # The persona opener replaces the default harness identity sentence.
     includeHarnessIdentity: false
     personaPrefix: >-
       You are Code AIO, an AI agent. You are a coding agent powered by the {{model}} model.

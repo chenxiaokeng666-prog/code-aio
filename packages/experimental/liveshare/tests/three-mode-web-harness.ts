@@ -426,7 +426,7 @@ export async function bootWebOwner(options: WebOwnerOptions = {}): Promise<WebOw
       CODE_AIO_HOME: home,
       CODE_AIO_AGENTS_HOME: join(cwd, '.agents'),
       CODE_AIO_TELEMETRY_DISABLED: '1',
-      TOKAMAK_API_KEY: '',
+      CODE_AIO_LLM_API_KEY: '',
       // Diagnostic only: the fixture appends one line per adapter call to this temp file.
       BASE_LLM_LOG: join(cwd, 'base-llm.log'),
       // Diagnostic only: proves the loader activated the fixture plugin at all.

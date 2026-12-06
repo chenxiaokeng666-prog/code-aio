@@ -103,10 +103,9 @@ describe('onboarding setup', () => {
     expect(settings.data).toEqual({ mode: 'chat', profile: undefined })
   })
 
-  it('suggests a hosted model for demanding work and the local model only for light work it can run', () => {
-    expect(setup.recommendModel(['developer'], [], true)).toEqual({ route: 'account', reason: 'demanding' })
+  it('suggests the local model when the build can run one, and an own API key otherwise', () => {
+    expect(setup.recommendModel(['developer'], [], true)).toEqual({ route: 'local', reason: 'light' })
     expect(setup.recommendModel(['writer'], ['draft'], true)).toEqual({ route: 'local', reason: 'light' })
-    expect(setup.recommendModel(['student'], ['learn', 'research'], true).route).toBe('account')
-    expect(setup.recommendModel(['writer'], ['draft'], false)).toEqual({ route: 'account', reason: 'light' })
+    expect(setup.recommendModel(['writer'], ['draft'], false)).toEqual({ route: 'api-key', reason: 'light' })
   })
 })

@@ -322,8 +322,6 @@
     { "path": "./packages/client/ui-settings-general/tsconfig.host.json" },
     { "path": "./packages/document/office-to-pdf" },
 
-    { "path": "./packages/api/account-controller" },
-    { "path": "./packages/credentials/tokamak-account" },
     { "path": "./packages/llm/llama-cpp" },
     { "path": "./packages/api/llama-cpp-controller" },
     { "path": "./packages/web/web-search" },

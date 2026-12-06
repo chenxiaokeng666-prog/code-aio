@@ -25,8 +25,8 @@ import sys
 
 env_dump = os.environ["ENV_DUMP"]
 json.dump({
-    "TOKAMAK_API_KEY": os.environ.get("TOKAMAK_API_KEY"),
-    "TOKAMAK_BASE_URL": os.environ.get("TOKAMAK_BASE_URL"),
+    "CODE_AIO_LLM_API_KEY": os.environ.get("CODE_AIO_LLM_API_KEY"),
+    "CODE_AIO_LLM_BASE_URL": os.environ.get("CODE_AIO_LLM_BASE_URL"),
     "CODE_AIO_CWD": os.environ.get("CODE_AIO_CWD"),
     "CODE_AIO_SESSION_ROOT": os.environ.get("CODE_AIO_SESSION_ROOT"),
     "CODE_AIO_CORDIS_CONFIG": os.environ.get("CODE_AIO_CORDIS_CONFIG"),
@@ -166,7 +166,7 @@ for line in sys.stdin:
 
     with CodeAio(
         approval_requests=True,
-        model="tokamak/auto",
+        model="gateway/auto",
         reasoning_effort="max",
         max_tokens=4096,
         cwd=str(tmp_path),
@@ -174,8 +174,8 @@ for line in sys.stdin:
         env={
             "ENV_DUMP": str(env_dump),
             "INIT_DUMP": str(init_dump),
-            "TOKAMAK_API_KEY": "env-key",
-            "TOKAMAK_BASE_URL": "http://127.0.0.1:4321",
+            "CODE_AIO_LLM_API_KEY": "env-key",
+            "CODE_AIO_LLM_BASE_URL": "http://127.0.0.1:4321",
         },
     ) as harness:
         result = harness.run([{"type": "text", "text": "say hello"}], session_id="main")
@@ -206,16 +206,16 @@ for line in sys.stdin:
     for event in ptc_events:
         assert not {"description", "parameters", "schema"}.intersection(event["data"])
     dumped_env = json.loads(env_dump.read_text())
-    assert dumped_env["TOKAMAK_API_KEY"] == "env-key"
-    assert dumped_env["TOKAMAK_BASE_URL"] == "http://127.0.0.1:4321"
+    assert dumped_env["CODE_AIO_LLM_API_KEY"] == "env-key"
+    assert dumped_env["CODE_AIO_LLM_BASE_URL"] == "http://127.0.0.1:4321"
     assert dumped_env["CODE_AIO_CWD"] is None
     assert dumped_env["CODE_AIO_SESSION_ROOT"] is None
     assert dumped_env["CODE_AIO_CORDIS_CONFIG"] is None
     assert json.loads(init_dump.read_text()) == {
         "approvalRequests": True,
         "cwd": str(tmp_path),
-        "provider": "tokamak",
-        "model": "tokamak/auto",
+        "provider": "gateway",
+        "model": "gateway/auto",
         "reasoningEffort": "max",
         "maxTokens": 4096,
     }

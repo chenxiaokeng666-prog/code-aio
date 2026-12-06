@@ -144,7 +144,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio Web profile best-effort startup'
       cwd: fixture.root,
       env: {
         ...process.env,
-        TOKAMAK_API_KEY: 'keyless-web-best-effort-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-web-best-effort-no-call',
         CODE_AIO_AGENTS_HOME: join(fixture.root, '.agents'),
         CODE_AIO_HOME: fixture.home,
         CODE_AIO_TELEMETRY_DISABLED: '1',
@@ -223,7 +223,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio Web profile best-effort startup'
         cwd: fixture.root,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-required-no-call',
+          CODE_AIO_LLM_API_KEY: 'keyless-web-required-no-call',
           CODE_AIO_AGENTS_HOME: join(fixture.root, '.agents'),
           CODE_AIO_HOME: fixture.home,
           CODE_AIO_TELEMETRY_DISABLED: '1',
@@ -276,7 +276,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio Web profile best-effort startup'
         cwd: root,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-required-bind-no-call',
+          CODE_AIO_LLM_API_KEY: 'keyless-web-required-bind-no-call',
           CODE_AIO_AGENTS_HOME: join(root, '.agents'),
           CODE_AIO_HOME: home,
           CODE_AIO_TELEMETRY_DISABLED: '1',
@@ -357,7 +357,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio Web profile best-effort startup'
         cwd: fixture.root,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-detached-no-call',
+          CODE_AIO_LLM_API_KEY: 'keyless-web-detached-no-call',
           CODE_AIO_AGENTS_HOME: join(fixture.root, '.agents'),
           CODE_AIO_HOME: fixture.home,
           CODE_AIO_TELEMETRY_DISABLED: '1',

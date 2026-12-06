@@ -81,7 +81,7 @@ describe('operator-driven packaging entry', () => {
   it('strips unrelated secrets and preload overrides while retaining signing inputs and the Windows archive filter', () => {
     expect(installedUpdatePackagingEnvironment({ CODE_AIO_DESKTOP_TARGET_PLATFORM: 'win32', PATH: 'tool-path',
       CODE_AIO_DESKTOP_WINDOWS_TOKEN_PIN: 'pin', CODE_AIO_DESKTOP_WINDOWS_KEY_CONTAINER: 'container',
-      TOKAMAK_API_KEY: 'llm', DOWNLOAD_TEST_COS_SECRET_KEY: 'cos', NODE_OPTIONS: 'preload', NODE_PATH: 'injected' }))
+      CODE_AIO_LLM_API_KEY: 'llm', DOWNLOAD_TEST_COS_SECRET_KEY: 'cos', NODE_OPTIONS: 'preload', NODE_PATH: 'injected' }))
       .toEqual({ CODE_AIO_DESKTOP_TARGET_PLATFORM: 'win32', PATH: 'tool-path', CODE_AIO_DESKTOP_WINDOWS_TOKEN_PIN: 'pin',
         CODE_AIO_DESKTOP_WINDOWS_KEY_CONTAINER: 'container', CODE_AIO_DESKTOP_UNSIGNED: '0', ELECTRON_BUILDER_7Z_FILTER: 'BCJ' })
   })

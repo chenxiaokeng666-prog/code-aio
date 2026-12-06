@@ -256,7 +256,7 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
     },
   },
   'subagent-code-aio-sdk-dynamic-route': {
-    environment: { CODE_AIO_TEST_PARENT_PROVIDER: 'tokamak-official' },
+    environment: { CODE_AIO_TEST_PARENT_PROVIDER: 'replay-official' },
     codeAioSdkChild: {
       config: codeAioSdkChildConfig,
       agentConfig: {
@@ -940,7 +940,7 @@ async function runScenario(scenario: CorpusScenario): Promise<{
           subscription.close()
           await harness.close()
           await prepareTurnReplay(action.turn)
-          harness = createHarness('tokamak-1-pro')
+          harness = createHarness('replay-1-pro')
           await harness.start()
           subscription = harness.client.subscribeSessionTree(sessionId)
           await expect(harness.resumeSession('missing-session')).rejects.toThrow()

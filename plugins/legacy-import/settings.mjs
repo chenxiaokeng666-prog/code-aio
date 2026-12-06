@@ -7,7 +7,7 @@ import { join } from 'node:path'
 // Any provider id not listed is one the user added in Code AIO.
 const BUILT_IN = {
   openai: 'openai', anthropic: 'anthropic', openrouter: 'openrouter', mistral: 'mistral', groq: 'groq', xai: 'xai',
-  gemini: 'google', minimax: 'minimax', huggingface: 'huggingface', nvidia: 'nvidia', tokamak: 'tokamak', azure: null,
+  gemini: 'google', minimax: 'minimax', huggingface: 'huggingface', nvidia: 'nvidia', azure: null,
 }
 // Engines that run models on this machine; their models are not routes.
 const LOCAL = new Set(['llamacpp', 'mlx'])

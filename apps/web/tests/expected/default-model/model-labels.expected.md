@@ -1,15 +1,15 @@
 [
   {
-    "provider": "tokamak-official",
-    "model": "tokamak-1-preview",
-    "name": "Tokamak 1 Preview",
+    "provider": "replay-official",
+    "model": "replay-1-preview",
+    "name": "Replay 1 Preview",
     "slot": "conversation.input.model.label",
     "inline": true
   },
   {
-    "provider": "tokamak-official",
-    "model": "tokamak-1-vision",
-    "name": "Tokamak 1 Vision Experimental",
+    "provider": "replay-official",
+    "model": "replay-1-vision",
+    "name": "Replay 1 Vision Experimental",
     "slot": "conversation.input.model.label",
     "inline": true
   },

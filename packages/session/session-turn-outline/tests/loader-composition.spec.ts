@@ -82,7 +82,7 @@ describe('real Loader composition', () => {
       step: 1,
       message: createAssistantMessage({
         content: [{ type: 'text', text: 'composed answer' }],
-        source: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+        source: { provider: 'replay-official', model: 'replay-1-preview' },
       }),
     }, { surfaceOp: 'append' })
     session.append('turn/end', { turn: 1, reason: { kind: 'completed' } })

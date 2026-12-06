@@ -25,7 +25,7 @@ afterEach(async () => {
   workdir = undefined
 })
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('full loop: real model + real bash tool', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('full loop: real model + real bash tool', () => {
   it('runs a bash command on request and reports its output', async () => {
     workdir = await mkdtemp(join(tmpdir(), 'code-aio-full-loop-e2e-'))
     ctx = await codingHarness(workdir, { personaPrefix: SYSTEM_PROMPT })

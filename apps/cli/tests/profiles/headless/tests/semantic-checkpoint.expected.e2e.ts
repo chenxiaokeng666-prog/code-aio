@@ -71,7 +71,7 @@ async function seedInterruptedSession(root: string, cwd: string): Promise<string
           content: [{ type: 'tool-call', id: ToolCallId('unknown-outcome-call'), name: 'write_remote', arguments: '{"value":1}' }],
           source: {
             kind: 'model',
-            ...{ provider: 'tokamak-official', model: 'tokamak-1-preview' },
+            ...{ provider: 'replay-official', model: 'replay-1-preview' },
           },
         }),
       },

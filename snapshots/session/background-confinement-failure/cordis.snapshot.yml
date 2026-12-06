@@ -26,16 +26,16 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
-            name: Tokamak
+          - id: replay-official
+            name: Replay
             models:
-              - id: tokamak-1-preview
-              - id: tokamak-1-pro
-          - id: tokamak-messages
-            name: Tokamak Messages
+              - id: replay-1-preview
+              - id: replay-1-pro
+          - id: replay-messages
+            name: Replay Messages
             models:
-              - id: tokamak-1-preview
-              - id: tokamak-1-pro
+              - id: replay-1-preview
+              - id: replay-1-pro
 
 # Keep job admission real while an asynchronous provider refuses every launch.
 - id: subprocess

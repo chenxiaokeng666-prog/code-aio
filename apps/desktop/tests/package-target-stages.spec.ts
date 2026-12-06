@@ -233,8 +233,8 @@ it.each(['mac-arm64', 'mac-x64', 'win-x64'] as const)('selects branding from the
       'plugins/annotate',
       'plugins/desktop-app', 'plugins/diagnostics', 'plugins/downloads', 'plugins/code-aio-theme', 'plugins/legacy-import', 'plugins/plugin-api',
       'plugins/hosts', 'plugins/code-aio-always-on',
-      'plugins/code-aio-browser', 'plugins/code-aio-onboarding', 'plugins/notifications', 'plugins/tokamak',
-      'plugins/preset-square', 'packages/credentials/tokamak-account', 'packages/llm/llama-cpp',
+      'plugins/code-aio-browser', 'plugins/code-aio-onboarding', 'plugins/notifications',
+      'plugins/preset-square', 'packages/llm/llama-cpp',
       'packages/api/llama-cpp-controller', 'packages/client/ui-settings-local-model', 'packages/web/web-search',
     ]) {
       expect(stages.slice(0, preparePackages).filter(stage => stage.startsWith(`--dir ${directory} pack `))).toHaveLength(1)

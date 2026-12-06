@@ -73,8 +73,8 @@ async function seedReadOnlyParent(root: string, cwd: string): Promise<void> {
       data: {
         header: {
           config: {
-            provider: 'tokamak-official',
-            model: 'tokamak-1-preview',
+            provider: 'replay-official',
+            model: 'replay-1-preview',
             reasoningEffort: ReasoningEffortId('low'),
           },
         },

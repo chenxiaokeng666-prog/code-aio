@@ -100,7 +100,7 @@ export interface TurnErrorActionOwnerProps {
   /** Seq of the failed turn's `turn/end` event. */
   seq: number
   turn: number
-  /** Stable failure code, or the Client display code (`ACCOUNT_SIGNED_OUT`, `INTERRUPTED`), when one is known. */
+  /** Stable failure code, or the Client display code (`INTERRUPTED`), when one is known. */
   code?: string
   /** Sanitized failure message; empty when a known code owns localized copy. */
   message: string

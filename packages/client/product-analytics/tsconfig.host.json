@@ -28,9 +28,6 @@
       "path": "../../credentials/credentials"
     },
     {
-      "path": "../../credentials/tokamak-account"
-    },
-    {
       "path": "../../host/webserver"
     },
     {

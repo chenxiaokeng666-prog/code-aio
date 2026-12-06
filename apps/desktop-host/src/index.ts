@@ -8,14 +8,12 @@ import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@cod
 import { runProfile } from '@code-aio/code-aio/profile-boot'
 import type {} from '@code-aio/code-aio-client-connection'
 import type {} from '@code-aio/code-aio-host-webserver'
-import type {} from '@code-aio/code-aio-tokamak-account'
 import { resolveCodeAioHome } from '@code-aio/code-aio-home-paths'
 import * as desktopOffice from './office.ts'
 import { localDragResource } from './file-drag.ts'
 
 import { installDesktopUpdateTaskControl } from './update-tasks.ts'
 import { installDesktopQuitInspection } from './quit-inspection.ts'
-import { installPlatformSessionPublisher } from './platform-session.ts'
 import { installOfficeEngineResolution } from './office-engine.ts'
 import { installOperationDiagnostics } from './operation-diagnostics.ts'
 
@@ -151,9 +149,6 @@ async function main(): Promise<void> {
     runtimeDir,
     source: process.argv[4] ?? join(runtimeDir, '..', 'runtime', 'primary-runtime'),
     root: join(resolveCodeAioHome(), 'code-aio-runtimes', 'code-aio-primary-runtime'),
-  })
-  installPlatformSessionPublisher(ctx, (session) => {
-    if (process.connected) process.send?.({ type: 'platform-session', session })
   })
   const url = ctx.connection.authenticatedUrl(`${ctx.webServer.protocol}//127.0.0.1:${String(ctx.webServer.port)}`)
   if (process.connected) process.send?.({ type: 'ready', url }, (error) => { if (error !== null) console.error(error) })

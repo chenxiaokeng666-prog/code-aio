@@ -56,7 +56,6 @@
     "@code-aio/code-aio-compaction-tool-result-pruner": "workspace:*",
     "@code-aio/code-aio-config-editor": "workspace:*",
     "@code-aio/code-aio-credentials-local": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-fs-local": "workspace:*",
     "@code-aio/code-aio-fs-observation-policy": "workspace:*",
     "@code-aio/code-aio-fs-sandbox": "workspace:*",

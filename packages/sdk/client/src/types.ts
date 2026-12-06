@@ -58,9 +58,9 @@ export interface HarnessClientOptions {
 export interface CodeAioOptions extends HarnessClientOptions {
   /** Workspace cwd recorded on every SDK-created session (default: the process cwd, else `process.cwd()`). */
   cwd?: string
-  /** Provider route for SDK-created agents (default `tokamak`). */
+  /** Provider route for SDK-created agents (default `local`). */
   provider?: string
-  /** Model for SDK-created agents (default `tokamak/auto`). */
+  /** Model for SDK-created agents (default `local`). */
   model?: string
   /** Adapter-owned reasoning effort for the selected provider/model route. */
   reasoningEffort?: ReasoningEffortId

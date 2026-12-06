@@ -23,7 +23,7 @@ Function un.CleanData
   ; Only a CODE_AIO_HOME published as a Windows environment variable is visible here.
   ReadEnvStr $UnHome CODE_AIO_HOME
   ClearErrors
-  ; tokamak-harness: the product is named Code AIO, and %APPDATA%\Code AIO belongs to the Code AIO desktop app
+  ; The product is named Code AIO, and %APPDATA%\Code AIO belongs to the Code AIO desktop app
   ; (code-aio), so only the folder earlier builds of this app used is removed here.
   StrCpy $UnTarget "$APPDATA\Code AIO"
   Call un.RemoveData

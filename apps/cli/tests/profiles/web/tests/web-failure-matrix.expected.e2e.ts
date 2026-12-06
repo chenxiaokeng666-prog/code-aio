@@ -115,7 +115,7 @@ function fixture() {
 function start(f: ReturnType<typeof fixture>, extra: string[] = [], nodeArgs: string[] = []) {
   const child = execa(process.execPath, [...nodeArgs, bin, '--profile', 'web', '--patch', f.watcher, ...extra, '--no-open', '--port', '0'], {
     cwd: f.root,
-    env: { ...process.env, CODE_AIO_HOME: f.home, CODE_AIO_AGENTS_HOME: join(f.root, '.agents'), CODE_AIO_TELEMETRY_DISABLED: '1', TOKAMAK_API_KEY: 'keyless-matrix-no-call', NODE_NO_WARNINGS: '1' },
+    env: { ...process.env, CODE_AIO_HOME: f.home, CODE_AIO_AGENTS_HOME: join(f.root, '.agents'), CODE_AIO_TELEMETRY_DISABLED: '1', CODE_AIO_LLM_API_KEY: 'keyless-matrix-no-call', NODE_NO_WARNINGS: '1' },
     input: '', reject: false, timeout: 110_000, killSignal: 'SIGKILL',
   })
   let stdout = ''

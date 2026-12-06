@@ -71,23 +71,16 @@ async function applySetup(settings, profile, options, checked) {
   await settings.saveProfile({ ...profile, name: profile.name.trim() })
 }
 
-/** Goals that need strong tool use or long reasoning: a hosted model serves them best. */
-const demanding = new Set(['code', 'debug', 'analyze', 'report', 'research', 'plan', 'design'])
-
 /**
- * Which way to connect a model to suggest first. Coding, analysis and other demanding work go to
- * Tokamak (one-click sign-in, hosted models); a profile whose goals are all light (learning,
- * drafting, everyday chat) goes to the private local model when this build ships one.
- * @param {string[]} selectedRoles - chosen roles.
- * @param {string[]} selectedGoals - chosen goals; when empty, the roles' own goals decide.
+ * Which way to connect a model to suggest first: the private local model when this build ships
+ * one, otherwise the user's own API key.
+ * @param {string[]} _selectedRoles - chosen roles.
+ * @param {string[]} _selectedGoals - chosen goals.
  * @param {boolean} localAvailable - whether this build can run a local model.
- * @returns {{ route: 'local' | 'account', reason: 'demanding' | 'light' }} the suggestion and why, by goal weight.
+ * @returns {{ route: 'local' | 'api-key', reason: 'light' }} the suggestion and why.
  */
-function recommendModel(selectedRoles, selectedGoals, localAvailable) {
-  const goals = selectedGoals.length > 0 ? selectedGoals : goalsFor(selectedRoles)
-  const light = goals.length > 0 && goals.every(goal => !demanding.has(goal))
-  if (!light) return { route: 'account', reason: 'demanding' }
-  return { route: localAvailable ? 'local' : 'account', reason: 'light' }
+function recommendModel(_selectedRoles, _selectedGoals, localAvailable) {
+  return { route: localAvailable ? 'local' : 'api-key', reason: 'light' }
 }
 
     return { roles, goalsFor, recommend, recommendModel, applySetup }

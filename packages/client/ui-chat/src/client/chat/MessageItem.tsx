@@ -80,9 +80,7 @@ function failureMessage(
   code: unknown,
   t: ChatViewSlotProps['t'],
 ): string {
-  if (code === 'ACCOUNT_SIGNED_OUT') return t('message.failure.accountSignedOut')
   if (code === 'INTERRUPTED') return t('message.failure.interrupted')
-  if (code === 'ACCOUNT_SIGN_IN_REQUIRED') return t('message.failure.accountSignInRequired')
   if (code === 'QUOTA' || code === 'ACCOUNT_QUOTA') return t('message.failure.quota')
   if (code === 'CONTEXT_WINDOW_EXCEEDED') return t('message.failure.contextWindow')
   if (code === 'MISSING_CREDENTIAL' || code === 'NO_ADAPTER') return t('message.failure.missingCredential')
@@ -249,7 +247,7 @@ function TurnErrorItem({ node, t, canOpenModelsSettings, openModelsSettings, rec
     <div className={css.turnErrorRow} role="status">
       <StateDot state="error" className={css.turnErrorDot} />
       <div className={css.turnErrorCopy}>
-        <span className={css.turnErrorTitle}>{node.code === 'ACCOUNT_SIGNED_OUT' || node.code === 'INTERRUPTED' ? t('message.taskStopped') : t('message.turnError')}</span>
+        <span className={css.turnErrorTitle}>{node.code === 'INTERRUPTED' ? t('message.taskStopped') : t('message.turnError')}</span>
         <span className={css.turnErrorMessage} title={TRANSIENT_CODES.has(node.code) ? node.message : undefined}>{message}</span>
         {(node.code === 'MISSING_CREDENTIAL' || node.code === 'NO_ADAPTER') && canOpenModelsSettings && <button type="button" className={css.turnErrorAction}
           onClick={openModelsSettings}>{t('message.failure.openModels')}</button>}

@@ -3,7 +3,7 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
-            name: Tokamak
+          - id: replay-official
+            name: Replay
             models:
-              - id: tokamak-1-preview
+              - id: replay-1-preview

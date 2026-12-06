@@ -48,10 +48,10 @@ function runBuiltWeb(cwd: string): Promise<{ stdout: string; stderr: string; cod
   return new Promise((resolveRun, rejectRun) => {
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      TOKAMAK_API_KEY: 'code-aio-cli-smoke-dummy-key',
+      CODE_AIO_LLM_API_KEY: 'code-aio-cli-smoke-dummy-key',
       CODE_AIO_HOME: join(cwd, '.code-aio'),
     }
-    delete env.TOKAMAK_BASE_URL
+    delete env.CODE_AIO_LLM_BASE_URL
     delete env.NODE_OPTIONS
     delete env.NODE_NO_WARNINGS
     const child = spawn(process.execPath, [

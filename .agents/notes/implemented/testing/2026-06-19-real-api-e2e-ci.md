@@ -39,15 +39,15 @@ The gate is a *clean-skip nicety*, not the secret's security boundary (see § Se
 
 ### Secret check: disabled with a notice, never false-green
 
-The `secret` job runs on the same trusted events and checks whether `TOKAMAK_API_KEY` is configured. An empty key emits a `::notice::` naming the secret an admin must add, and the `e2e` job is skipped through `needs.secret.outputs.configured`; adding the secret re-enables the suite without a workflow change. The suite therefore never runs keyless: without the check, a deleted, renamed, or unconfigured secret would make `test:e2e` skip every real suite and report all-green. A skipped `e2e` job reports success, so while the secret is absent the workflow provides no real-API signal; the notice is the only visible trace. The check disables instead of failing because the repository has no configured secret yet and a permanently red workflow hides other failures.
+The `secret` job runs on the same trusted events and checks whether `CODE_AIO_LLM_API_KEY` is configured. An empty key emits a `::notice::` naming the secret an admin must add, and the `e2e` job is skipped through `needs.secret.outputs.configured`; adding the secret re-enables the suite without a workflow change. The suite therefore never runs keyless: without the check, a deleted, renamed, or unconfigured secret would make `test:e2e` skip every real suite and report all-green. A skipped `e2e` job reports success, so while the secret is absent the workflow provides no real-API signal; the notice is the only visible trace. The check disables instead of failing because the repository has no configured secret yet and a permanently red workflow hides other failures.
 
 ### Secret mapping and hygiene
 
-The repo secret `TOKAMAK_API_KEY` is mapped to the env var of the same name that the model route and tests read (`process.env.TOKAMAK_API_KEY`). Hygiene choices, each defensive:
+The repo secret `CODE_AIO_LLM_API_KEY` is mapped to the env var of the same name that the tests' `gateway` route reads (`process.env.CODE_AIO_LLM_API_KEY`). Hygiene choices, each defensive:
 
-- **Step-scoped secret.** `TOKAMAK_API_KEY` is set in the `env:` of only the secret-check and e2e steps, never job-level — so checkout/setup-node/install never see it. A compromised install-time lifecycle script in a dependency cannot read a secret that isn't in its environment.
+- **Step-scoped secret.** `CODE_AIO_LLM_API_KEY` is set in the `env:` of only the secret-check and e2e steps, never job-level — so checkout/setup-node/install never see it. A compromised install-time lifecycle script in a dependency cannot read a secret that isn't in its environment.
 - **`permissions: contents: read`.** The job only reads the repo to run tests; it needs no write scopes (no PR comments, no status writes), so the `GITHUB_TOKEN` is dropped to least privilege.
-- **`TOKAMAK_BASE_URL` pinned** to `https://api.tokamak.sh/v1` on the e2e step. The base bundle's `tokamak` route would default to this when unset, but pinning is self-documenting and hermetic — a stray repo-root `.env` (which `vitest.e2e.config.ts` loads if present) cannot silently redirect the run to another endpoint.
+- **`CODE_AIO_LLM_BASE_URL` pinned** to `https://gateway.example/v1` on the e2e step. The tests' `gateway` route would default to this when unset, but pinning is self-documenting and hermetic — a stray repo-root `.env` (which `vitest.e2e.config.ts` loads if present) cannot silently redirect the run to another endpoint.
 - **No secret echoed.** The secret check prints neither the value nor its length.
 
 ### Scope, runtime shape

@@ -32,7 +32,6 @@ const REPOSITORY_ROOT = resolve(APP_ROOT, '..', '..')
 // Desktop production dependencies that the public npm release family does not pack.
 const PRIVATE_RUNTIME_PACKAGES = [
   'apps/desktop-host',
-  'packages/credentials/tokamak-account',
   'packages/llm/llama-cpp',
   'packages/api/llama-cpp-controller',
   'packages/client/ui-settings-local-model',
@@ -54,7 +53,6 @@ const PRIVATE_RUNTIME_PACKAGES = [
   'plugins/plugin-api',
   'plugins/preset-square',
   'plugins/status-bar',
-  'plugins/tokamak',
   'plugins/wall-of-quotes',
 ] as const
 const WINDOWS_SIGNING_ENV_PREFIX = 'CODE_AIO_DESKTOP_WINDOWS_'

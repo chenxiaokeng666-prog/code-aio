@@ -36,8 +36,8 @@ With `providers` configured, the plugin registers a replay-only adapter whose ca
   name: '@code-aio/code-aio-llm-replay'
   config:
     providers:
-      - id: tokamak-official
-        name: Tokamak
+      - id: replay-official
+        name: Replay
         retryPolicy:
           mode: normal
           backoff:
@@ -45,9 +45,9 @@ With `providers` configured, the plugin registers a replay-only adapter whose ca
             maxDelayMs: 1
             jitterRatio: 0
         models:
-          - id: tokamak-1-preview
+          - id: replay-1-preview
             contextWindow: 128000
-          - id: tokamak-1-pro
+          - id: replay-1-pro
   # file/overrideFile/childFiles default to $CODE_AIO_SNAPSHOT_FILE /
   # $CODE_AIO_SNAPSHOT_OVERRIDE / $CODE_AIO_SNAPSHOT_CHILD_FILES, set by the snapshot
   # harness per scenario.

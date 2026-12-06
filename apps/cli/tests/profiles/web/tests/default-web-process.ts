@@ -71,7 +71,7 @@ export async function withDefaultWeb(
         CODE_AIO_HOME: join(root, 'home'),
         CODE_AIO_AGENTS_HOME: join(root, '.agents'),
         CODE_AIO_TELEMETRY_DISABLED: '1',
-        TOKAMAK_API_KEY: 'keyless-default-web-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-default-web-no-call',
         NODE_NO_WARNINGS: '1',
       },
     })

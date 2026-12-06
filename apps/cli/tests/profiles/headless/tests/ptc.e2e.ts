@@ -43,8 +43,8 @@ const PERSONA = 'You are a coding agent. You work by writing TypeScript programs
 const WORKSPACE_PROBE = 'dragonfruit-8675309'
 
 const E2E_LLM_CONFIG = { providers: { [E2E_MODEL.provider]: {
-  api: 'openai-completions', baseURL: process.env.TOKAMAK_BASE_URL ?? 'https://api.tokamak.sh/v1',
-  apiKeyEnv: 'TOKAMAK_API_KEY', models: [{ id: E2E_MODEL.model }],
+  api: 'openai-completions', baseURL: process.env.CODE_AIO_LLM_BASE_URL ?? 'https://gateway.example/v1',
+  apiKeyEnv: 'CODE_AIO_LLM_API_KEY', models: [{ id: E2E_MODEL.model }],
 } } }
 
 let ctx: Context | undefined
@@ -330,7 +330,7 @@ function waitForIdle(harness: Context, agent: Agent): Promise<void> {
   })
 }
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('PTC mode: real model writes a program over real tools', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('PTC mode: real model writes a program over real tools', () => {
   it('collapses the wire tool list to [run_code], bridges sub-calls, and returns curated output', async () => {
     workdir = await mkdtemp(join(tmpdir(), 'code-aio-ptc-e2e-'))
     ctx = await ptcModeHarness(workdir)

@@ -2,8 +2,9 @@
  * First-run model step. Readiness comes from the same
  * provider/settings/credential join as the Models page: any provider the user
  * can already talk to ends the step, and only a user with none is offered the
- * configured onboarding route. The step reuses that page's credential editor in
- * the onboarding plugin's shared modal, so the key is entered once.
+ * local model and, when one is configured, the onboarding route's API key. The
+ * step reuses that page's credential editor in the onboarding plugin's shared
+ * modal, so the key is entered once.
  */
 import type { TrackProductEvent } from '@code-aio/code-aio-client-product-analytics/client'
 import { useEffect, useState } from 'react'
@@ -27,8 +28,8 @@ export interface GetStartedInjected {
   track?: TrackProductEvent
   /** Whether first-run setup should show automatically. Explicit requests remain available. */
   automatic: boolean
-  /** The provider row this step offers. */
-  route: OnboardingRouteMatch
+  /** The provider row whose API key this step offers, if one is configured. */
+  route: OnboardingRouteMatch | undefined
   hooks: {
     /** Shared Models-page join state, bound by the slot renderer. */
     models: SnapshotStore<ModelsSettingsState>
@@ -45,7 +46,7 @@ export interface GetStartedInjected {
 
 /** Slot owner props plus the feature's injected dependencies. */
 export type GetStartedDialogProps =
-  PropsRuntime<'settings.onboarding'> & PropsRenderSlots<'settings.models.sign-in' | 'settings.models.local-setup'> & InjectFace<GetStartedInjected>
+  PropsRuntime<'settings.onboarding'> & PropsRenderSlots<'settings.models.local-setup'> & InjectFace<GetStartedInjected>
 
 /* v8 ignore next 3 -- closed-union defaults only defend future source widening */
 function assertNever(_value: never): never {
@@ -53,16 +54,16 @@ function assertNever(_value: never): never {
 }
 
 /**
- * While no provider can serve requests, offer a first-run user the ways to get one, in this
- * order: a local model (`settings.models.local-setup`, the primary choice when mounted), the
- * account sign-in (`settings.models.sign-in`), or the onboarding route's API key.
+ * While no provider can serve requests, offer a first-run user the ways to get one: a local
+ * model (`settings.models.local-setup`, the primary choice when mounted) or, when an onboarding
+ * route is configured, its API key.
  * @param props - settings-shell owner state and Models feature dependencies.
  * @returns the onboarding modal or null when onboarding needs no intervention.
  */
 export function GetStartedDialog(props: GetStartedDialogProps): ReactNode {
   const { complete, controller, useModels, operations, schema, t, renderSlot, automatic, explicit = false } = props
   const { route } = props
-  const [choice, setChoice] = useState<'choose' | 'account' | 'local' | 'api-key'>(explicit ? 'api-key' : 'choose')
+  const [choice, setChoice] = useState<'choose' | 'local' | 'api-key'>(explicit && route !== undefined ? 'api-key' : 'choose')
   const state = useModels(snapshot => snapshot)
   const readiness = onboardingReadiness(state, route)
 
@@ -90,16 +91,17 @@ export function GetStartedDialog(props: GetStartedDialogProps): ReactNode {
       if (!explicit) return null
       break
     case 'credential-missing':
+    case 'no-provider':
       break
     /* v8 ignore next -- every current readiness variant is handled above */
     default:
       return assertNever(readiness)
   }
 
-  const row = onboardingRow(state, route)
+  const row = route === undefined ? undefined : onboardingRow(state, route)
   const namespace = row === undefined ? undefined : state.namespaces.get(row.entry.settingsNs)
   /* v8 ignore next 2 -- credential-missing is derived only from this exact joined row. */
-  if (row === undefined || namespace === undefined) return null
+  if (readiness.kind === 'credential-missing' && (row === undefined || namespace === undefined)) return null
 
   const finishCredential = (changed: boolean): void => {
     if (!changed) {
@@ -109,7 +111,7 @@ export function GetStartedDialog(props: GetStartedDialogProps): ReactNode {
     void controller.load()
   }
 
-  const editor = (
+  const editor = row === undefined || namespace === undefined ? null : (
     <OnboardingModal title={t('onboardingTitle')}>
       <p className={styles.description}>{t('onboardingDescription')}</p>
       <div className={styles.editor}>
@@ -135,13 +137,7 @@ export function GetStartedDialog(props: GetStartedDialogProps): ReactNode {
       </div>
     </OnboardingModal>
   )
-  if (choice === 'api-key') return editor
-  // The account plugin's sign-in dialog; closing it returns to the chooser, and a stored
-  // credential ends the step through readiness.
-  if (choice === 'account') {
-    return renderSlot('settings.models.sign-in',
-      { complete: () => { setChoice('choose') }, useApiKey: () => { setChoice('api-key') } }, { fallback: editor })
-  }
+  if (choice === 'api-key' && editor !== null) return editor
   const local = renderSlot('settings.models.local-setup', {
     expanded: choice === 'local',
     expand: () => { setChoice('local') },
@@ -154,16 +150,11 @@ export function GetStartedDialog(props: GetStartedDialogProps): ReactNode {
         <p className={styles.description}>{t('onboardingChooseDescription')}</p>
         <div className={styles.choices}>
           {local}
-          <button type="button" className={styles.choice} data-testid="onboarding-choice-account"
-            onClick={() => { setChoice('account') }}>
-            <span className={styles.choiceTitle}>{t('onboardingTokamak')}</span>
-            <span className={styles.choiceDetail}>{t('onboardingTokamakDetail')}</span>
-          </button>
         </div>
         <div className={styles.actions}>
-          <Button variant="ghost" size="sm" data-testid="onboarding-choice-api-key" onClick={() => { setChoice('api-key') }}>
+          {editor !== null && <Button variant="ghost" size="sm" data-testid="onboarding-choice-api-key" onClick={() => { setChoice('api-key') }}>
             {t('onboardingApiKeyInstead')}
-          </Button>
+          </Button>}
           <Button variant="ghost" size="sm" data-testid="onboarding-later" onClick={complete}>{t('onboardingSetUpLater')}</Button>
         </div>
       </>}

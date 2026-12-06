@@ -51,7 +51,7 @@ The generated [configuration catalog](../../../docs/config-catalog.md#code-aioco
 <a id="credentials"></a>
 ### Credentials
 
-The shipped headless profile disables the managed credential store and its authorization and Tokamak account consumers. API-key routes use the launch environment, then `<invocation cwd>/.env`, then `$CODE_AIO_HOME/.env`. Keys and sign-ins saved by the GUI are ignored without changing their file. Providers that require a saved sign-in fail unless stored authentication is restored; external provider credential chains, such as AWS profiles, remain available.
+The shipped headless profile disables the managed credential store and its authorization consumer. API-key routes use the launch environment, then `<invocation cwd>/.env`, then `$CODE_AIO_HOME/.env`. Keys and sign-ins saved by the GUI are ignored without changing their file. Providers that require a saved sign-in fail unless stored authentication is restored; external provider credential chains, such as AWS profiles, remain available.
 
 Unset an empty launch variable to allow its `.env` fallback; an exported empty value shadows that fallback.
 
@@ -61,8 +61,6 @@ To restore stored authentication, add these rows to `$CODE_AIO_HOME/profiles/hea
 - id: credentials
   disabled: false
 - id: authorization
-  disabled: false
-- id: tokamak-account
   disabled: false
 ```
 

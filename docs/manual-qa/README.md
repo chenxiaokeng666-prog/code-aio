@@ -58,7 +58,7 @@ Restart it with another `--sequence` (for example `rate_limit,success` or `conte
 
 `HOME` is set to an empty folder because the app looks for the original Code AIO app's data under the real home directory (`~/Library/Application Support/Code AIO/data` on macOS, `$XDG_DATA_HOME/Code AIO/data` or `~/.local/share/Code AIO/data` on Linux, `%APPDATA%\Code AIO\data` on Windows). Without it a lane on a machine that has the old Code AIO installed offers to import the person's real chats and could import them. L10 puts its own test data folder at that path under the fake home. Never skip the `HOME` line, and never copy a real person's chats into a lane.
 
-The `unset` loop is there because the app reads provider keys such as `TOKAMAK_API_KEY`, `GROQ_API_KEY`, `MINIMAX_API_KEY`, `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` from the environment. Left exported, one of them gives a brand-new empty home a real model and a real bill (a first send on an empty home once returned a paid reply from `anthropic/claude-sonnet-5-5`), and a case about a missing key or a missing model silently passes. `stub` and `any` lanes run with no provider key in the environment at all. Only a lane with `real` cases (L06, L07, L08, L09, L13 and L10-18) exports a key, exactly the one it needs, and only for that lane's shell.
+The `unset` loop is there because the app reads provider keys such as `CODE_AIO_LLM_API_KEY`, `GROQ_API_KEY`, `MINIMAX_API_KEY`, `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` from the environment. Left exported, one of them gives a brand-new empty home a real model and a real bill (a first send on an empty home once returned a paid reply from `anthropic/claude-sonnet-5-5`), and a case about a missing key or a missing model silently passes. `stub` and `any` lanes run with no provider key in the environment at all. Only a lane with `real` cases (L07, L08, L09, L13 and L10-18) exports a key, exactly the one it needs, and only for that lane's shell.
 
 <a id="lane-map"></a>
 ## Lane map
@@ -71,7 +71,7 @@ The `unset` loop is there because the app reads provider keys such as `TOKAMAK_A
 | L03 | [L03-models-context.md](lanes/L03-models-context.md) | Picker, context ring, fallback chain, compaction | seed, mock server |
 | L04 | [L04-local-models.md](lanes/L04-local-models.md) | Local model download, load, context, auto-fit | seed, network, disk |
 | L05 | [L05-settings.md](lanes/L05-settings.md) | Every Settings section | seed |
-| L06 | [L06-account-language.md](lanes/L06-account-language.md) | Account, sign-in, language | seed, Tokamak account |
+| L06 | [L06-account-language.md](lanes/L06-account-language.md) | Footer menu, language | seed |
 | L07 | [L07-plugins.md](lanes/L07-plugins.md) | Plugin manager, third-party install, translation | seed, network |
 | L08 | [L08-office-ppt-cad.md](lanes/L08-office-ppt-cad.md) | Office, PPTX, CAD | seed, real model, office resources |
 | L09 | [L09-artifacts-projects-panel.md](lanes/L09-artifacts-projects-panel.md) | Artifacts, projects, workspace, right panel | seed, real model for agent cases |

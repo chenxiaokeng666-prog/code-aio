@@ -50,7 +50,7 @@ export function TurnUsagePanel({ usage, timing, t }: TurnUsagePanelProps) {
   const cacheHit = usage.cacheReadTokens === undefined
     ? null
     : formatCacheHitPercent(usage.cacheReadTokens, usage.totalTokens - usage.outputTokens, 1)
-  // A routed model id can already carry its provider (tokamak + tokamak/auto); name it once.
+  // A routed model id can already carry its provider (openrouter + openrouter/auto); name it once.
   const routes = usage.routes?.map(route => route.model.startsWith(`${route.provider}/`)
     ? route.model
     : `${route.provider}/${route.model}`).join(', ') ?? ''

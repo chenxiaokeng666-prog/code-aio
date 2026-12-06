@@ -1688,7 +1688,7 @@ export class LlamaCpp extends Service {
 
   /**
    * Point the agent default model at the route's alias id when the default names no model this route
-   * serves, or names another route that cannot serve (e.g. Tokamak with no key). A usable default on
+   * serves, or names another route that cannot serve (e.g. a cloud provider with no key). A usable default on
    * another route is left alone.
    * @param chosen - the user made a model the local default, so a default on another local model
    * id moves to the alias too.

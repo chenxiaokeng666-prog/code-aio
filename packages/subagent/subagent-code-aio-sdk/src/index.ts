@@ -42,15 +42,15 @@ export interface Config {
   patches: string[]
   /** Absolute isolated Harness home for every nested child process. */
   codeAioHome: string
-  /** Provider route the child runtime initializes with (default `tokamak`). */
+  /** Provider route the child runtime initializes with (default `local`). */
   provider: string
-  /** Model the child runtime initializes with (default `tokamak-1-preview`). */
+  /** Model the child runtime initializes with (default `local`). */
   model: string
   /** Optional per-request output-token cap for the child runtime. */
   maxTokens?: number
   /**
    * Extra environment variables for the child process — e.g. the child
-   * runtime's own `TOKAMAK_API_KEY`. Forwarded on top of a credential-scrubbed copy of the parent
+   * runtime's own `LLAMA_CPP_API_KEY`. Forwarded on top of a credential-scrubbed copy of the parent
    * env, so an explicit key here reaches the child while ambient secrets do
    * not leak implicitly.
    */
@@ -73,8 +73,8 @@ export const Config: z<Config> = z.object({
   profile: z.string().default('sdk'),
   patches: z.array(z.string()).default([]),
   codeAioHome: z.string().required(),
-  provider: z.string().default('tokamak'),
-  model: z.string().default('tokamak-1-preview'),
+  provider: z.string().default('local'),
+  model: z.string().default('local'),
   maxTokens: z.number().step(1).min(1).max(Number.MAX_SAFE_INTEGER),
   env: z.dict(z.string()).default({}),
   shutdownTimeoutMs: z.number().default(DEFAULT_SHUTDOWN_TIMEOUT_MS),

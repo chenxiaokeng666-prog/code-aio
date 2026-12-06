@@ -106,7 +106,7 @@ describe('master-only platform scheduling', () => {
       if: masterPush,
       uses: runtimeBuilder,
       with: { ci: true, targets: 'node24-linux-arm64,node24-macos-arm64,node24-macos-x64' },
-      secrets: { TOKAMAK_API_KEY: '${{ secrets.TOKAMAK_API_KEY }}' },
+      secrets: { CODE_AIO_LLM_API_KEY: '${{ secrets.CODE_AIO_LLM_API_KEY }}' },
     })
     expect(runtime.needs).toBeUndefined()
     expect(runtime['continue-on-error']).toBeUndefined()

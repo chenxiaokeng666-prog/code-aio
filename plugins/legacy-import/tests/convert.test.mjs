@@ -28,7 +28,7 @@ const continueChat = events => {
   push('step/start', { turn, step: 1 })
   next.push(systemPrompt(next.length, turn, 'You are Code AIO.', head ? { op: 'replace', startSeq: head.seq, endSeq: head.seq } : 'append'))
   push('user/message', { id: 'u2', role: 'user', source: { kind: 'user' }, content: [{ type: 'text', text: 'And one more?' }] }, { surfaceOp: 'append' })
-  push('assistant/message', { turn, step: 1, message: { id: 'a2', role: 'assistant', source: { kind: 'model', provider: 'tokamak', model: 'm' }, content: [{ type: 'text', text: 'Mars.' }] }, stream: [] }, { surfaceOp: 'append' })
+  push('assistant/message', { turn, step: 1, message: { id: 'a2', role: 'assistant', source: { kind: 'model', provider: 'gateway', model: 'm' }, content: [{ type: 'text', text: 'Mars.' }] }, stream: [] }, { surfaceOp: 'append' })
   push('step/end', { turn, step: 1 })
   push('turn/end', { turn, reason: { kind: 'completed' } })
   return next

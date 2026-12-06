@@ -101,9 +101,9 @@ async function harness(logged?: {
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(AgentRegistry)
-  ctx.llm.registerAdapter(['example'], new CatalogAdapter('Tokamak', [
-    { provider: 'example', id: 'tokamak-chat', name: 'Tokamak Chat' },
-    { provider: 'example', id: 'tokamak-reasoner', name: 'Tokamak Reasoner', description: 'Reasoning model' },
+  ctx.llm.registerAdapter(['example'], new CatalogAdapter('Gateway', [
+    { provider: 'example', id: 'gateway-chat', name: 'Gateway Chat' },
+    { provider: 'example', id: 'gateway-reasoner', name: 'Gateway Reasoner', description: 'Reasoning model' },
   ], REASONING))
   ctx.llm.registerAdapter(['broken'], new CatalogAdapter('Broken Provider', new Error('catalog offline')))
   ctx.llm.registerAdapter(['metadata-broken'], new CatalogAdapter('Metadata Broken', [
@@ -203,7 +203,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       cwd: '/tmp',
     })
 
@@ -271,7 +271,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { steer, followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       cwd: '/tmp',
     })
 
@@ -300,7 +300,7 @@ describe('Web session model selection', () => {
     const { ctx, agent, sessionId } = await harness()
     registerTextOnly(ctx)
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       cwd: '/tmp',
     })
     const image = {
@@ -336,7 +336,7 @@ describe('Web session model selection', () => {
       model: 'private-preview',
       reasoningEffort: ReasoningEffortId('max'),
     })
-    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }), cwd: '/tmp' })
+    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }), cwd: '/tmp' })
 
     const catalog = expectValue(await remote.modelCatalog())
     expect(currentSelection(ctx, sessionId)).toEqual({
@@ -346,12 +346,12 @@ describe('Web session model selection', () => {
     })
     expect(catalog.groups).toEqual([{
       id: 'example',
-      name: 'Tokamak',
+      name: 'Gateway',
       models: [
-        { id: 'tokamak-chat', name: 'Tokamak Chat', reasoning: REASONING },
+        { id: 'gateway-chat', name: 'Gateway Chat', reasoning: REASONING },
         {
-          id: 'tokamak-reasoner',
-          name: 'Tokamak Reasoner',
+          id: 'gateway-reasoner',
+          name: 'Gateway Reasoner',
           description: 'Reasoning model',
           reasoning: REASONING,
         },
@@ -393,7 +393,7 @@ describe('Web session model selection', () => {
       }
     }('Signed Out', []))
     await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       cwd: '/tmp',
     })
 
@@ -426,20 +426,20 @@ describe('Web session model selection', () => {
 
   it('rejects unlisted models and records validated selections for the next step', async () => {
     const { ctx, agent, sessionId } = await harness()
-    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }), cwd: '/tmp' })
+    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }), cwd: '/tmp' })
 
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'example', model: 'tokamak-chat' })
+      .toEqual({ provider: 'example', model: 'gateway-chat' })
 
     const selected = expectValue(await remote.selectModel(request({
       sessionId,
       provider: 'example',
-      model: 'tokamak-reasoner',
+      model: 'gateway-reasoner',
       reasoningEffort: 'max',
     })))
     expect(selected.selected).toEqual({
       provider: 'example',
-      model: 'tokamak-reasoner',
+      model: 'gateway-reasoner',
       reasoningEffort: 'max',
     })
     expect(agent.model.current()).toEqual(selected.selected)
@@ -450,14 +450,14 @@ describe('Web session model selection', () => {
     const unsupported = await remote.selectModel(request({
       sessionId,
       provider: 'example',
-      model: 'tokamak-reasoner',
+      model: 'gateway-reasoner',
       reasoningEffort: 'medium',
     }))
     expect(unsupported).toMatchObject({
       ok: false,
       error: {
         code: 'session/model-unavailable',
-        message: 'provider "example" model "tokamak-reasoner" does not support reasoning effort "medium"',
+        message: 'provider "example" model "gateway-reasoner" does not support reasoning effort "medium"',
       },
     })
 
@@ -487,14 +487,14 @@ describe('Web session model selection', () => {
       },
     })
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'example', model: 'tokamak-reasoner', reasoningEffort: 'max' })
+      .toEqual({ provider: 'example', model: 'gateway-reasoner', reasoningEffort: 'max' })
     await ctx.fiber.dispose()
   })
 
   it('follows default changes until an explicit selection through the Web create entrypoint', async () => {
     const { ctx, agent: template } = await harness()
     onTestFinished(() => ctx.fiber.dispose())
-    let stored = { provider: 'example', model: 'tokamak-chat' }
+    let stored = { provider: 'example', model: 'gateway-chat' }
     const remote = await createSessionTestRemote(ctx, {
       defaultModelSelection: () => stored,
       saveDefaultModelSelection: (selection) => { stored = selection },
@@ -517,7 +517,7 @@ describe('Web session model selection', () => {
     const second = expectValue(await remote.create({ cwd: '/tmp' }))
     const agent = ctx.agents.get(first.sessionId)!
     expect(agent.model.current()).toEqual(stored)
-    stored = { provider: 'example', model: 'tokamak-reasoner' }
+    stored = { provider: 'example', model: 'gateway-reasoner' }
     expect(agent.model.current()).toEqual(stored)
     const selection = { ...stored, reasoningEffort: ReasoningEffortId('high') }
     // The explicit selection is identical to the live fallback, including effort.
@@ -525,7 +525,7 @@ describe('Web session model selection', () => {
     expectValue(await remote.selectModel({ sessionId: first.sessionId, ...selection }))
     expect(agent.session.snapshotEvents().filter(event => event.type === 'model/selection'))
       .toMatchObject([{ data: selection }])
-    expectValue(await remote.selectModel({ sessionId: second.sessionId, provider: 'example', model: 'tokamak-chat' }))
+    expectValue(await remote.selectModel({ sessionId: second.sessionId, provider: 'example', model: 'gateway-chat' }))
     expect(agent.model.current()).toEqual(selection)
     expect(currentSelection(ctx, first.sessionId)).toEqual(selection)
   })
@@ -533,9 +533,9 @@ describe('Web session model selection', () => {
   it('keeps a session on its logged selection when the Agent default differs', async () => {
     const { ctx, sessionId } = await harness({
       provider: 'example',
-      model: 'tokamak-chat',
+      model: 'gateway-chat',
     })
-    let stored = { provider: 'example', model: 'tokamak-chat' }
+    let stored = { provider: 'example', model: 'gateway-chat' }
     await createSessionTestRemote(ctx, {
       defaultModelSelection: () => stored,
       cwd: '/tmp',
@@ -543,14 +543,14 @@ describe('Web session model selection', () => {
 
     stored = { provider: 'duplicate', model: 'same' }
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'example', model: 'tokamak-chat' })
+      .toEqual({ provider: 'example', model: 'gateway-chat' })
     await ctx.fiber.dispose()
   })
 
   it('does not reinterpret an adapter-owned reasoning default as an explicit Web selection', async () => {
     const { ctx, agent } = await harness({
       provider: 'example',
-      model: 'tokamak-chat',
+      model: 'gateway-chat',
       reasoningEffort: ReasoningEffortId('high'),
       adapterDefaults: { reasoningEffort: true },
     })
@@ -560,7 +560,7 @@ describe('Web session model selection', () => {
     })
 
     expect(agent.model.current())
-      .toEqual({ provider: 'example', model: 'tokamak-chat' })
+      .toEqual({ provider: 'example', model: 'gateway-chat' })
     await ctx.fiber.dispose()
   })
 
@@ -575,7 +575,7 @@ describe('Web session model selection', () => {
       await ctx.fiber.dispose()
     })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       saveDefaultModelSelection: () => {
         saves.push(release.promise)
         return release.promise
@@ -583,7 +583,7 @@ describe('Web session model selection', () => {
       cwd: '/tmp',
     })
 
-    for (const model of ['tokamak-reasoner', 'tokamak-chat']) {
+    for (const model of ['gateway-reasoner', 'gateway-chat']) {
       let returned = false
       const operation = remote.selectModel({ sessionId, provider: 'example', model })
         .then((result) => { expectValue(result); returned = true })
@@ -601,7 +601,7 @@ describe('Web session model selection', () => {
     const saved: unknown[] = []
     let reject = false
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       saveDefaultModelSelection: (selection) => {
         saved.push(selection)
         return reject ? Promise.reject(new Error('read-only document')) : Promise.resolve()
@@ -610,10 +610,10 @@ describe('Web session model selection', () => {
     })
 
     expectValue(await remote.selectModel(request({
-      sessionId, provider: 'example', model: 'tokamak-reasoner', reasoningEffort: 'max',
+      sessionId, provider: 'example', model: 'gateway-reasoner', reasoningEffort: 'max',
     })))
     expect(saved).toEqual([
-      { provider: 'example', model: 'tokamak-reasoner', reasoningEffort: 'max' },
+      { provider: 'example', model: 'gateway-reasoner', reasoningEffort: 'max' },
     ])
 
     // A refused selection never becomes anyone's default.
@@ -624,12 +624,12 @@ describe('Web session model selection', () => {
     // to this session, so the call still succeeds.
     reject = true
     const stillAccepted = expectValue(await remote.selectModel(request({
-      sessionId, provider: 'example', model: 'tokamak-chat',
+      sessionId, provider: 'example', model: 'gateway-chat',
     })))
-    expect(stillAccepted.selected).toEqual({ provider: 'example', model: 'tokamak-chat' })
+    expect(stillAccepted.selected).toEqual({ provider: 'example', model: 'gateway-chat' })
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'example', model: 'tokamak-chat' })
-    expect(saved[1]).toEqual({ provider: 'example', model: 'tokamak-chat' })
+      .toEqual({ provider: 'example', model: 'gateway-chat' })
+    expect(saved[1]).toEqual({ provider: 'example', model: 'gateway-chat' })
     await expect.poll(() => warn.mock.calls).toContainEqual([
       'session-controller: model selection changed for the Session but the default was not saved: Error: read-only document',
     ])
@@ -641,7 +641,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }), cwd: '/tmp',
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }), cwd: '/tmp',
     })
     const list = vi.spyOn(ctx.llm, 'listModels')
     list.mockRejectedValueOnce(new Error('credential storage offline'))
@@ -701,7 +701,7 @@ describe('Web session model selection', () => {
   it('admits a removed model without changing its saved selection', async () => {
     const { ctx, sessionId, agent } = await harness({ provider: 'example', model: 'removed-model' })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }), cwd: '/tmp',
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }), cwd: '/tmp',
     })
     const events = [...agent.session.snapshotEvents()]
     const followup = vi.fn()
@@ -719,7 +719,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       cwd: '/tmp',
     })
     expectValue(await remote.prompt(promptRequest({
@@ -792,7 +792,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'example', model: 'tokamak-chat' }),
+      defaultModelSelection: () => ({ provider: 'example', model: 'gateway-chat' }),
       cwd: '/tmp',
     })
     const image = { type: 'image' as const, mediaType: 'image/png' as const, data: 'AQ==' }
@@ -834,7 +834,7 @@ describe('Web session model selection', () => {
       content: [{ type: 'image', attachment: savedRef }],
     } as never)
     expectValue(await remote.selectModel(request({
-      sessionId, provider: 'example', model: 'tokamak-chat',
+      sessionId, provider: 'example', model: 'gateway-chat',
     })))
     expectValue(await remote.selectModel(request({
       sessionId, provider: 'image-capable', model: 'vision',
@@ -859,7 +859,7 @@ it.each([new Error('catalog disconnected'), 'catalog disconnected'])('reports ca
   const { modelAvailable } = await import('../src/catalog.ts')
   const read = vi.spyOn(ctx.llm, 'listModels').mockRejectedValueOnce(failure)
   try {
-    await expect(modelAvailable(ctx, { provider: 'example', model: 'tokamak-chat' }))
+    await expect(modelAvailable(ctx, { provider: 'example', model: 'gateway-chat' }))
       .rejects.toMatchObject({ code: 'session/model-unavailable', message: 'catalog disconnected' })
   } finally { read.mockRestore(); await ctx.fiber.dispose() }
 })

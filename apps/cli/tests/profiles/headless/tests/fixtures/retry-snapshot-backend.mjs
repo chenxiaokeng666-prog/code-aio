@@ -49,5 +49,5 @@ export const inject = ['llm']
  * @param {import('@code-aio/cordis').Context} ctx - plugin context carrying the LLM service.
  */
 export function apply(ctx) {
-  ctx.llm.registerAdapter(['tokamak-official'], new RetrySnapshotAdapter())
+  ctx.llm.registerAdapter(['replay-official'], new RetrySnapshotAdapter())
 }

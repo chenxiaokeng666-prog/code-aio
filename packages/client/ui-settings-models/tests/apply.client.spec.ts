@@ -77,10 +77,7 @@ describe('ui-settings-models apply', () => {
       await host.await()
       const rows: IndexInjection[] = []
       ctx.emit('webserver/index-inject', rows, PAGE_PEER)
-      expect(rows).toEqual([{ kind: 'global', name: ONBOARDING_CONFIG_GLOBAL, value: {
-        credentialOnboarding: false,
-        onboardingRoute: { provider: 'tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'] },
-      } }])
+      expect(rows).toEqual([{ kind: 'global', name: ONBOARDING_CONFIG_GLOBAL, value: { credentialOnboarding: false } }])
       for (const row of rows) if (row.kind === 'global') vi.stubGlobal(row.name, row.value)
       const plugin = ctx.plugin({ inject: [...inject], apply })
       await plugin.await()
@@ -100,10 +97,10 @@ describe('ui-settings-models apply', () => {
   })
 
   it('defaults to browser onboarding and rejects malformed bootstrap options', async () => {
-    expect(hostPlugin.Config({})).toEqual({
-      credentialOnboarding: true,
-      onboardingRoute: { provider: 'tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'] },
-    })
+    expect(hostPlugin.Config({})).toMatchObject({ credentialOnboarding: true })
+    expect(hostPlugin.Config({}).onboardingRoute).toBeUndefined()
+    expect(hostPlugin.Config({ onboardingRoute: { provider: 'gateway', settingsNs: 'llm-pi-ai' } }).onboardingRoute)
+      .toEqual({ provider: 'gateway', settingsNs: 'llm-pi-ai', settingsPath: [] })
     expect(hostPlugin.Config['~standard'].validate({ credentialOnboarding: 'false' })).toHaveProperty('issues')
     const { ctx } = await bench()
     try {
@@ -290,7 +287,7 @@ describe('pushed invalidations', () => {
     )()
     injected.controller.store.update((state) => { state.status = 'ready' })
     const load = vi.spyOn(injected.controller, 'load').mockResolvedValue()
-    b.remote.emit('credentials/reference-updated', ['TOKAMAK_API_KEY'])
+    b.remote.emit('credentials/reference-updated', ['CODE_AIO_LLM_API_KEY'])
     expect(load).toHaveBeenCalledTimes(1)
   })
 

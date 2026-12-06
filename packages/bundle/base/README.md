@@ -45,11 +45,11 @@ Run `code-aio --profile my-profile "your task"` and you get a working agent with
 
 ### What you get
 
-Out of the box, every profile built on this core provides: a Tokamak model connection (the provider and model are configurable, and you can enable extra providers from your settings), the full tool set — file editing, shell commands, web search, HTTP(S) fetch, subagents, task and goal tracking — durable sessions that survive restarts, and the default permission policy that confines file writes to your workspace and asks before risky actions. Web fetch runs without per-call approval and can reach loopback and private-network hosts. Feedback stays in the Session log. [OTel session upload](../../session/session-telemetry-otel/README.md) defaults to `FEEDBACK_ONLY` for all users: new text feedback, message ratings, edits, and withdrawals release the complete canonical prefix through that event, including context. Later records wait for the next explicit feedback; sending an authorized batch needs no further interaction or model call. `DISABLED` prevents OTel capture.
+Out of the box, every profile built on this core provides: the managed local model (the provider and model are configurable, and you add your own providers from your settings), the full tool set — file editing, shell commands, web search, HTTP(S) fetch, subagents, task and goal tracking — durable sessions that survive restarts, and the default permission policy that confines file writes to your workspace and asks before risky actions. Web fetch runs without per-call approval and can reach loopback and private-network hosts. Feedback stays in the Session log. [OTel session upload](../../session/session-telemetry-otel/README.md) defaults to `FEEDBACK_ONLY` for all users: new text feedback, message ratings, edits, and withdrawals release the complete canonical prefix through that event, including context. Later records wait for the next explicit feedback; sending an authorized batch needs no further interaction or model call. `DISABLED` prevents OTel capture.
 
 Both `subagent` and `subagent_fork` create managed children and return the child's name immediately. Use `send_message` to steer active children or continue their conversations after completion. [Delegation-tool behavior](../../subagent/tool-subagent/README.md) describes result delivery and backend capabilities.
 
-Fresh delegation accepts `agent_preset: scout`, `reviewer`, or `worker`. The scout can read and search but cannot edit or run a shell; it defaults to Tokamak Haiku 5.5. The reviewer can inspect diffs and run tests under the read-only shell sandbox. Tests that write files, including temporary files or caches, can fail in that sandbox. The worker has the full file tool set, still bounded by inherited permissions. Omit the preset to keep the existing inherited composition.
+Fresh delegation accepts `agent_preset: scout`, `reviewer`, or `worker`. The scout can read and search but cannot edit or run a shell; it uses the session's model. The reviewer can inspect diffs and run tests under the read-only shell sandbox. Tests that write files, including temporary files or caches, can fail in that sandbox. The worker has the full file tool set, still bounded by inherited permissions. Omit the preset to keep the existing inherited composition.
 
 The bundle also mounts [Agent Teams](../../team/agent-team/README.md) and its task tools. Team mode defaults off per root Session; the root conversation’s **Use Agent Teams** menu switch enables collaboration for that tree without changing the profile.
 
@@ -147,4 +147,4 @@ None.
 
 </details>
 
-The base composition mounts authorization and the platform account provider alongside credentials. The provider opens a callback listener only during an explicit login attempt.
+The base composition mounts authorization alongside credentials.

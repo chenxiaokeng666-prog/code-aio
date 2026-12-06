@@ -36,8 +36,8 @@ from code_aio import Code AIO
 with Code AIO(
     code_aio_home="/absolute/path/to/isolated-code-aio-home",
     cwd="/absolute/path/to/workspace",
-    provider="tokamak",
-    model="tokamak/auto",
+    provider="local",
+    model="local",
     max_tokens=49_152,
 ) as harness:
     result = harness.run("Say hi.", session_id="example-001")
@@ -45,7 +45,7 @@ with Code AIO(
 print(result.final_response)
 ```
 
-`Code AIO` starts lazily and reuses its runtime until `close()` or context-manager exit. The initial profile handshake has an independent 30-second default bound through `initialize_timeout_seconds`; ordinary activity remains unbounded after its protocol response, whose wait can be limited with `request_timeout_seconds`. A timeout names the selected profile and includes retained runtime diagnostics. `cwd` is the agent workspace; `runtime_cwd` independently selects the subprocess working directory. Both become absolute before launch. `provider`, `model`, optional `reasoning_effort`, and optional positive `max_tokens` are sent during JSON-RPC initialization. `base_url` and `api_key` explicitly override `TOKAMAK_BASE_URL` and `TOKAMAK_API_KEY` in the child environment.
+`Code AIO` starts lazily and reuses its runtime until `close()` or context-manager exit. The initial profile handshake has an independent 30-second default bound through `initialize_timeout_seconds`; ordinary activity remains unbounded after its protocol response, whose wait can be limited with `request_timeout_seconds`. A timeout names the selected profile and includes retained runtime diagnostics. `cwd` is the agent workspace; `runtime_cwd` independently selects the subprocess working directory. Both become absolute before launch. `provider`, `model`, optional `reasoning_effort`, and optional positive `max_tokens` are sent during JSON-RPC initialization. `provider` and `model` default to `local`. `base_url` and `api_key` explicitly override `CODE_AIO_LLM_BASE_URL` and `CODE_AIO_LLM_API_KEY` in the child environment.
 
 `harness.resume_session(saved_session_id)` restores persisted history and returns a `Session` ready for `run()`. Save the original session id and reuse its `code_aio_home` and workspace. Restoration preserves the stored directory, repairs an interrupted final turn, and sends no new input. Missing, unreadable, incompatible, or occupied sessions raise without creating a replacement. `start_session(id)` only opens a lazy handle; it does not request persisted restoration. This API does not restore shell, browser, or other external processes.
 
@@ -87,8 +87,8 @@ This low-level example receives one approval and rejects it. Use a dedicated req
 from code_aio import ApprovalRequestParams, HarnessClient, HarnessConfig
 
 with HarnessClient(HarnessConfig(code_aio_home="/absolute/path/to/code-aio-home")) as client:
-    client.initialize(cwd="/absolute/path/to/workspace", provider="tokamak",
-                      model="tokamak/auto", approval_requests=True)
+    client.initialize(cwd="/absolute/path/to/workspace", provider="local",
+                      model="local", approval_requests=True)
     client.session_prompt("main", [{"type": "text", "text": "Run the operation requiring approval."}])
     request = client.next_request()
     if request.method == "approval/request":
@@ -124,7 +124,7 @@ with Code AIO(
 
 `profile` may select another existing profile, but that composition must retain `@code-aio/code-aio-sdk-app` or another `@code-aio/code-aio-sdk-jsonrpc-server` row. Misconfiguration fails during CLI boot or SDK initialization; there is no complete-config fallback. `code_aio_bin` may select another `code-aio` executable while preserving the same profile grammar. Arbitrary argv replacement remains an internal fake-runtime test adapter, not public API.
 
-`provider` selects a provider route registered by the chosen Cordis composition; `model` is the model id resolved by that adapter. `reasoning_effort` is an optional non-empty adapter-owned identifier for that exact route; omission preserves the model's own default. `max_tokens` is an optional positive per-request output-token cap for the root agent and its in-process descendants; omission leaves the provider default in control. Initialization rejects a missing adapter, unavailable model, or unsupported effort before a prompt runs. Compaction summaries keep the separate limit configured by their compaction plugin. The bundled default composition registers the `tokamak` route. A custom composition can mount `llm-pi-ai`, configure provider-specific credentials/endpoints there, and select any provider/model present in pi-ai's installed catalog.
+`provider` selects a provider route registered by the chosen Cordis composition; `model` is the model id resolved by that adapter. `reasoning_effort` is an optional non-empty adapter-owned identifier for that exact route; omission preserves the model's own default. `max_tokens` is an optional positive per-request output-token cap for the root agent and its in-process descendants; omission leaves the provider default in control. Initialization rejects a missing adapter, unavailable model, or unsupported effort before a prompt runs. Compaction summaries keep the separate limit configured by their compaction plugin. The bundled default composition registers the `local` route, and `sdk-minimal` registers the `custom` route. A custom composition can mount `llm-pi-ai`, configure provider-specific credentials/endpoints there, and select any provider/model present in pi-ai's installed catalog.
 
 The shipped `sdk-minimal` profile is a standalone explicit tree rather than an overlay on `code-aio-base`. Select it with `profile="sdk-minimal"`; the ordinary `model` argument is the sole runtime model selection, including for model ids outside the adapter's advisory catalog. It provides a platform-selected persistent shell, `read_image`, `working_directory`, local execution, JSONL sessions, and automatic compaction. Text file tools, settings, managed credentials, telemetry, Web tools, and the full default tool roster remain available through the separate full `sdk` and `web` profiles. The `sdk-minimal` profile leaves unsupported slash input on the ordinary prompt path.
 

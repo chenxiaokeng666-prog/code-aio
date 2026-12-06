@@ -352,7 +352,7 @@ async function sendGitHubDelivery(origin: string): Promise<Response> {
   })
 }
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('GitHub webhook through the real code-aio CLI and model', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('GitHub webhook through the real code-aio CLI and model', () => {
   it('creates, attaches, prompts, and completes a Workspace Session', async () => {
     expect(existsSync(BUILT_BIN), `missing built CLI ${BUILT_BIN}; run pnpm run build:official`).toBe(true)
     const root = await mkdtemp(join(tmpdir(), 'code-aio-github-webhook-real-'))

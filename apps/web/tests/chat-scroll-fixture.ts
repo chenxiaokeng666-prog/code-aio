@@ -76,7 +76,7 @@ function appendSystemPrompt(session: Session, turn: number, step: number): void 
 function appendRequestHeader(session: Session, turn: number, step: number): void {
   session.append('request/header', {
     header: {
-      config: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      config: { provider: 'replay-official', model: 'replay-1-preview' },
     },
     reason: turn === 1 && step === 1 ? 'initial' : 'change',
   })
@@ -89,7 +89,7 @@ function appendAssistant(session: Session, turn: number, step: number, body: str
     step,
     message: createAssistantMessage({
       content: text(body),
-      source: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      source: { provider: 'replay-official', model: 'replay-1-preview' },
     }),
     usage: {
       inputTokens: 2_000 + turn * 7,
@@ -136,7 +136,7 @@ function appendToolStep(
           arguments: call.args,
         })),
       ],
-      source: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      source: { provider: 'replay-official', model: 'replay-1-preview' },
     }),
     usage: { inputTokens: 2_000 + turn * 7, outputTokens: 240, reasoningTokens: 30 },
   }, { surfaceOp: 'append' })

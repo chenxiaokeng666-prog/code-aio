@@ -106,14 +106,14 @@ A profile's `models` list replaces the route's installed catalog rather than ext
 A route with `modelListing` serves exactly the models its endpoint's listing returns (`GET {baseURL}/models` for OpenAI protocols, authenticated with the route's own credential and `headers`), so a gateway such as a model router decides its own catalog. The route needs a listable `api` and `baseURL` or `baseURLEnv`, and refuses `modelOverrides`; a `models` entry describes the listed model of the same id, field by field over what the listing disclosed, and is not served while unlisted. A listing's output size describes the model; only a configured `maxTokens` becomes a request default.
 
 ```yaml
-tokamak:
+gateway:
   api: openai-completions
-  baseURL: https://api.tokamak.sh/v1
-  apiKeyEnv: TOKAMAK_API_KEY
+  baseURL: https://gateway.example/v1
+  apiKeyEnv: GATEWAY_API_KEY
   modelListing:
     refreshIntervalMs: 600000
     timeoutMs: 15000
-    preferredDefaults: [tokamak/auto]
+    preferredDefaults: [gateway/auto]
     exclude: [openai/gpt-image-*]
   models:
     - id: anthropic/claude-opus-5-5[1m]

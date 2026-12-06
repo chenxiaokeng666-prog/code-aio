@@ -334,7 +334,7 @@ const SERVICE_ROLES: ServiceRole[] = [
   {
     key: 'llamaCpp',
     pkg: 'llama-cpp',
-    title: 'Managed local llama.cpp model (tokamak-harness)',
+    title: 'Managed local llama.cpp model',
     mode: 'core',
     consumers: ['api-llama-cpp-controller'],
     note: 'Downloads and verifies GGUF models and supervises the bundled code-aio-llama-worker on an OS-assigned loopback port for the llm-pi-ai local route.',
@@ -494,15 +494,6 @@ const SERVICE_ROLES: ServiceRole[] = [
     implementations: ['credentials-local'],
     consumers: ['api-settings-controller', 'llm-pi-ai'],
     note: 'Configuration carries references to secrets; providers own the values. Consumers resolve per operation, so a rotated credential reaches the very next request; the settings controller exposes value-free views and write-only storage.',
-  },
-  {
-    key: 'tokamakAccount',
-    pkg: 'tokamak-account',
-    title: 'Tokamak account',
-    mode: 'seam',
-    implementations: ['tokamak-account'],
-    consumers: ['api-account-controller'],
-    note: 'The Host owns browser authorization and local credentials; UI consumers receive state without tokens.',
   },
   {
     key: 'authorization',

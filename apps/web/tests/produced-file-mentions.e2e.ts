@@ -55,7 +55,7 @@ function mentionFixture(): string {
         name: 'write',
         arguments: call.args,
       })),
-      source: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      source: { provider: 'replay-official', model: 'replay-1-preview' },
     }),
   }, { surfaceOp: 'append' })
   for (const call of calls) {
@@ -95,7 +95,7 @@ function mentionFixture(): string {
           DONE,
         ].join('\n'),
       }],
-      source: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      source: { provider: 'replay-official', model: 'replay-1-preview' },
     }),
   }, { surfaceOp: 'append' })
   session.append('step/end', { turn: 1, step: 2 })

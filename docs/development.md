@@ -10,7 +10,7 @@ The setup tutorial takes a new contributor from prerequisites to a checked check
 - Node.js TypeScript type stripping enabled. The repository build scripts load `tsdown.config.ts` with tsdown's native config loader, so they fail when `--no-experimental-strip-types` is in `NODE_OPTIONS` or the Node.js build lacks TypeScript support; `pnpm run build` checks this first and names the cause.
 - Corepack-enabled pnpm. The repo pins `pnpm@11.28.5` in `package.json`; run `corepack enable` if `pnpm --version` does not resolve through Corepack.
 - Git 2.26 or newer; hook setup enables Git's worktree-specific configuration extension.
-- Optional: a Tokamak API key for the Web, headless, and ACP automation demos and real-API e2e tests.
+- Optional: an OpenAI-compatible model endpoint and its API key for the Web, headless, and ACP automation demos and real-API e2e tests.
 
 ### Windows and WSL 2
 
@@ -127,11 +127,12 @@ pnpm run build
 Real-API tests and key-backed agent demos read credentials from the environment or from a gitignored `.env` at the repo root:
 
 ```sh
-TOKAMAK_API_KEY=sk-...
-TOKAMAK_BASE_URL=https://... # optional
+CODE_AIO_LLM_API_KEY=sk-...
+CODE_AIO_LLM_BASE_URL=https://... # optional
+CODE_AIO_LLM_MODEL=... # optional
 ```
 
-`TOKAMAK_BASE_URL` is optional and defaults to `https://api.tokamak.sh/v1`; it selects the Tokamak sign-in and web search deployment, while the shipped `tokamak` model route always uses `https://api.tokamak.sh/v1`. Never commit real credentials. The real-API e2e suites self-skip when `TOKAMAK_API_KEY` is not set.
+`CODE_AIO_LLM_BASE_URL` names the OpenAI-compatible endpoint the real-API tests call; its default `https://gateway.example/v1` is a placeholder, so set it to your provider. `CODE_AIO_LLM_MODEL` selects the model the tests request. Never commit real credentials. The real-API e2e suites self-skip when `CODE_AIO_LLM_API_KEY` is not set.
 
 ### Git integrations
 
@@ -173,7 +174,7 @@ Run the repository build separately before using these source-checkout demos:
 pnpm run build
 ```
 
-The one-shot Headless coding agent needs `TOKAMAK_API_KEY` in the environment or repo-root `.env`:
+The one-shot Headless coding agent needs a configured model provider: the installed local model, or an `llm-pi-ai` route in a profile patch whose key is in the environment or repo-root `.env`:
 
 ```sh
 pnpm code-aio --profile headless "summarize this workspace"

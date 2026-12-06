@@ -532,14 +532,14 @@ afterEach(async () => {
 it('assembles the shipped Web transport, catalog, guidance, and defaults', async () => {
   scaffold = await launchWebScaffold({ missingModelCredential: true })
   const ctx = scaffold.ctx
-  expect(ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'tokamak', model: 'tokamak-1-preview' })
+  expect(ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'local', model: 'local' })
   const index = await fetch(`http://127.0.0.1:${String(ctx.webServer.port)}`, {
     headers: { 'accept-encoding': 'gzip' },
   })
   expect(index.headers.get('content-encoding')).toBe('gzip')
   expect(index.headers.get('vary')).toContain('Accept-Encoding')
   await index.body?.cancel()
-  expect(ctx.llm.providerRetryPolicy('tokamak')).toMatchInlineSnapshot(`
+  expect(ctx.llm.providerRetryPolicy('replay')).toMatchInlineSnapshot(`
     {
       "initialDelayMs": 500,
       "jitterRatio": 0.1,
@@ -631,7 +631,7 @@ it('assembles the shipped Web transport, catalog, guidance, and defaults', async
   const commandHandle = await scaffold.ctx.agents.create({
     sessionId: SessionId('shipped-command-catalog'),
     meta: { cwd: scaffold.workspaceCwd },
-    agentOptions: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+    agentOptions: { provider: 'replay-official', model: 'replay-1-preview' },
   })
   try {
     expect(scaffold.ctx.commands.list(commandHandle.agent)).toContainEqual({

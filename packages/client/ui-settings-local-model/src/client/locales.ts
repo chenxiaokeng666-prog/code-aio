@@ -5,7 +5,7 @@ import type {} from '@code-aio/code-aio-client-ui-slots'
 export const NS = 'settings.local-model' as const
 
 /**
- * Model manager and download-progress copy. The tokamak-harness UI is English-only, so the other
+ * Model manager and download-progress copy. The Code AIO UI is English-only, so the other
  * dictionaries carry these English strings until they are translated.
  */
 const MANAGER_EN = {

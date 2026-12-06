@@ -42,7 +42,7 @@ describe('code-aio-base bundle', () => {
     )
     expect(rows.length).toBeGreaterThan(50)
     expect(rows.some(row => row.id === 'agent-loop')).toBe(true)
-    // tokamak-harness: telemetry is never mounted.
+    // Telemetry is never mounted.
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.disabled).toBe(true)
     expect(rows.find(row => row.id === 'otel')?.disabled).toBe(true)
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.config?.['mode']).toEqual({
@@ -53,33 +53,16 @@ describe('code-aio-base bundle', () => {
     })
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
-    // tokamak-harness: search and fetch prefer Tokamak while signed in, else keyless Exa and local HTTP;
-    // the account seam and default model are Tokamak.
-    expect(rows.find(row => row.id === 'web')?.config).toEqual({ searchProvider: ['tokamak', 'exa'], fetchProvider: ['tokamak', 'http'] })
+    // Search and fetch prefer Gateway while signed in, else keyless Exa and local HTTP;
+    // the account seam and default model are Gateway.
+    expect(rows.find(row => row.id === 'web')?.config).toEqual({ searchProvider: ['gateway', 'exa'], fetchProvider: ['gateway', 'http'] })
     expect(rows.find(row => row.id === 'web-search')).toMatchObject({ name: '@code-aio/code-aio-web-search' })
-    // Both rows derive the API base from one expression, so the account releases its key to web search.
-    expect((rows.find(row => row.id === 'web-search')?.config?.['tokamak'] as Record<string, unknown>)['apiUrl'])
-      .toEqual(rows.find(row => row.id === 'tokamak-account')?.config?.['apiBaseURL'])
     expect(manifest.dependencies).toHaveProperty('@code-aio/code-aio-web-search')
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
-    expect(rows.find(row => row.id === 'tokamak-account')).toMatchObject({ name: '@code-aio/code-aio-tokamak-account' })
-    expect(rows.find(row => row.id === 'agent-default-model')?.config).toEqual({ provider: 'tokamak', model: 'tokamak/auto' })
-    // The router, not this file, decides which models the route serves.
-    const tokamak = (rows.find(row => row.id === 'llm-pi-ai')?.config?.['providers'] as Record<string, Record<string, unknown>>)['tokamak']
-    expect(tokamak).toMatchObject({
-      api: 'openai-completions',
-      apiKeyEnv: 'TOKAMAK_API_KEY',
-      modelListing: { refreshIntervalMs: 600000, timeoutMs: 15000, preferredDefaults: ['tokamak/auto'], exclude: ['openai/gpt-image-*'] },
-    })
-    // Undeclared router models read images; entries only mark the text-only ones and the router still decides the served set.
-    expect(tokamak?.['defaultInput']).toEqual(['text', 'image'])
-    const models = tokamak?.['models'] as Array<Record<string, unknown>>
-    expect(models.filter(model => 'input' in model)).toEqual(['deepseek-flash', 'deepseek-v4-pro', 'openai/gpt-oss-120b-medium'].map(id => ({ id, input: ['text'] })))
-    // The listing reports no reasoning metadata, so entries declare the router's effort levels.
-    const reasoning = models.filter(model => !('input' in model))
-    expect(reasoning.map(model => model['id'])).toContain('tokamak/auto')
-    for (const model of reasoning) expect(model).toEqual({ id: model['id'], reasoningEfforts: { low: 'low', medium: 'medium', high: 'high' } })
-    expect(manifest.dependencies).toHaveProperty('@code-aio/code-aio-tokamak-account')
+    // No cloud route ships: the default names the local route, which serves once a local model is installed.
+    expect(rows.find(row => row.id === 'agent-default-model')?.config).toEqual({ provider: 'local', model: 'local' })
+    const providers = rows.find(row => row.id === 'llm-pi-ai')?.config?.['providers'] as Record<string, unknown>
+    expect(Object.keys(providers)).toEqual(['local'])
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
     expect(manifest.dependencies).not.toHaveProperty('@code-aio/code-aio-subagent-codex')
     expect(manifest.dependencies).not.toHaveProperty('@code-aio/code-aio-subagent-claude-code')

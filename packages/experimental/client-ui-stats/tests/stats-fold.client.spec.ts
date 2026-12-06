@@ -104,7 +104,7 @@ function assistantMessage(content: readonly ContentBlock[] = []): AssistantMessa
     role: 'assistant',
     id: MessageId('assistant-1'),
     content,
-    source: { kind: 'model', provider: 'tokamak', model: 'tokamak-chat' },
+    source: { kind: 'model', provider: 'gateway', model: 'gateway-chat' },
   }
 }
 
@@ -162,7 +162,7 @@ function retry(turn: number, step: number, time: number): SessionEventLike {
     turn,
     step,
     retryId: RetryId('retry-1'),
-    provider: 'tokamak',
+    provider: 'gateway',
     mode: 'normal',
     policyKey: 'default',
     retry: 1,

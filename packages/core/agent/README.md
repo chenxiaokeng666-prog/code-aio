@@ -32,7 +32,7 @@ Mount `code-aio-agent` with `code-aio-session-projection`: it provides `ctx.agen
 ```text
 const handle = await ctx.agents.create({
   sessionId,
-  agentOptions: { provider: 'tokamak', model: 'tokamak-1-preview' },
+  agentOptions: { provider: 'local', model: 'local' },
 })
 // later:
 await handle.dispose()   // stops the loop, unregisters, removes the session, unwinds the scope

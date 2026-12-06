@@ -84,7 +84,6 @@ export const SERVICE_PAGE: Record<string, string> = {
   compactionSettings: 'compaction.md',
   cordisInspect: 'extensions.md',
   authorization: 'credentials.md',
-  tokamakAccount: 'credentials.md',
   credentials: 'credentials.md',
   credentialsController: 'credentials.md',
   settingsController: 'settings.md',
@@ -181,7 +180,6 @@ export const SERVICE_WALK_EXEMPTIONS: Record<string, string> = {
   fileActions: 'client-side interface-typed file actions — packages/client/ui-file-actions/README.md owns the API',
   invocation: 'not a service: per-call accessor (RemoteInvocation | undefined) the Gateway derives for each Remote call — packages/api/gateway/README.md owns the contract',
   webTerminals: 'client-side terminal view models — packages/api/terminal-controller/README.md owns the API',
-  accountSignIn: 'client-side interface-typed sign-in starter — packages/client/ui-settings-account/README.md owns the API',
   appReady: 'not a service: launcher-provided successful-startup signal — packages/boot/cmdline/README.md owns the launcher contract',
   appExit: 'not a service: launcher-provided bounded process-exit callback — packages/boot/cmdline/README.md owns the launcher contract',
   cmdlineArgs: 'not a service: launcher-provided immutable app argument accessor — packages/boot/cmdline/README.md owns the launcher contract',
@@ -251,7 +249,6 @@ export const EVENT_SCOPE_PAGE: Record<string, string> = {
   'cordis': 'extensions.md',
   'authorization': 'credentials.md',
   'credentials': 'credentials.md',
-  'tokamak-account': 'credentials.md',
   'domain': 'storage.md',
   'forge': 'forge.md',
   'fs': 'filesystem.md',
@@ -877,7 +874,6 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   AccountBonusBatch: 'credentials.md',
   AccountBonusOrderId: 'credentials.md',
   AccountUserId: 'credentials.md',
-  TokamakPlatformSession: 'credentials.md',
   SignInAttemptId: 'credentials.md',
   AuthorizationPrompt: 'credentials.md',
   AuthorizationRequest: 'credentials.md',
@@ -1001,7 +997,7 @@ export const FOUNDATION_TYPE_NAMES: ReadonlySet<string> = new Set([
 
 /** Project types deliberately documented outside the subsystems catalog. */
 export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
-  LlamaCppState: 'tokamak-harness local model state is owned by packages/llm/llama-cpp/src/types.ts and README-tokamak.md',
+  LlamaCppState: 'local model state is owned by packages/llm/llama-cpp/src/types.ts and packages/llm/llama-cpp/README.md',
   HuggingFaceRepoInfo: 'Hugging Face repository lookup results are owned by packages/llm/llama-cpp/src/types.ts',
   ImportModelOptions: 'local model import options are owned by packages/llm/llama-cpp/src/types.ts',
   StoredDownload: 'Downloads-page items are owned by packages/llm/llama-cpp/src/types.ts and packages/api/llama-cpp-controller/README.md',

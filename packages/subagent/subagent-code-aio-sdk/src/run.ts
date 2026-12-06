@@ -50,7 +50,7 @@ export interface SdkRunSpec {
   maxTokens?: number
   /**
    * Extra environment variables to ADD for the child (e.g. the child
-   * runtime's own `TOKAMAK_API_KEY`). Merged after
+   * runtime's own `LLAMA_CPP_API_KEY`). Merged after
    * the seam's `scrubbedParentEnv()` base, so an explicit credential or
    * current `CODE_AIO_*` fact survives while ambient namesakes never leak.
    */

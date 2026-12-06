@@ -23,8 +23,8 @@ def main() -> None:
     parser.add_argument("--code-aio-home", required=True, type=Path)
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--preset", required=True)
-    parser.add_argument("--provider", default="tokamak")
-    parser.add_argument("--model", default=os.environ.get("CODE_AIO_MODEL", "tokamak/auto"))
+    parser.add_argument("--provider", default=os.environ.get("CODE_AIO_PROVIDER", "local"))
+    parser.add_argument("--model", default=os.environ.get("CODE_AIO_MODEL", "local"))
     args = parser.parse_args()
     if not args.preset.strip():
         parser.error("--preset must be non-blank")

@@ -3008,7 +3008,7 @@ describe('built-in conversation node Definitions', () => {
 
   it('shows a Turn-level switch row only for a selection right after the failed attempt of the same Step', () => {
     const header = (seq: number, model: string) => at(seq, 'request/header', {
-      reason: 'change', header: { config: { provider: 'tokamak', model }, tools: [] },
+      reason: 'change', header: { config: { provider: 'gateway', model }, tools: [] },
     })
     const failed = (seq: number, turn: number, step: number) => at(seq, 'assistant/attempt', {
       turn,
@@ -3020,12 +3020,12 @@ describe('built-in conversation node Definitions', () => {
       }],
     })
     const value = assembler([
-      at(1, 'model/selection', { provider: 'tokamak', model: 'opus' }),
+      at(1, 'model/selection', { provider: 'gateway', model: 'opus' }),
       at(2, 'turn/start', { turn: 1 }),
       at(3, 'step/start', { turn: 1, step: 1 }),
       header(4, 'opus'),
       failed(5, 1, 1),
-      at(6, 'model/selection', { provider: 'tokamak', model: 'gpt' }),
+      at(6, 'model/selection', { provider: 'gateway', model: 'gpt' }),
       at(7, 'step/end', { turn: 1, step: 1 }),
       at(8, 'step/start', { turn: 1, step: 2 }),
       header(9, 'gpt'),
@@ -3039,7 +3039,7 @@ describe('built-in conversation node Definitions', () => {
       at(16, 'assistant/message', { turn: 2, step: 1, message: assistantMessage('a2', 'Elm') }, { surfaceOp: 'append' }),
       at(17, 'step/end', { turn: 2, step: 1 }),
       at(18, 'turn/end', { turn: 2, reason: { kind: 'completed' } }),
-      at(19, 'model/selection', { provider: 'tokamak', model: 'haiku' }),
+      at(19, 'model/selection', { provider: 'gateway', model: 'haiku' }),
     ])
 
     const switches = [...snapshot(value).nodes.values()].filter(candidate => candidate.kind === 'model-switch')
@@ -3165,15 +3165,6 @@ describe('built-in conversation node Definitions', () => {
   })
 })
 
-
-it('retains a sign-out cancellation notice when reopening a partial turn', () => {
-  const value = assembler([
-    at(7, 'turn/end', { turn: 1, reason: { kind: 'aborted', reason: { kind: 'hook', reason: 'tokamak-account/signed-out' } } }),
-  ], true)
-  expect(node(snapshot(value), 'turn-error')?.data).toMatchObject({
-    code: 'ACCOUNT_SIGNED_OUT', message: 'Stopped because you signed out of Tokamak.',
-  })
-})
 
 it('reports a turn closed after its process exited as a stopped turn', () => {
   const value = assembler([

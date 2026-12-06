@@ -120,7 +120,7 @@ it('hot-reloads a real client-plugin source edit without refreshing the page', a
       [process.execPath, binPath, 'web', '--no-open', '--port', '0'],
       world,
       {
-        TOKAMAK_API_KEY: 'keyless-hmr-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-hmr-no-call',
         CODE_AIO_HOME: join(world, '.code-aio'),
       },
     ))

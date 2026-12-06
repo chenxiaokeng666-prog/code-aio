@@ -809,7 +809,7 @@ describe('CI workflow', () => {
       uses: './.github/workflows/build-exe-for-python-sdk.yml',
       with: { targets: 'node24-linux-x64,node24-win-x64', ci: true },
       secrets: {
-        TOKAMAK_API_KEY: '${{ secrets.TOKAMAK_API_KEY }}',
+        CODE_AIO_LLM_API_KEY: '${{ secrets.CODE_AIO_LLM_API_KEY }}',
       },
     })
     expect(aggregate.needs).toEqual(['python-sdk', 'python-runtime'])
@@ -937,7 +937,7 @@ describe('CI workflow', () => {
 })
 
 describe('Runtime and LLM e2e Blacksmith routing', () => {
-  it('routes Tokamak e2e only through the Linux Blacksmith switch', () => {
+  it('routes Gateway e2e only through the Linux Blacksmith switch', () => {
     const job = workflowJob(loadWorkflow('.github/workflows/e2e.yml'), 'e2e')
     for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
       expect(evaluateRunsOn(job['runs-on'], { vars: { CODE_AIO_CI_FAILOVER_LINUX: mode, CODE_AIO_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
@@ -993,15 +993,15 @@ describe('bubblewrap preparation script', () => {
   })
 })
 
-describe('Tokamak e2e workflow', () => {
+describe('Gateway e2e workflow', () => {
   it('disables the suite with a notice until the secret is configured', () => {
     const workflow = loadWorkflow('.github/workflows/e2e.yml')
     const secret = workflowJob(workflow, 'secret')
     const e2e = workflowJob(workflow, 'e2e')
-    if (!Array.isArray(secret.steps)) throw new TypeError('Tokamak e2e secret check must define steps')
+    if (!Array.isArray(secret.steps)) throw new TypeError('Gateway e2e secret check must define steps')
 
     const check = secret.steps.filter(isRecord).find(step => step.id === 'check')
-    expect(check).toMatchObject({ env: { TOKAMAK_API_KEY: '${{ secrets.TOKAMAK_API_KEY }}' } })
+    expect(check).toMatchObject({ env: { CODE_AIO_LLM_API_KEY: '${{ secrets.CODE_AIO_LLM_API_KEY }}' } })
     expect(String(check?.run)).toContain('::notice')
     expect(String(check?.run)).not.toContain('exit 1')
     expect(String(secret.if)).toContain('head.repo.fork')
@@ -1013,7 +1013,7 @@ describe('Tokamak e2e workflow', () => {
   it('prepares bubblewrap from the pinned payload without a package transaction', () => {
     const workflow = loadWorkflow('.github/workflows/e2e.yml')
     const e2e = workflowJob(workflow, 'e2e')
-    if (!Array.isArray(e2e.steps)) throw new TypeError('Tokamak e2e workflow must define steps')
+    if (!Array.isArray(e2e.steps)) throw new TypeError('Gateway e2e workflow must define steps')
 
     const steps = e2e.steps.filter(isRecord)
     expect(steps.find(step => step.name === 'Prepare bubblewrap (unrestrict userns)')).toMatchObject({
@@ -1025,9 +1025,9 @@ describe('Tokamak e2e workflow', () => {
   it('bounds profile subprocess fan-out to the tested e2e default', () => {
     const workflow = loadWorkflow('.github/workflows/e2e.yml')
     const e2e = workflowJob(workflow, 'e2e')
-    if (!Array.isArray(e2e.steps)) throw new TypeError('Tokamak e2e workflow must define steps')
+    if (!Array.isArray(e2e.steps)) throw new TypeError('Gateway e2e workflow must define steps')
 
-    const step = e2e.steps.filter(isRecord).find(candidate => candidate.name === 'E2E tests (real Tokamak API)')
+    const step = e2e.steps.filter(isRecord).find(candidate => candidate.name === 'E2E tests (real Gateway API)')
     expect(step).toMatchObject({ env: { CODE_AIO_E2E_MAX_WORKERS: 6 } })
   })
 })
@@ -1148,7 +1148,7 @@ describe('Python release workflows', () => {
       release: { type: 'boolean', default: false },
     })
     expect(call.secrets).toMatchObject({
-      TOKAMAK_API_KEY: { required: false },
+      CODE_AIO_LLM_API_KEY: { required: false },
     })
     expect(workflow.concurrency).toMatchObject({
       group: 'build-single-exe-${{ github.workflow }}-${{ github.ref }}',
@@ -1192,7 +1192,7 @@ describe('Python release workflows', () => {
     expect(cleanVenvWindows).toMatchObject({ if: "runner.os == 'Windows'", shell: 'pwsh' })
     expect(JSON.stringify(cleanVenvWindows)).toContain('Scripts\\\\python.exe')
     expect(realApiPreflightPosix).toMatchObject({
-      env: { TOKAMAK_API_KEY: '${{ secrets.TOKAMAK_API_KEY }}' },
+      env: { CODE_AIO_LLM_API_KEY: '${{ secrets.CODE_AIO_LLM_API_KEY }}' },
     })
     expect(String(realApiPreflightPosix.if)).toContain('inputs.ci')
     expect(String(realApiPreflightPosix.if)).toContain('head.repo.fork')
@@ -1201,8 +1201,8 @@ describe('Python release workflows', () => {
     for (const step of [installedRealApiPosix, installedRealApiWindows]) {
       expect(step).toMatchObject({
         env: {
-          TOKAMAK_API_KEY: '${{ secrets.TOKAMAK_API_KEY }}',
-          TOKAMAK_BASE_URL: 'https://api.tokamak.sh/v1',
+          CODE_AIO_LLM_API_KEY: '${{ secrets.CODE_AIO_LLM_API_KEY }}',
+          CODE_AIO_LLM_BASE_URL: 'https://gateway.example/v1',
         },
       })
     }

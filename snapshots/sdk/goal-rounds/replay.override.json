@@ -48,9 +48,9 @@
             },
             "replayState": {
               "response": {
-                "kind": "tokamak-messages",
+                "kind": "replay-messages",
                 "version": 1,
-                "model": "tokamak-1-preview"
+                "model": "replay-1-preview"
               },
               "blocks": [
                 {

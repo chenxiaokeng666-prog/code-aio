@@ -31,13 +31,13 @@ Choose the service when a plugin or tool must search or fetch without hard-codin
 
 ### Minimal configuration
 
-Load the service and let a single mounted backend auto-select, or set `searchProvider`/`fetchProvider` to one provider id or a preference list of ids. The environment variables `$CODE_AIO_WEB_SEARCH_PROVIDER` and `$CODE_AIO_WEB_FETCH_PROVIDER`, holding one id or comma-separated ids, apply while the matching field is unset and are not a separate priority chain. The backends below register several search and fetch providers, so the example selects both: Tokamak while its account is signed in, otherwise Exa search and local HTTP fetch.
+Load the service and let a single mounted backend auto-select, or set `searchProvider`/`fetchProvider` to one provider id or a preference list of ids. The environment variables `$CODE_AIO_WEB_SEARCH_PROVIDER` and `$CODE_AIO_WEB_FETCH_PROVIDER`, holding one id or comma-separated ids, apply while the matching field is unset and are not a separate priority chain. The backends below register several search and fetch providers, so the example selects both: Exa search and local HTTP fetch.
 
 ```yaml
 - name: '@code-aio/code-aio-web'
   config:
-    searchProvider: [tokamak, exa]
-    fetchProvider: [tokamak, http]
+    searchProvider: [exa]
+    fetchProvider: [http]
 - name: '@code-aio/code-aio-web-search'
 - name: '@code-aio/code-aio-web-fetch-http'
 ```
@@ -112,8 +112,8 @@ A search or fetch backend outside the shipped composition is a plugin package th
 
 ```text
 // false only when the selected provider cannot authenticate this route's operations:
-const searchOffered = await ctx.web.searchReady('tokamak')
-const fetchOffered = await ctx.web.fetchReady('tokamak')
+const searchOffered = await ctx.web.searchReady('local')
+const fetchOffered = await ctx.web.fetchReady('local')
 ```
 
 ### Failures and recovery

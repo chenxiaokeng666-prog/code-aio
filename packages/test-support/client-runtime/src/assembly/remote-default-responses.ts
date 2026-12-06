@@ -20,7 +20,7 @@ export const remoteDefaultResponses: RemoteTable = {
     'settings/describe': ok({ writable: true, hasDocument: false, namespaces: [] }),
     // ui-model-selection `ModelDirectoryResolver` constructor.
     'session/modelCatalog': ok({
-      default: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      default: { provider: 'replay-official', model: 'replay-1-preview' },
       routableProviders: [],
       groups: [],
       failures: [],
@@ -37,16 +37,10 @@ export const remoteDefaultResponses: RemoteTable = {
     'web/listProviders': ok({ search: [], fetch: [] }),
     // ui-permission-presets `PermissionCatalogDirectory` on its first read for a connection generation.
     'permissionPresets/catalog': ok({ options: [] }),
-    // ui-settings-account refreshes details after a stored-grant snapshot.
-    'account/getProfile': ok(null),
-    'account/getBalance': ok(null),
-    // ui-settings-account bonus notice read and acknowledgement at signing in.
-    'account/getUnnotifiedBonuses': ok(null),
-    'account/ackBonusNotified': ok(true),
     // ui-plugin-i18n `PluginI18nClient.read()` at access and on `connection/reset`: nothing stored, nothing consented.
     'pluginI18n/statuses': ok([]),
     'pluginI18n/consent': ok({ global: false, packages: [] }),
-    'pluginI18n/route': ok({ provider: 'tokamak-official', model: 'tokamak-1-preview', source: 'default' }),
+    'pluginI18n/route': ok({ provider: 'replay-official', model: 'replay-1-preview', source: 'default' }),
     'pluginI18n/tables': ok({ locale: 'en', packages: {}, strings: {}, runtime: {} }),
     // ui-plugin-i18n lists installed bundles at access and on `plugin-manager/changed`: none installed.
     'pluginManager/listBundles': ok([]),
@@ -59,13 +53,11 @@ export const remoteDefaultResponses: RemoteTable = {
   stream: {
     // api-session-controller client `apply`: the control stream's opening baseline, then open.
     'session/control': openStream([{ type: 'baseline', value: { projections: {} } }]),
-    // ui-settings-account shares the account snapshot across settings and the sidebar menu.
-    'account/watch': openStream([{ status: 'signed-out', attempt: null, links: { usageUrl: 'https://tokamak.sh/usage', topUpUrl: 'https://tokamak.sh/top_up' } }]),
     // api-workspace-controller client `apply`: the follow stream's opening baseline, then open.
     'workspace/follow': openStream([{ type: 'baseline', value: { items: [], archivedSessionIds: [], pinnedSessionIds: [] } }]),
     // api-remote-access client `mountAccess`: the owner's access snapshot, then open.
     'remoteAccess/follow': openStream([{ type: 'baseline', owner: true }]),
-    // tokamak-harness ui-settings-local-model: the local model state, then open.
+    // ui-settings-local-model: the local model state, then open.
     'llamaCpp/follow': openStream([{
       phase: 'missing', provider: 'local',
       model: { id: 'jan-v3.5-4b', name: 'Jan v3.5 4B', modelBytes: 2_716_066_656 },

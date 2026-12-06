@@ -198,7 +198,7 @@ describe('Windows token signing', () => {
     expect(buildWindowsSigningEnvironment({
       SystemRoot: 'C:\\Windows',
       CODE_AIO_DESKTOP_WINDOWS_TOKEN_PIN: 'inherited-token-secret',
-      TOKAMAK_API_KEY: 'api-secret',
+      CODE_AIO_LLM_API_KEY: 'api-secret',
       BUILD_PASSWORD: 'build-secret',
     }, {
       certificateFile: CERTIFICATE_FILE,
@@ -303,7 +303,7 @@ describe('Windows token signing', () => {
       CODE_AIO_DESKTOP_WINDOWS_CER_FILE: 'C:\\release\\server.cer',
       CODE_AIO_DESKTOP_WINDOWS_SIGNTOOL: 'C:\\tools\\signtool.exe',
       CODE_AIO_DESKTOP_WINDOWS_TOKEN_PIN: 'token-secret',
-      TOKAMAK_API_KEY: 'api-secret',
+      CODE_AIO_LLM_API_KEY: 'api-secret',
       BUILD_PASSWORD: 'build-secret',
     })).toEqual({ SystemRoot: 'C:\\Windows' })
 

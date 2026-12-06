@@ -17,7 +17,7 @@
     {
       "type": "model/selection",
       "data": {
-        "provider": "tokamak",
+        "provider": "replay",
         "model": "resumed-smoke-model"
       }
     }

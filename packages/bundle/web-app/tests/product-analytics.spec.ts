@@ -1,5 +1,5 @@
 import OTel from '@code-aio/code-aio-otel'
-/** tokamak-harness: product telemetry, analytics, and message ratings stay unmounted on every profile. */
+/** Product telemetry, analytics, and message ratings stay unmounted on every profile. */
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
@@ -28,8 +28,6 @@ it.each(['desktop', 'web'])('never mounts product telemetry or analytics: %s', a
     name: profile, dir: '/profile', patchPath: '/profile/cordis.patch.yml', installAnchor: '/profile/package.json',
     cwd: '/workspace', home: '/home', startedBundles: [], overlays: [], telemetryDisabledEnv: undefined,
   })
-  const identity = vi.fn().mockResolvedValue(undefined)
-  ctx.provide('tokamakAccount', { getDeviceIdentity: identity } as never)
   await ctx.plugin(OTel)
   ctx.baseUrl = 'file:///'
   await ctx.plugin(Loader).await()
@@ -40,7 +38,7 @@ it.each(['desktop', 'web'])('never mounts product telemetry or analytics: %s', a
   const entries = rows.map(row => ({ ...row, name: row.id === 'desktop-product-telemetry' ? 'cordis:telemetry' : 'cordis:analytics' }))
   await ctx.loader.root.update(entries)
   await ctx.loader.await()
-  // tokamak-harness: product telemetry and analytics are never mounted, on any profile.
+  // Product telemetry and analytics are never mounted, on any profile.
   expect(ctx.loader.resolve('desktop-product-telemetry').disabled).toBe(true)
   expect(ctx.loader.resolve('product-analytics').disabled).toBe(true)
   expect(ctx.get('productTelemetry')).toBeUndefined()

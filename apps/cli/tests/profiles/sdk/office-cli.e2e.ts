@@ -19,9 +19,9 @@ const repo = fileURLToPath(new URL('../../../../../', import.meta.url))
 const carrier = process.env.CODE_AIO_OFFICE_TEST_CARRIER ?? 'npm'
 const executable = process.env.CODE_AIO_OFFICE_TEST_EXECUTABLE ?? process.execPath
 const entry = process.env.CODE_AIO_OFFICE_TEST_ENTRY ?? join(repo, 'apps/cli/lib/bin.js')
-const model = process.env.MODEL_NAME ?? 'tokamak/auto'
+const model = process.env.MODEL_NAME ?? 'gateway/auto'
 
-it.skipIf(!process.env.TOKAMAK_API_KEY || process.platform === 'win32')(`agent discovers and executes the ${carrier} Office CLI without Node on PATH`, async () => {
+it.skipIf(!process.env.CODE_AIO_LLM_API_KEY || process.platform === 'win32')(`agent discovers and executes the ${carrier} Office CLI without Node on PATH`, async () => {
   const root = await mkdtemp(join(tmpdir(), 'code-aio office discovery '))
   try {
     await writeFile(join(root, 'input.docx'), zipSync({
@@ -33,7 +33,7 @@ it.skipIf(!process.env.TOKAMAK_API_KEY || process.platform === 'win32')(`agent d
     const node = process.env.CODE_AIO_OFFICE_TEST_NODE, cli = process.env.CODE_AIO_OFFICE_TEST_CLI
     const assetRoot = process.env.CODE_AIO_OFFICE_TEST_ASSETS
     await writeFile(patch, JSON.stringify([
-      { id: 'llm-pi-ai', config: { providers: { 'office-test': { api: 'openai-completions', apiKeyEnv: 'TOKAMAK_API_KEY', baseURL: process.env.TOKAMAK_BASE_URL ?? 'https://api.tokamak.sh/v1', models: [{ id: model, contextWindow: 128000, maxTokens: 8000 }] } } } },
+      { id: 'llm-pi-ai', config: { providers: { 'office-test': { api: 'openai-completions', apiKeyEnv: 'CODE_AIO_LLM_API_KEY', baseURL: process.env.CODE_AIO_LLM_BASE_URL ?? 'https://gateway.example/v1', models: [{ id: model, contextWindow: 128000, maxTokens: 8000 }] } } } },
       { id: 'session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
       { id: 'skill-office', disabled: false },
       { id: 'skill-office', config: { ...assetRoot === undefined ? {} : { assetRoot }, ...node === undefined ? {} : { node }, ...cli === undefined ? {} : { cli } } },
@@ -61,7 +61,7 @@ it.skipIf(!process.env.TOKAMAK_API_KEY || process.platform === 'win32')(`agent d
         PATH: path, CODE_AIO_HOME: join(root, 'home'), CODE_AIO_AGENTS_HOME: join(root, 'agents'),
         CODE_AIO_PERMISSION_MODE: 'danger-full-access', CODE_AIO_TELEMETRY_DISABLED: '1',
         CODE_AIO_PRIMARY_RUNTIME: carrier === 'sdk' ? undefined : '',
-        TOKAMAK_API_KEY: process.env.TOKAMAK_API_KEY,
+        CODE_AIO_LLM_API_KEY: process.env.CODE_AIO_LLM_API_KEY,
       },
       timeout: 110_000, killSignal: 'SIGKILL', reject: false,
     })

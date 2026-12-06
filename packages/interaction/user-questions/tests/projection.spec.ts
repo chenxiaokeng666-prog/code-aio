@@ -48,7 +48,7 @@ const bashSchema: ToolSchema = { name: 'bash', description: 'Run a command.', pa
 /** The request header the model saw before it asked. */
 function header(seq: number, tools: ToolSchema[] | undefined): SessionEvent {
   return event(seq, 'request/header', {
-    header: { config: { provider: 'tokamak-official', model: 'tokamak-1-preview' }, ...(tools === undefined ? {} : { tools }) },
+    header: { config: { provider: 'replay-official', model: 'replay-1-preview' }, ...(tools === undefined ? {} : { tools }) },
     reason: 'initial',
   })
 }

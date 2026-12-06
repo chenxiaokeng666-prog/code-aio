@@ -35,7 +35,7 @@ async function run(cwd: string, home: string, args: readonly string[]) {
       CODE_AIO_HOME: home,
       CODE_AIO_AGENTS_HOME: join(cwd, '.agents'),
       CODE_AIO_TELEMETRY_DISABLED: '1',
-      TOKAMAK_API_KEY: '',
+      CODE_AIO_LLM_API_KEY: '',
       NODE_OPTIONS: [
         process.env.NODE_OPTIONS,
         '--disable-warning=ExperimentalWarning',

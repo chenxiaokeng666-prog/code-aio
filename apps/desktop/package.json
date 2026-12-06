@@ -75,7 +75,6 @@
     "@code-aio/code-aio-home-paths": "workspace:*",
     "@code-aio/code-aio-official-bundles": "workspace:*",
     "@code-aio/code-aio-plugin-manager": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-util-file-drag": "workspace:*",
     "@code-aio/node-addon-system": "workspace:~",
     "@types/js-yaml": "^4.0.9",

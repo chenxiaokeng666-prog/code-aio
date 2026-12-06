@@ -14,15 +14,16 @@ from .models import CommandExecution, JsonObject, Notification
 class CodeAioConfig:
     """Configuration for launching the local Code AIO SDK runtime.
 
-    The runtime inherits the caller's environment by default, so existing
-    TOKAMAK_API_KEY and TOKAMAK_BASE_URL settings keep working. Use ``env`` to
+    The runtime inherits the caller's environment by default. ``base_url`` and
+    ``api_key`` set CODE_AIO_LLM_BASE_URL and CODE_AIO_LLM_API_KEY, which the
+    ``custom`` route of the ``sdk-minimal`` profile reads. Use ``env`` to
     intentionally override or inject variables for a subprocess.
     These values are startup input, not a live Session state mirror; Session
     commands do not rewrite this object.
     """
 
-    provider: str = "tokamak"
-    model: str = "tokamak/auto"
+    provider: str = "local"
+    model: str = "local"
     reasoning_effort: str | None = None
     max_tokens: int | None = None
     cwd: str | None = None
@@ -122,9 +123,9 @@ class CodeAio:
         self._cwd = cwd
         env = dict(self.config.env)
         if self.config.base_url is not None:
-            env["TOKAMAK_BASE_URL"] = self.config.base_url
+            env["CODE_AIO_LLM_BASE_URL"] = self.config.base_url
         if self.config.api_key is not None:
-            env["TOKAMAK_API_KEY"] = self.config.api_key
+            env["CODE_AIO_LLM_API_KEY"] = self.config.api_key
 
         self._client = HarnessClient(
             HarnessConfig(

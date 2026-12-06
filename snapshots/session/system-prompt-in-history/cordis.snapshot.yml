@@ -3,8 +3,8 @@
 - id: agent-default-model
   name: '@code-aio/code-aio-agent-default-model'
   config:
-    provider: tokamak-official
-    model: tokamak-flash
+    provider: replay-official
+    model: replay-flash
 
 - id: session-persistence-jsonl
   name: '@code-aio/code-aio-session-persistence-jsonl'
@@ -17,10 +17,10 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
-            name: Tokamak
+          - id: replay-official
+            name: Replay
             models:
-              - id: tokamak-flash
+              - id: replay-flash
                 systemPromptUpdate: in-history
                 inputModalities: [text, image]
     - id: in-history-prompt-update

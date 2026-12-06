@@ -1,6 +1,6 @@
 # Code AIO
 
-Code AIO is a private, internal agent harness built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by [DeepSeek AI](https://deepseek.com). It is local-first and privacy-focused, and it runs cloud models through [Tokamak](https://tokamak.sh).
+Code AIO is a private, internal agent harness built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by [DeepSeek AI](https://deepseek.com). It is local-first and privacy-focused: it runs local models on your machine and any model provider you add.
 
 It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
@@ -8,12 +8,12 @@ It is built on an **everything-is-a-plugin** architecture and powered by [Cordis
 
 - **Local models.** Download an open-weight model such as Jan v3.5 4B and run it on your machine through the bundled llama.cpp worker. Sessions, settings, credentials, and models stay under the local Code AIO home directory (`~/.config/code-aio-alpha` unless `CODE_AIO_HOME` is set).
 - **No telemetry.** Telemetry, product analytics, and usage reporting are not mounted in any profile.
-- **Tokamak for cloud models.** Sign in to Tokamak from the app, or set `TOKAMAK_API_KEY`, to use frontier models.
+- **Your own providers.** No cloud model ships. Add an OpenAI-compatible endpoint, Ollama, LM Studio, or another provider in **Settings → Models** to use other models.
 
 Code AIO still contacts the network in these cases:
 
-- Prompts go to `api.tokamak.sh` while a session uses a Tokamak model. Select a local model to keep a session on your machine.
-- `web_search` sends the query to Tokamak when you are signed in, and to Exa's hosted endpoint when you are not.
+- Prompts go to the provider you added while a session uses one of its models. Select a local model to keep a session on your machine.
+- `web_search` sends the query to Exa's hosted endpoint, or to the search provider you select.
 - Model downloads come from Hugging Face and plugin installs from the npm registry, each only when you ask for them.
 
 ## Status
@@ -37,7 +37,7 @@ pnpm code-aio web
 
 ### Local models
 
-The Web app needs the local model worker before it can offer local models. `make dev-web` builds the worker, then builds, serves, and rebuilds the Web app on source edits. The worker build needs a stable Rust toolchain, CMake 3.14 or later, and a C++17 compiler; see [native/llama-worker](native/llama-worker/README.md). Without the worker, the Web app still runs with Tokamak models.
+The Web app needs the local model worker before it can offer local models. `make dev-web` builds the worker, then builds, serves, and rebuilds the Web app on source edits. The worker build needs a stable Rust toolchain, CMake 3.14 or later, and a C++17 compiler; see [native/llama-worker](native/llama-worker/README.md). Without the worker, the Web app still runs with the providers you add in **Settings → Models**.
 
 ## Documentation
 

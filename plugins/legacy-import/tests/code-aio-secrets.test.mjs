@@ -26,8 +26,8 @@ async function withFolder(callback) {
 
 test('lists indexed provider names without OAuth records, sorted and unique', async () => withFolder(async folder => {
   await writeSecrets(folder, { groq: ['gsk-primary', 'gsk-fallback'], stub: ['test'], 'auth:auth:openai': ['oauth'] })
-  await writeFile(join(folder, 'provider_secrets.index.json'), JSON.stringify(['tokamak', 'groq', 'minimax', 'stub', 'groq', 'auth:auth:openai']))
-  assert.deepEqual(await codeAioKeyNames(folder), ['groq', 'minimax', 'stub', 'tokamak'])
+  await writeFile(join(folder, 'provider_secrets.index.json'), JSON.stringify(['gateway', 'groq', 'minimax', 'stub', 'groq', 'auth:auth:openai']))
+  assert.deepEqual(await codeAioKeyNames(folder), ['groq', 'minimax', 'stub', 'gateway'])
 }))
 
 test('reads primary key from AES-GCM fallback with a supplied machine id', async () => withFolder(async folder => {

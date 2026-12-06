@@ -16,7 +16,7 @@ import * as acp from '../src/index.ts'
 /**
  * With-key cross-process boundary proof: the backend spawns the real code-aio ACP profile, speaks ACP over
  * stdio, and returns its real model answer. This is the out-of-process counterpart to in-process
- * spawn coverage and self-skips without `TOKAMAK_API_KEY`.
+ * spawn coverage and self-skips without `CODE_AIO_LLM_API_KEY`.
  */
 
 // The real ACP profile: code-aio plus the example's live model patch.
@@ -35,8 +35,8 @@ function resolveChildLaunch(codeAioHome: string) {
     configArgs: ['--profile', 'acp', '--patch', exampleConfig, '--patch', transportPatch],
     tsconfigPath: repoTsconfig,
     env: {
-      ...process.env.TOKAMAK_API_KEY !== undefined ? { TOKAMAK_API_KEY: process.env.TOKAMAK_API_KEY } : {},
-      ...process.env.TOKAMAK_BASE_URL !== undefined ? { TOKAMAK_BASE_URL: process.env.TOKAMAK_BASE_URL } : {},
+      ...process.env.CODE_AIO_LLM_API_KEY !== undefined ? { CODE_AIO_LLM_API_KEY: process.env.CODE_AIO_LLM_API_KEY } : {},
+      ...process.env.CODE_AIO_LLM_BASE_URL !== undefined ? { CODE_AIO_LLM_BASE_URL: process.env.CODE_AIO_LLM_BASE_URL } : {},
       CODE_AIO_HOME: codeAioHome,
       CODE_AIO_PERMISSION_MODE: 'danger-full-access',
     },
@@ -56,7 +56,7 @@ afterEach(async () => {
   workdir = undefined
 })
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('ACP backend with-key e2e (drive our own acp-agent)', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('ACP backend with-key e2e (drive our own acp-agent)', () => {
   it('drives the real acp-agent example process to answer a prompt', async () => {
     workdir = await mkdtemp(join(tmpdir(), 'code-aio-subagent-acp-e2e-'))
     const childLaunch = resolveChildLaunch(join(workdir, '.code-aio-child'))

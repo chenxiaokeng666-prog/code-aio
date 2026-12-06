@@ -25,7 +25,7 @@
   - button "Got it"
   - text: "New chats start with Full access: the agent can change files and run commands without asking. Change the default for new chats in Settings > General, or switch this chat here."
   - button "Change default"
-- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Select model, current Replay 1 Preview": Replay 1 Preview
 - button "Send message" [disabled]
 - button "Choose project" [disabled]
 - 'button "Switch the agent preset for this task: Minimal mode"': Minimal mode

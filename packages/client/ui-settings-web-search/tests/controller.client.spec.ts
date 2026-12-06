@@ -374,7 +374,7 @@ describe('WebSearchCardController automatic selection', () => {
   it('shows a composed preference list as automatic selection, which an id overrides and a reset restores', async () => {
     const b = bench({ accept: true })
     try {
-      const composed = { searchProvider: ['tokamak', 'exa'], fetchProvider: ['tokamak', 'http'] }
+      const composed = { searchProvider: ['gateway', 'exa'], fetchProvider: ['gateway', 'http'] }
       serve(b, { value: composed, base: composed })
       expect(b.state()).toMatchObject({ search: { selected: '', auto: true, kind: 'none' }, fetch: { selected: '', auto: true, kind: 'none' } })
       b.face.selectProvider('fetchProvider', 'http')

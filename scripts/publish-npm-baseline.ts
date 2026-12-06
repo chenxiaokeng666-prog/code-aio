@@ -909,7 +909,7 @@ function installedArtifactEnvironment(consumerRoot: string): NodeJS.ProcessEnv {
   environment.CODE_AIO_HOME = resolve(consumerRoot, '.code-aio')
   environment.CODE_AIO_AGENTS_HOME = resolve(consumerRoot, '.agents')
   environment.CODE_AIO_TELEMETRY_DISABLED = '1'
-  environment.TOKAMAK_API_KEY = 'keyless-installed-web-no-call'
+  environment.CODE_AIO_LLM_API_KEY = 'keyless-installed-web-no-call'
   environment.LANG = 'en_US.UTF-8'
   environment.LC_ALL = 'en_US.UTF-8'
   environment.LC_CTYPE = 'en_US.UTF-8'

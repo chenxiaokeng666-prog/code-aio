@@ -39,8 +39,8 @@ export class CodeAio implements AsyncDisposable {
     // process's cwd, but the wire cwd is resolved again inside the child — a
     // relative value would double-resolve (e.g. `worker` → `worker/worker`).
     this.cwd = resolve(options.cwd ?? options.processCwd ?? process.cwd())
-    this.provider = options.provider ?? 'tokamak'
-    this.model = options.model ?? 'tokamak/auto'
+    this.provider = options.provider ?? 'local'
+    this.model = options.model ?? 'local'
     this.reasoningEffort = options.reasoningEffort
     this.maxTokens = options.maxTokens
     this.approvalRequests = options.approvalRequests

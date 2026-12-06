@@ -36,7 +36,7 @@ export default async function open(url) {
     url,
     status: response.status,
     bootManifest: html.includes('__CODE_AIO_BOOT__'),
-    apiKeyPresent: process.env.TOKAMAK_API_KEY !== undefined,
+    apiKeyPresent: process.env.CODE_AIO_LLM_API_KEY !== undefined,
     codeAioHomePresent: process.env.CODE_AIO_HOME !== undefined,
   })}`)
   // The Windows launcher writes the server-exit marker only while its helper

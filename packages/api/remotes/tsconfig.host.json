@@ -96,9 +96,6 @@
       "path": "../account-controller"
     },
     {
-      "path": "../../credentials/tokamak-account"
-    },
-    {
       "path": "../../web/web"
     }
   ]

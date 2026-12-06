@@ -50,7 +50,7 @@ function appendAssistant(session: Session, turn: number, step: number, text: str
     step,
     message: createAssistantMessage({
       content: [{ type: 'text', text }],
-      source: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+      source: { provider: 'replay-official', model: 'replay-1-preview' },
     }),
   }, { surfaceOp: 'append' })
 }

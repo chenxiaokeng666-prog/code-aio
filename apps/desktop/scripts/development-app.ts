@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-/** tokamak-harness: Code AIO logo the development bundle uses as its Dock and Finder icon. */
+/** Code AIO logo the development bundle uses as its Dock and Finder icon. */
 const CODE_AIO_LOGO = fileURLToPath(new URL('../../../packages/client/ui-brand-official/src/client/assets/code-aio-logo.png', import.meta.url))
 
 /** Edges of a macOS iconset; each also gets an @2x variant. */

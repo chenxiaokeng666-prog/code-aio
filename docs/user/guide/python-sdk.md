@@ -7,7 +7,7 @@ This tutorial installs the published Python SDK, runs the shipped standalone min
 - Python 3.10 or newer
 - Git
 - Linux x64, Linux arm64, macOS 14 or newer on arm64, or Windows x64
-- A Tokamak API credential
+- An OpenAI-compatible model endpoint and its API key
 - An isolated workspace and an isolated Harness home
 
 ## Install the SDK
@@ -41,7 +41,7 @@ The installation includes a matching native runtime wheel and the `code-aio` com
 
 ## Run the checked-in example
 
-Export the credential and, when needed, another Tokamak deployment endpoint:
+Export the endpoint and its credential:
 
 <div>
 <a id="linux-and-macos-1"></a>
@@ -51,11 +51,13 @@ Export the credential and, when needed, another Tokamak deployment endpoint:
 ::: code-group
 
 ```sh [Linux/macOS]
-export TOKAMAK_API_KEY=your-tokamak-key
+export CODE_AIO_LLM_BASE_URL=https://gateway.example/v1
+export CODE_AIO_LLM_API_KEY=your-api-key
 ```
 
 ```powershell [Windows PowerShell]
-$env:TOKAMAK_API_KEY = "your-tokamak-key"
+$env:CODE_AIO_LLM_BASE_URL = "https://gateway.example/v1"
+$env:CODE_AIO_LLM_API_KEY = "your-api-key"
 ```
 
 :::
@@ -99,8 +101,8 @@ from code_aio import Code AIO
 workspace = Path("/absolute/path/to/disposable-workspace").resolve()
 code_aio_home = Path("/absolute/path/to/example-code-aio-home").resolve()
 with Code AIO(
-    provider="tokamak",
-    model="tokamak-1-preview",
+    provider="custom",
+    model="your-model-id",
     max_tokens=49_152,
     cwd=str(workspace),
     code_aio_home=str(code_aio_home),
@@ -178,14 +180,14 @@ Create a new root Session and ask it to create and list a shared task. Its first
 | Property | Value |
 |---|---|
 | System prompt | `CODE_AIO_SYSTEM_PROMPT`, falling back to `You are a helpful software engineer assistant.` |
-| Model in `minimal.py` | `--model`, then `CODE_AIO_MODEL`, then `tokamak-1-preview` |
+| Model in `minimal.py` | `--model`, then `CODE_AIO_MODEL`, then `replay-1-preview` |
 | Model-facing tools | Persistent `bash` on Linux/macOS or `pwsh` on Windows, `read_image`, and `working_directory` |
 | Shell timeout | 300 seconds |
 | Optional runtime context | Absent |
 | Context compaction | Automatic; summarizes older history through an additional model request |
 | Session persistence | Uncompressed JSONL under `<code_aio_home>/sessions` |
 
-The profile's sole bundle inserts the complete tree over an empty root and does not include `code-aio-base`; later base-profile tools therefore cannot appear implicitly. It contains the SDK protocol, one environment-configured Tokamak route, local execution, and persistence, while text file tools, settings, managed credentials, OTel telemetry, Web tools, subagents, and local instruction discovery are absent. It pins `danger-full-access`, so the platform-selected persistent shell can modify any path visible to the runtime; use a disposable checkout or container.
+The profile's sole bundle inserts the complete tree over an empty root and does not include `code-aio-base`; later base-profile tools therefore cannot appear implicitly. It contains the SDK protocol, one environment-configured `custom` route, local execution, and persistence, while text file tools, settings, managed credentials, OTel telemetry, Web tools, subagents, and local instruction discovery are absent. It pins `danger-full-access`, so the platform-selected persistent shell can modify any path visible to the runtime; use a disposable checkout or container.
 
 Image reading requires an image-capable route. Automatic compaction preserves the complete Session log; see the [bundle reference](../../../packages/bundle/sdk-minimal/README.md) for model and storage effects. In this `sdk-minimal` composition, unsupported slash input remains ordinary prompt text.
 

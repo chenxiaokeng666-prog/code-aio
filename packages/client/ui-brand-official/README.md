@@ -7,7 +7,7 @@ kind: "package-reference"
 
 ## Summary
 
-This package supplies the Code AIO brand in tokamak-harness: the Code AIO waving-hand logo in the sidebar mark and the conversation hero mark in every build profile, and the name "Code AIO" beside the sidebar mark in an `official` build. The shipped Web and Desktop compositions load it by default. It adds no model requests.
+This package supplies the Code AIO brand in The Code AIO waving-hand logo in the sidebar mark and the conversation hero mark in every build profile, and the name "Code AIO" beside the sidebar mark in an `official` build. The shipped Web and Desktop compositions load it by default. It adds no model requests.
 
 ## Table of Contents
 

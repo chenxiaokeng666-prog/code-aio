@@ -60,7 +60,6 @@
     "@code-aio/code-aio-llm": "workspace:*",
     "@code-aio/code-aio-session": "workspace:*",
     "@code-aio/code-aio-host-product-telemetry-otel": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-host-webserver": "workspace:*",
     "@code-aio/code-aio-settings": "workspace:*",
     "@code-aio/cordis-plugin-loader": "workspace:~",

@@ -16,7 +16,7 @@
 
 - id: system-prompt
   config:
-    # tokamak-harness: the persona opener replaces the default harness identity sentence.
+    # The persona opener replaces the default harness identity sentence.
     includeHarnessIdentity: false
     personaPrefix: >-
       You are Code AIO, an AI agent. You are a coding agent powered by the {{model}} model.
@@ -53,7 +53,7 @@
 # `code-aio.client` rows are the browser roster the modules node half scans into
 # window.__CODE_AIO_BOOT__; the modules row is simultaneously a host row.
 - insert:
-    # tokamak-harness: product telemetry and analytics are never mounted, desktop included.
+    # Product telemetry and analytics are never mounted, desktop included.
     - id: desktop-product-telemetry
       name: '@code-aio/code-aio-host-product-telemetry-otel'
       disabled: true
@@ -167,13 +167,7 @@
 
     # Configuration-surface reads and writes over Typert Remote. Each method
     # reports an actionable error when its settings-domain provider is absent.
-    - id: ui-settings-account
-      name: '@code-aio/code-aio-client-ui-settings-account'
-
-    - id: account-controller
-      name: '@code-aio/code-aio-api-account-controller'
-
-    # tokamak-harness: managed local model, only in the web app so one process owns
+    # Managed local model, only in the web app so one process owns
     # the worker (ACP, SDK and subagent processes use the `local` route it serves).
     # Started on boot only if it was left running. Downloads Jan v3.5 4B on request
     # (Settings → Models, or the first-run popup), then runs the bundled
@@ -187,12 +181,17 @@
         workerPath: !!js "process.env.CODE_AIO_LLAMA_WORKER || undefined"
         model: !!js "process.env.LLAMA_CPP_MODEL === 'small' ? 'small' : 'default'"
 
-    # tokamak-harness: local model card, first-run download, and its Remote.
+    # Local model card, first-run download, and its Remote.
     - id: llama-cpp-controller
       name: '@code-aio/code-aio-api-llama-cpp-controller'
 
     - id: ui-settings-local-model
       name: '@code-aio/code-aio-client-ui-settings-local-model'
+
+    # Desktop first-run overlay; it shows the flow a desktop bundle plugs into
+    # settings.onboarding.flow and stores the device-local progress.
+    - id: ui-desktop-onboarding
+      name: '@code-aio/code-aio-client-ui-desktop-onboarding'
 
     # Code AIO: Agent loop settings page for fallback, compaction, and busy send behavior.
     - id: ui-settings-model-policy
@@ -381,7 +380,7 @@
     # Plugin management: the sidebar Plugins page installs, enables, disables,
     # and removes the profile's bundles through the `pluginManager` Remote.
     # Without a profile-backed Host it reports itself unavailable.
-    # tokamak-harness: no background probing of npm registries when the Plugins page opens.
+    # No background probing of npm registries when the Plugins page opens.
     - id: ui-plugin-manager
       name: '@code-aio/code-aio-client-ui-plugin-manager'
       config:
@@ -502,7 +501,7 @@
     # The feedback surface: Like/Dislike in the assistant-message action
     # strip, the feedback dialog behind Dislike and /feedback with its
     # acknowledgement toast, over the messageFeedback and sessionFeedback Remotes.
-    # tokamak-harness: Code AIO collects no message ratings, so the surface is not mounted.
+    # Code AIO collects no message ratings, so the surface is not mounted.
     - id: ui-message-feedback
       name: '@code-aio/code-aio-client-ui-message-feedback'
       disabled: true

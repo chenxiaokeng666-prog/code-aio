@@ -336,6 +336,7 @@ export function providerUsable(row: ProviderRow): boolean {
 export type OnboardingReadiness =
   | { kind: 'loading' }
   | { kind: 'adapter-absent' }
+  | { kind: 'no-provider' }
   | { kind: 'provider-ready' }
   | { kind: 'credential-missing' }
   | {
@@ -377,12 +378,12 @@ export function onboardingRow(state: ModelsSettingsState, route: OnboardingRoute
  * whether prompting can help. A missing configurable-provider declaration for
  * that route means the adapter is not repairable by navigating to Models.
  * @param state - current shared Models join snapshot.
- * @param route - the provider row this step offers.
+ * @param route - the provider row whose key this step offers, if one is configured.
  * @returns the onboarding state without reading a parallel fact source.
  */
 export function onboardingReadiness(
   state: ModelsSettingsState,
-  route: OnboardingRouteMatch,
+  route: OnboardingRouteMatch | undefined,
 ): OnboardingReadiness {
   if ((state.status === 'idle' || state.status === 'loading') && state.rows.length === 0) {
     return { kind: 'loading' }
@@ -394,6 +395,8 @@ export function onboardingReadiness(
     }
   }
   if (state.rows.some(providerUsable)) return { kind: 'provider-ready' }
+  // Without a configured API-key route the step can still offer the local model.
+  if (route === undefined) return { kind: 'no-provider' }
   const row = onboardingRow(state, route)
   if (row === undefined) return { kind: 'adapter-absent' }
   if (!row.entry.active) {

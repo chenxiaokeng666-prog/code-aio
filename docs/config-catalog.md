@@ -497,7 +497,7 @@ export interface Config {
 
 ## `@code-aio/code-aio-client-product-analytics`
 
-- `inject`: `tokamakAccount` · `productTelemetry`
+- `inject`: `productTelemetry`
 - `refs`: `Volatile` (`@code-aio/cordis`)
 - `source`: [`packages/client/product-analytics/src/index.ts:15`](../packages/client/product-analytics/src/index.ts)
 
@@ -548,56 +548,6 @@ export interface Config {
   /** Present the page as Customize: that heading, no intro, and Plugins as the first tab's name. */
   customize: Volatile<boolean>
 }
-```
-
-<a id="code-aiocode-aio-client-ui-settings-account"></a>
-
-## `@code-aio/code-aio-client-ui-settings-account`
-
-- `refs`: `Volatile` (`@code-aio/cordis`)
-- `source`: [`packages/client/ui-settings-account/src/index.ts:9`](../packages/client/ui-settings-account/src/index.ts)
-
-```ts config-catalog
-/** Public contact options and live device-local onboarding progress. */
-export interface Config extends ContactConfig {
-  /** Onboarding progress format version. */
-  version: Volatile<1>
-  /** Last accepted onboarding page. */
-  step: Volatile<OnboardingStep>
-  /** Selected work scenario. */
-  purpose?: Volatile<OnboardingPurpose | null | undefined>
-  /** Selected transcript detail. */
-  process?: Volatile<OnboardingProcess | null | undefined>
-  /** Completion reason, absent until completion. */
-  completion?: Volatile<'completed' | 'skipped' | 'api-key' | null | undefined>
-  /** Selected usage detail. */
-  usage: Volatile<'compact' | 'detailed'>
-  /** Selected developer-tool visibility. */
-  developerTools: Volatile<boolean>
-}
-
-/** Questionnaire destination and bonus notice timings shared by Host and Client. */
-export interface ContactConfig {
-  /** HTTPS questionnaire URL; override for a test form. */
-  contactFormUrl: string
-  /** Questionnaire source option; empty until Harness is supported by the form. */
-  contactSource: string
-  /** First delay before retrying a failed bonus acknowledgement. */
-  bonusAckRetryDelayMs: number
-  /** Ceiling for the acknowledgement retry backoff. */
-  bonusAckRetryMaxDelayMs: number
-  /** Disable automatic API-key completion even before a replacement has registered. */
-  disableStockApiKeyShortcut: boolean
-}
-
-/** Persisted steps; a native top-up page leaves the durable step at credit. */
-export type OnboardingStep = 'welcome' | 'credit' | 'purpose' | 'process' | 'done'
-
-/** Work scenarios offered by the desktop introduction. */
-export type OnboardingPurpose = 'office' | 'development' | 'both'
-
-/** Work-detail mode applied to Chat when onboarding completes. */
-export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 ```
 
 <a id="code-aiocode-aio-client-ui-settings-models"></a>
@@ -3651,7 +3601,7 @@ export interface Config {
   permission: PermissionPolicy
   /**
    * Extra environment variables for the child process — e.g. the child
-   * harness's own `TOKAMAK_API_KEY`. Forwarded on top of a credential-scrubbed
+   * harness's own `LLAMA_CPP_API_KEY`. Forwarded on top of a credential-scrubbed
    * copy of the parent env, so an explicit key here reaches the child while
    * ambient secrets do not leak implicitly.
    */
@@ -3772,15 +3722,15 @@ export interface Config {
   patches: string[]
   /** Absolute isolated Harness home for every nested child process. */
   codeAioHome: string
-  /** Provider route the child runtime initializes with (default `tokamak`). */
+  /** Provider route the child runtime initializes with (default `local`). */
   provider: string
-  /** Model the child runtime initializes with (default `tokamak-1-preview`). */
+  /** Model the child runtime initializes with (default `local`). */
   model: string
   /** Optional per-request output-token cap for the child runtime. */
   maxTokens?: number
   /**
    * Extra environment variables for the child process — e.g. the child
-   * runtime's own `TOKAMAK_API_KEY`. Forwarded on top of a credential-scrubbed copy of the parent
+   * runtime's own `LLAMA_CPP_API_KEY`. Forwarded on top of a credential-scrubbed copy of the parent
    * env, so an explicit key here reaches the child while ambient secrets do
    * not leak implicitly.
    */
@@ -3932,35 +3882,6 @@ export interface Config {
 export interface Config {
   /** Minimum milliseconds between durable injections in one session. Omit or set to 0 to inject on every eligible change. */
   refreshIntervalMs?: number
-}
-```
-
-<a id="code-aiocode-aio-tokamak-account"></a>
-
-## `@code-aio/code-aio-tokamak-account`
-
-- `inject`: `credentials` · `authorization`
-- `source`: [`packages/credentials/tokamak-account/src/index.ts:49`](../packages/credentials/tokamak-account/src/index.ts)
-
-```ts config-catalog
-/** Deployment options. */
-export interface Config {
-  /** OpenAI-compatible API base; a bare host gets `/v1`. */
-  apiBaseURL?: string
-  /** Web app origin hosting `/cli/authorize`; empty derives it from apiBaseURL (`api.` prefix stripped). */
-  webOrigin?: string
-  /** Name shown on the approval page and the minted key. */
-  clientName?: string
-  /** Credential reference the model route reads the key from. */
-  apiKeyRef?: string
-  /** Model route id whose running tasks sign-out cancels. */
-  modelProvider?: string
-  /** Allow HTTP on loopback for local mocks. */
-  allowLoopbackHttp?: boolean
-  /** Deadline for each HTTP request. */
-  requestTimeoutMs?: number
-  /** Upper bound for one sign-in attempt, even if the server advertises a longer TTL. */
-  attemptTimeoutMs?: number
 }
 ```
 
@@ -4679,8 +4600,6 @@ export interface Config {
 export interface Config {
   /** Backends to register; `searxng` registers search only, the others search and fetch. */
   providers?: BackendId[]
-  /** Tokamak settings. */
-  tokamak?: TokamakConfig
   /** Exa settings. */
   exa?: ExaConfig
   /** Tavily settings. */
@@ -4698,15 +4617,7 @@ export interface Config {
 }
 
 /** One backend id from {@link BACKEND_IDS}. */
-export type BackendId = 'tokamak' | 'exa' | 'tavily' | 'searxng' | 'you'
-
-/** Tokamak endpoint and result cap; requests authenticate with the signed-in Tokamak account. */
-export interface TokamakConfig {
-  /** API base URL on the account's deployment; `/web_search` and `/web_fetch` are appended. */
-  apiUrl?: string
-  /** Largest result count one search asks for, at most {@link MAX_RESULTS}; the deployment rejects counts above its provider's cap. */
-  maxResults?: number
-}
+export type BackendId = 'exa' | 'tavily' | 'searxng' | 'you'
 
 /** Exa endpoints and credential. */
 export interface ExaConfig {
@@ -4842,7 +4753,6 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | --- | --- | --- |
 | `@code-aio/code-aio-acp-app` | `cmdlineArgs` | [`packages/bundle/acp-app/src/index.ts`](../packages/bundle/acp-app/src/index.ts) |
 | `@code-aio/code-aio-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
-| `@code-aio/code-aio-api-account-controller` | `tokamakAccount` · `agents` | [`packages/api/account-controller/src/index.ts`](../packages/api/account-controller/src/index.ts) |
 | `@code-aio/code-aio-api-llama-cpp-controller` | `llamaCpp` · `typert` | [`packages/api/llama-cpp-controller/src/index.ts`](../packages/api/llama-cpp-controller/src/index.ts) |
 | `@code-aio/code-aio-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
 | `@code-aio/code-aio-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |

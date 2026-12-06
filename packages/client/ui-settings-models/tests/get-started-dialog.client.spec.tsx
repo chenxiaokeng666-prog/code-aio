@@ -40,14 +40,14 @@ const PiAiConfig = Schema.object({
   })),
 })
 
-const ROUTE = { provider: 'tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'] }
+const ROUTE = { provider: 'gateway', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'gateway'] }
 
 type AttentionSnapshot = Parameters<Parameters<GetStartedDialogProps['useSessionStatus']>[0]>[0]
 const noAttention: AttentionSnapshot = new Map()
 const useSessionStatus: GetStartedDialogProps['useSessionStatus'] = selector => selector(noAttention)
 
 function piAiNamespace(apiKeyEnv: string | null): SettingsNamespaceView {
-  const value = { providers: { tokamak: apiKeyEnv === null ? {} : { apiKeyEnv } } }
+  const value = { providers: { gateway: apiKeyEnv === null ? {} : { apiKeyEnv } } }
   return {
     ns: 'llm-pi-ai',
     schema: JSON.parse(JSON.stringify(PiAiConfig.toJSON())) as JsonValue,
@@ -80,7 +80,7 @@ function harness(options: {
   }
   let fileConfigured = false
   const configured = options.configured ?? (() => fileConfigured)
-  const apiKeyEnv = options.apiKeyEnv === undefined ? 'TOKAMAK_API_KEY' : options.apiKeyEnv
+  const apiKeyEnv = options.apiKeyEnv === undefined ? 'GATEWAY_API_KEY' : options.apiKeyEnv
   const mutate = vi.fn(() => Promise.resolve(remoteOk(piAiNamespace(apiKeyEnv))))
   const set = vi.fn((_ref: string, _value: string) => {
     if (options.setFailure !== undefined) return Promise.resolve(remoteFail(options.setFailure))
@@ -94,7 +94,7 @@ function harness(options: {
         return Promise.resolve(remoteOk(
           options.provider === false || options.providerActive === false
             ? []
-            : [{ id: 'tokamak', name: 'Tokamak' }],
+            : [{ id: 'gateway', name: 'Gateway' }],
         ))
       },
       listConfigurableProviders: () => Promise.resolve(remoteOk(
@@ -102,7 +102,7 @@ function harness(options: {
           ? []
           : [{
             provider: ROUTE.provider,
-            displayName: 'Tokamak',
+            displayName: 'Gateway',
             settingsNs: options.providerSettingsNs ?? ROUTE.settingsNs,
             settingsPath: ROUTE.settingsPath,
           }],
@@ -120,7 +120,7 @@ function harness(options: {
     credentials: {
       describe: () => options.describeFailure === undefined
         ? Promise.resolve(remoteOk({
-          TOKAMAK_API_KEY: {
+          GATEWAY_API_KEY: {
             configured: configured(),
             ...configured() && options.credential?.source !== undefined
               ? { source: options.credential.source }
@@ -295,30 +295,6 @@ describe('GetStartedDialog', () => {
   })
 })
 
-it('offers account choice before reusing the existing API key editor', async () => {
-  const h = harness()
-  h.props.renderSlot = ((name: string, owner: unknown, options?: { fallback?: unknown }) => name === 'settings.models.sign-in'
-    ? <button onClick={(owner as { useApiKey: () => void }).useApiKey}>Choose API key</button>
-    : options?.fallback) as never
-  render(<GetStartedDialog {...h.props} />)
-  fireEvent.click(await screen.findByTestId('onboarding-choice-account'))
-  fireEvent.click(await screen.findByRole('button', { name: 'Choose API key' }))
-  expect(await screen.findByLabelText(en.keyInput)).toBeTruthy()
-  expect(h.complete).not.toHaveBeenCalled()
-})
-
-it('returns to the chooser when the account sign-in dialog closes', async () => {
-  const h = harness()
-  h.props.renderSlot = ((name: string, owner: unknown, options?: { fallback?: unknown }) => name === 'settings.models.sign-in'
-    ? <button onClick={(owner as { complete: () => void }).complete}>Close sign in</button>
-    : options?.fallback) as never
-  render(<GetStartedDialog {...h.props} />)
-  fireEvent.click(await screen.findByTestId('onboarding-choice-account'))
-  fireEvent.click(await screen.findByRole('button', { name: 'Close sign in' }))
-  expect(await screen.findByTestId('onboarding-choice-account')).toBeTruthy()
-  expect(h.complete).not.toHaveBeenCalled()
-})
-
 it('lets the local model option take over the step body and give it back', async () => {
   const h = harness()
   h.props.renderSlot = ((name: string, owner: unknown, options?: { fallback?: unknown }) => {
@@ -335,9 +311,9 @@ it('lets the local model option take over the step body and give it back', async
   render(<GetStartedDialog {...h.props} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Run locally' }))
   expect(screen.getByText('Downloading')).toBeTruthy()
-  expect(screen.queryByTestId('onboarding-choice-account')).toBeNull()
+  expect(screen.queryByTestId('onboarding-choice-api-key')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Back' }))
-  expect(await screen.findByTestId('onboarding-choice-account')).toBeTruthy()
+  expect(await screen.findByTestId('onboarding-choice-api-key')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Run locally' }))
   fireEvent.click(screen.getByRole('button', { name: 'Background' }))
   expect(h.complete).toHaveBeenCalledOnce()
@@ -353,7 +329,7 @@ it('targets only the configured onboarding route', async () => {
   await waitFor(() => { expect(h.complete).toHaveBeenCalledOnce() })
   expect(screen.queryByRole('dialog')).toBeNull()
 })
-it('explicit account-menu setup reuses the editor without another login choice', async () => {
+it('explicit setup opens the editor without the chooser', async () => {
   const h = harness({ configured: () => true })
   h.props.explicit = true
   const choice = vi.fn()
@@ -371,4 +347,18 @@ it('keeps explicit API key setup available when automatic onboarding is disabled
   render(<GetStartedDialog {...h.props} />)
   await waitFor(() => { expect(screen.getByRole('dialog')).toBeTruthy() })
   expect(h.complete).not.toHaveBeenCalled()
+})
+
+it('offers the local model and setting up later when no API-key route is configured', async () => {
+  const h = harness({ provider: false })
+  h.props.route = undefined
+  h.props.renderSlot = ((name: string, owner: unknown, options?: { fallback?: unknown }) => {
+    if (name !== 'settings.models.local-setup') return options?.fallback
+    return <button onClick={(owner as { expand: () => void }).expand}>Run locally</button>
+  }) as never
+  render(<GetStartedDialog {...h.props} />)
+  expect(await screen.findByRole('button', { name: 'Run locally' })).toBeTruthy()
+  expect(screen.queryByTestId('onboarding-choice-api-key')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: en.onboardingSetUpLater }))
+  expect(h.complete).toHaveBeenCalledOnce()
 })

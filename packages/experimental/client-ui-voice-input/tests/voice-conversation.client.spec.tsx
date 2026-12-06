@@ -29,7 +29,7 @@ it('closes the voice menu before showing the guardrail refusal as a dismissible 
   let plugin: VoicePlugin | undefined
   vi.stubGlobal('__ModuleLoader__', { load: ({ factory }: { factory: (load: Loader) => VoicePlugin }) => { plugin = factory(requireModule) } })
   // @ts-expect-error The loader-owned script intentionally exports no ESM types.
-  await import('../../../../plugins/tokamak/client.js')
+  await import('../../../../plugins/gateway/client.js')
   let Voice: ComponentType<VoiceProps> | undefined
   const dispose: (() => void)[] = []
   plugin!.apply({

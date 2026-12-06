@@ -65,8 +65,8 @@ await using harness = new Code AIO({
   profile: 'sdk',
   codeAioHome: '/absolute/path/to/code-aio-home',
   patches: ['./automation.cordis.yml'],
-  provider: 'tokamak',
-  model: 'tokamak/auto',
+  provider: 'local',
+  model: 'local',
   reasoningEffort: ReasoningEffortId('max'),
   maxTokens: 49_152,
 })

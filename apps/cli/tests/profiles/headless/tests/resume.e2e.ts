@@ -30,7 +30,7 @@ afterEach(async () => {
   root = undefined
 })
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY)('resume: continue a persisted session across processes', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY)('resume: continue a persisted session across processes', () => {
   it('recalls a fact stored in a prior, separately-disposed session', async () => {
     root = await mkdtemp(join(tmpdir(), 'code-aio-resume-e2e-'))
 

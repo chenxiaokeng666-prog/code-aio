@@ -1,6 +1,6 @@
 {
   "name": "@code-aio/code-aio-web-search",
-  "description": "Tokamak, Exa, Tavily, SearXNG, and You.com web search and fetch providers for the ctx.web capability seam, ported from Code AIO's web search plugin",
+  "description": "Exa, Tavily, SearXNG, and You.com web search and fetch providers for the ctx.web capability seam, ported from an upstream web search plugin",
   "version": "0.2.2-rc.1",
   "publishConfig": {
     "access": "public"
@@ -32,13 +32,7 @@
     "@code-aio/cordis": "workspace:~",
     "@code-aio/code-aio-credentials": "workspace:*",
     "@code-aio/code-aio-launch-environment": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-web": "workspace:*"
-  },
-  "peerDependenciesMeta": {
-    "@code-aio/code-aio-tokamak-account": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@code-aio/cordis": "workspace:~",
@@ -51,7 +45,6 @@
     "@code-aio/code-aio-scope": "workspace:*",
     "@code-aio/code-aio-session": "workspace:*",
     "@code-aio/code-aio-system-prompt": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-tool-executor-native": "workspace:*",
     "@code-aio/code-aio-tool-testkit": "workspace:*",
     "@code-aio/code-aio-tool-web": "workspace:*",

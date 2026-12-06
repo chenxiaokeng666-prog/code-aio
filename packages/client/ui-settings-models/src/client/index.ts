@@ -155,7 +155,6 @@ export function apply(ctx: ClientContext): void {
     name: 'settings.onboarding',
     id: 'get-started',
     children: {
-      'settings.models.sign-in': { kind: 'single', scope: 'root' },
       'settings.models.local-setup': { kind: 'single', scope: 'root' },
     },
     order: 0,

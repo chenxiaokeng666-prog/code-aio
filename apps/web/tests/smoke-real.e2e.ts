@@ -1,6 +1,6 @@
 // Real-host smoke: spawn `code-aio web` with a real key, walk the full flow
 // list in a real chromium, screenshot every screen into .artifacts/ for the
-// figma comparison pass. Self-skips without TOKAMAK_API_KEY (repo e2e
+// figma comparison pass. Self-skips without CODE_AIO_LLM_API_KEY (repo e2e
 // convention); vitest.web.config.ts loads the repo-root .env before this file
 // runs (the CLI only auto-loads .env from its cwd — a temp dir here, so
 // sessions never land in the repo's .sessions).
@@ -322,7 +322,7 @@ describe('code-aio web keyless CLI smoke', () => {
         cwd: sessionsDir,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-no-call',
+          CODE_AIO_LLM_API_KEY: 'keyless-web-no-call',
           CODE_AIO_HOME: join(sessionsDir, '.code-aio'),
           CODE_AIO_AGENTS_HOME: join(sessionsDir, '.agents'),
           TSX_TSCONFIG_PATH: join(REPO_ROOT, 'tsconfig.json'),
@@ -442,7 +442,7 @@ describe('code-aio web keyless CLI smoke', () => {
       { id: 'llm-pi-ai', config: { providers: {
         'workspace-smoke': {
           api: 'anthropic-messages', baseURL: `http://127.0.0.1:${address.port}/v1`,
-          apiKeyEnv: 'TOKAMAK_API_KEY', models: [{ id: 'mock-model', contextWindow: 32_768, maxTokens: 4096 }],
+          apiKeyEnv: 'CODE_AIO_LLM_API_KEY', models: [{ id: 'mock-model', contextWindow: 32_768, maxTokens: 4096 }],
         },
       } } },
     ]))
@@ -454,7 +454,7 @@ describe('code-aio web keyless CLI smoke', () => {
         cwd: workspace,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-workspace',
+          CODE_AIO_LLM_API_KEY: 'keyless-web-workspace',
           CODE_AIO_HOME: join(workspace, '.code-aio'),
           CODE_AIO_AGENTS_HOME: join(workspace, '.agents'),
           TSX_TSCONFIG_PATH: join(REPO_ROOT, 'tsconfig.json'),
@@ -563,8 +563,8 @@ describe('code-aio web keyless CLI smoke', () => {
         cwd: workspace,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-retry',
-          TOKAMAK_BASE_URL: `http://127.0.0.1:${address.port}`,
+          CODE_AIO_LLM_API_KEY: 'keyless-web-retry',
+          CODE_AIO_LLM_BASE_URL: `http://127.0.0.1:${address.port}`,
           CODE_AIO_HOME: join(workspace, '.code-aio'),
           TSX_TSCONFIG_PATH: join(REPO_ROOT, 'tsconfig.json'),
         },
@@ -651,8 +651,8 @@ describe('code-aio web keyless CLI smoke', () => {
         cwd: workspace,
         env: {
           ...process.env,
-          TOKAMAK_API_KEY: 'keyless-web-ptc',
-          TOKAMAK_BASE_URL: `http://127.0.0.1:${address.port}`,
+          CODE_AIO_LLM_API_KEY: 'keyless-web-ptc',
+          CODE_AIO_LLM_BASE_URL: `http://127.0.0.1:${address.port}`,
           CODE_AIO_TOOLS_MODE: mode === 'native' ? 'ptc' : 'native',
           CODE_AIO_HOME: join(workspace, '.code-aio'),
           CODE_AIO_AGENTS_HOME: join(workspace, '.agents'),
@@ -705,7 +705,7 @@ describe('code-aio web keyless CLI smoke', () => {
   })
 })
 
-describe.skipIf(!process.env.TOKAMAK_API_KEY || notReady.length > 0)('web smoke (real host, real key)', () => {
+describe.skipIf(!process.env.CODE_AIO_LLM_API_KEY || notReady.length > 0)('web smoke (real host, real key)', () => {
   let child: ChildProcess
   let sessionsDir: string
   let baseUrl: string

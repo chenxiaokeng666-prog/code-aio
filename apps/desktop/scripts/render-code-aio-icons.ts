@@ -1,5 +1,5 @@
 /**
- * tokamak-harness: render the Desktop application icons from Code AIO's app icon
+ * Render the Desktop application icons from Code AIO's app icon
  * (`src-tauri/icons/icon.png` in code-aio/code-aio, a transparent waving hand), stored as
  * `resources/code-aio-icon.png`.
  *

@@ -2,16 +2,14 @@ import type { ProductEvent } from '@code-aio/code-aio-client-product-analytics/t
 /** Native welcome operations using the shared Web authentication and RPC APIs. */
 
 import { randomUUID } from 'node:crypto'
-import { desktopAccountBackend, type DesktopAccountBackend } from './account-backend.ts'
 import type { WelcomeLocalModel } from './welcome-api.ts'
 
 /** Metadata needed before the native entry or workspace becomes visible. */
 export interface WelcomeState {
-  readonly loggedIn: boolean
+  /** Some configured model provider has a stored credential. */
   readonly hasApiKey: boolean
-  /** tokamak-harness: a local model is installed. */
+  /** A local model is installed. */
   readonly hasLocalModel: boolean
-  readonly writable: boolean
   readonly localePreference: string | null
 }
 
@@ -19,19 +17,13 @@ export interface WelcomeState {
 export interface DesktopWelcomeBackend {
   /** @returns the current Host policy; every read observes live configuration. */
   analyticsEnabled(): Promise<boolean>
-  readonly account: DesktopAccountBackend
   /** @param event - desktop-owned fields. @returns after local Host intake. */
   report(event: ProductEvent): Promise<void>
   /** @returns Configured-key presence and the shared language preference, without credential values. */
   read(): Promise<WelcomeState>
   /** @returns The saved UI language without account or provider requests. */
   readLocalePreference(): Promise<string | null>
-  /**
-   * @param apiKey - User-entered Tokamak API key.
-   * @returns A safe write outcome without provider diagnostics.
-   */
-  save(apiKey: string): Promise<{ ok: boolean }>
-  /** tokamak-harness: the Host's local model, absent when this build does not mount it. */
+  /** The Host's local model, absent when this build does not mount it. */
   readonly localModel: {
     /** @returns the safe state subset, or undefined without a local model controller. */
     read(): Promise<WelcomeLocalModel | undefined>
@@ -47,7 +39,7 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * tokamak-harness: project the Host's llama.cpp state onto what the welcome window shows.
+ * Project the Host's llama.cpp state onto what the welcome window shows.
  * @param value - `llamaCpp/readState` result.
  * @returns the safe subset; paths, keys and logs are not copied.
  * @throws Error when the result is not a llama.cpp state.
@@ -69,25 +61,11 @@ export function welcomeLocalModel(value: unknown): WelcomeLocalModel {
 }
 
 /**
- * Resolve the welcome key's credential reference from the `llm-pi-ai` `tokamak` route.
- * @param namespaces - Settings namespaces from `settings/describe`.
- * @returns the route's credential reference, or `undefined` when the route is absent.
- */
-function tokamakReference(namespaces: readonly unknown[]): string | undefined {
-  const piAi: unknown = namespaces.find((item: unknown) => record(item) && item.ns === 'llm-pi-ai')
-  const providers = record(piAi) && record(piAi.value) ? piAi.value.providers : undefined
-  const tokamak = record(providers) ? providers.tokamak : undefined
-  if (tokamak === undefined) return undefined
-  if (!record(tokamak) || typeof tokamak.apiKeyEnv !== 'string') throw new Error('desktop welcome: invalid Tokamak credential reference')
-  return tokamak.apiKeyEnv
-}
-
-/**
  * Connect the native HTTP client to the Desktop Host; every request sends `cookie` explicitly and uses no cookie jar.
  * @param hostUrl - URL of the running Desktop Host; only its origin is used.
  * @param cookie - Cookie header returned by `authenticateWebHost` for this Host.
  * @param send - HTTP client for Host requests.
- * @returns metadata reads and write-only credential operations over standard RPC.
+ * @returns metadata reads and local model operations over standard RPC.
  */
 export function connectDesktopWelcome(
   hostUrl: string,
@@ -114,11 +92,10 @@ export function connectDesktopWelcome(
     }
     return envelope.result.value
   }
-  const account = desktopAccountBackend(origin, invoke, cookie)
-  const settingsAndReference = async () => {
+  const describeSettings = async (): Promise<unknown[]> => {
     const settings = await invoke({ namespace: 'settings', method: 'describe', args: {} })
     if (!record(settings) || !Array.isArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
-    return { settings: { namespaces: settings.namespaces }, ref: tokamakReference(settings.namespaces) }
+    return settings.namespaces
   }
   const localePreference = (namespaces: unknown[]): string | null => {
     const locale: unknown = namespaces.find((item: unknown) => record(item) && item.ns === 'locale')
@@ -139,10 +116,9 @@ export function connectDesktopWelcome(
     }
   }
   const read = async (): Promise<WelcomeState> => {
-    const { settings, ref } = await settingsAndReference()
+    const namespaces = await describeSettings()
     const providers = await invoke({ namespace: 'llm', method: 'listConfigurableProviders', args: {} })
     if (!Array.isArray(providers)) throw new Error('desktop welcome: invalid provider directory')
-    const namespaces = settings.namespaces
     const refs = providers.flatMap((provider: unknown) => {
       if (!record(provider) || typeof provider.settingsNs !== 'string' || !Array.isArray(provider.settingsPath)) {
         throw new Error('desktop welcome: invalid provider settings address')
@@ -155,7 +131,7 @@ export function connectDesktopWelcome(
       }
       return record(value) && typeof value.apiKeyEnv === 'string' ? [value.apiKeyEnv] : []
     })
-    const unique = [...new Set([...(ref === undefined ? [] : [ref]), ...refs])]
+    const unique = [...new Set(refs)]
     const states: Record<string, unknown> = {}
     // credentials.describe accepts at most 64 references per request.
     for (let offset = 0; offset < unique.length; offset += 64) {
@@ -163,18 +139,14 @@ export function connectDesktopWelcome(
       if (!record(batch)) throw new Error('desktop welcome: invalid credential metadata')
       Object.assign(states, batch)
     }
-    if (ref !== undefined && !record(states[ref])) throw new Error('desktop welcome: missing credential metadata')
     const local = await localState()
     return {
-      loggedIn: (await account.state()).status === 'credential-stored',
       hasApiKey: Object.values(states).some(value => record(value) && value.configured === true),
       hasLocalModel: local !== undefined && Array.isArray(local.models) && local.models.length > 0,
-      writable: ref !== undefined && record(states[ref]) && states[ref].writable === true,
       localePreference: localePreference(namespaces),
     }
   }
   return {
-    account,
     read,
     localModel: {
       async read() {
@@ -191,21 +163,7 @@ export function connectDesktopWelcome(
     },
     async report(event) { await invoke({ namespace: 'productAnalytics', method: 'report', args: { event } }, AbortSignal.timeout(1000)) },
     async readLocalePreference() {
-      const settings = await invoke({ namespace: 'settings', method: 'describe', args: {} })
-      if (!record(settings) || !Array.isArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
-      return localePreference(settings.namespaces)
-    },
-    async save(apiKey) {
-      if (!/^[\x21-\x7e]+$/.test(apiKey)) return { ok: false }
-      try {
-        const { ref } = await settingsAndReference()
-        if (ref === undefined) return { ok: false }
-        await invoke({ namespace: 'credentials', method: 'set', args: { ref, value: apiKey } })
-        return { ok: true }
-      } catch {
-        // Provider diagnostics may contain credentials; the native form owns failure copy.
-        return { ok: false }
-      }
+      return localePreference(await describeSettings())
     },
   }
 }

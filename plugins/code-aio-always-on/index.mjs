@@ -13,10 +13,8 @@ export const Config = schema.object({ enabled: schema.boolean().default(false).v
 const EMPTY_MEMORY = ['index.md', 'instructions.md', 'reported.md']
 const TOKEN_KINDS = ['github', 'slack', 'discord']
 const tokenKey = kind => `code-aio-always-on/token-${kind}`
-const BOT_MODEL = { provider: 'tokamak', model: 'anthropic/claude-haiku-5-5[1m]' }
-/** @returns Tokamak's Claude Haiku 5.5 when the catalog offers it, otherwise null (the app default). */
-const botDefaultModel = catalog => catalog.groups.some(group => group.id === BOT_MODEL.provider
-  && group.models.some(model => model.id === BOT_MODEL.model)) ? BOT_MODEL : null
+/** @returns null: bots use the app default model. */
+const botDefaultModel = _catalog => null
 
 function text(value, limit) {
   if (typeof value !== 'string' || !value.trim() || value.length > limit) throw new Error('invalid-input')

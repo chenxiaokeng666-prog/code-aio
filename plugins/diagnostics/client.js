@@ -73,10 +73,9 @@ window.__ModuleLoader__.load({
       return t('copied')
     }
 
-    /** Copy details and Open logs on a failed turn. A sign-out the person chose needs neither. */
+    /** Copy details and Open logs on a failed turn. */
     function FailureActions({ t, code, message }) {
       const { busy, note, run } = useActions(t)
-      if (code === 'ACCOUNT_SIGNED_OUT') return null
       const focus = code === undefined ? { message } : { code, message }
       return h('span', { className: 'jd-actions', 'data-diagnostics-actions': '' },
         h('button', { type: 'button', className: 'jd-link', disabled: busy !== null, onClick: () => { void run('copy', () => copyReport(t, focus)) } }, t('copy')),

@@ -40,8 +40,8 @@ The provider advertises `agentOptions: true`, with `agentPreset`/`outputSchema`/
 | `profile` | `sdk` | Named child profile |
 | `patches` | `[]` | Ordered per-launch profile patch files, resolved and checked at plugin load |
 | `codeAioHome` | required | Absolute isolated Harness home for every nested child process |
-| `provider` | `tokamak` | Provider route sent in the child's `initialize` |
-| `model` | `tokamak-1-preview` | Model sent in the child's `initialize` |
+| `provider` | `local` | Provider route sent in the child's `initialize` |
+| `model` | `local` | Model sent in the child's `initialize` |
 | `maxTokens` | adapter/provider route default | Per-request output-token cap sent in the child's `initialize` |
 | `env` | `{}` | Explicit child environment layered over the credential-scrubbed parent environment |
 | `shutdownTimeoutMs` | `1000` | Bound on the protocol `shutdown` exchange during dispose |
@@ -62,7 +62,7 @@ Request `agentOptions` override `provider`, `model`, and `maxTokens` independent
     codeAioHome: !!js codeAioHomePath('children')
     maxTokens: 49152
     env:
-      TOKAMAK_API_KEY: !!js process.env.TOKAMAK_API_KEY
+      CODE_AIO_LLM_API_KEY: !!js process.env.CODE_AIO_LLM_API_KEY
 - id: tool-subagent
   name: '@code-aio/code-aio-tool-subagent'
   config: { provider: code-aio-sdk, toolName: subagent, maxDepth: 'provider-managed' }

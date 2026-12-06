@@ -67,15 +67,16 @@ describe('code-aio-sdk-minimal bundle', () => {
       config: { maxTokensAsSuccess: false },
     })
     const providers = rows.find(row => row.id === 'llm-pi-ai')?.config?.providers as Record<string, Record<string, unknown>>
-    expect(Object.keys(providers)).toEqual(['tokamak'])
-    expect(providers.tokamak).toMatchObject({
+    expect(Object.keys(providers)).toEqual(['custom'])
+    expect(providers.custom).toMatchObject({
       api: 'openai-completions',
-      apiKeyEnv: 'TOKAMAK_API_KEY',
+      baseURLEnv: 'CODE_AIO_LLM_BASE_URL',
+      apiKeyEnv: 'CODE_AIO_LLM_API_KEY',
       defaultContextWindow: { __jsExpr: 'Number(process.env.CODE_AIO_CONTEXT_WINDOW ?? 200000)' },
       streamIdleTimeoutMs: 172800000,
     })
-    expect(providers.tokamak?.modelListing).toEqual({ refreshIntervalMs: 600000, timeoutMs: 15000, preferredDefaults: ['tokamak/auto'], exclude: ['openai/gpt-image-*'] })
-    expect(providers.tokamak?.models).toBeUndefined()
+    expect(providers.custom?.modelListing).toEqual({ refreshIntervalMs: 600000, timeoutMs: 15000 })
+    expect(providers.custom?.models).toBeUndefined()
     expect(rows.find(row => row.id === 'system-prompt')?.config).toEqual({
       includeHarnessIdentity: false,
       includeRuntimeContext: false,

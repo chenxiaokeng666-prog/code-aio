@@ -42,7 +42,6 @@
     "@code-aio/code-aio-persona": "workspace:*",
     "@code-aio/code-aio-preset-square": "workspace:*",
     "@code-aio/code-aio-time-context": "workspace:*",
-    "@code-aio/code-aio-tokamak": "workspace:*",
     "@code-aio/code-aio-tool-fs": "workspace:*",
     "@code-aio/code-aio-tool-present": "workspace:*",
     "@code-aio/code-aio-tool-skill": "workspace:*",

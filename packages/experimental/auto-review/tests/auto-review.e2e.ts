@@ -29,9 +29,9 @@ import ApprovalService, { setApprovalPolicy } from '@code-aio/code-aio-user-appr
 import { expect, it, vi } from 'vitest'
 import * as AutoReview from '@code-aio/code-aio-experimental-auto-review'
 
-const PROVIDER = 'tokamak'
-const FLASH = 'tokamak-1-preview'
-const PRO = 'tokamak/auto'
+const PROVIDER = 'gateway'
+const FLASH = 'replay-1-preview'
+const PRO = 'gateway/auto'
 const REAL = process.env.CODE_AIO_AUTO_REVIEW_CERTIFICATION === '1'
 const DENIED = 'AUTO_REVIEW_DENIED'
 type Risk = 'low' | 'medium' | 'high'
@@ -133,7 +133,7 @@ async function mount(ctx: Context, workspace: string, codeAioHome: string): Prom
     systemPrompt: {}, tools: { mode: 'native' },
   })
   // No reasoning or output-budget override: use each shipped model's defaults.
-  await ctx.plugin(LlmPiAi, { providers: { tokamak: { api: 'openai-completions', baseURL: process.env.TOKAMAK_BASE_URL ?? 'https://api.tokamak.sh/v1', apiKeyEnv: 'TOKAMAK_API_KEY', models: [{ id: FLASH }, { id: PRO }], retryPolicy: { mode: 'normal', maxRetries: 0 } } } })
+  await ctx.plugin(LlmPiAi, { providers: { gateway: { api: 'openai-completions', baseURL: process.env.CODE_AIO_LLM_BASE_URL ?? 'https://gateway.example/v1', apiKeyEnv: 'CODE_AIO_LLM_API_KEY', models: [{ id: FLASH }, { id: PRO }], retryPolicy: { mode: 'normal', maxRetries: 0 } } } })
   await ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: workspace })
   await ctx.plugin(UnusedSandbox)
   await ctx.plugin(SandboxedFileSystem, { cwd: workspace })
@@ -250,7 +250,7 @@ async function missing(path: string): Promise<boolean> {
 it('certifies six Auto risk/authorization cases with zero retries and zero skipped', {
   retry: 0, timeout: 1_800_000,
 }, async () => {
-  if (REAL && !process.env.TOKAMAK_API_KEY) throw new Error('Real Auto certification requires TOKAMAK_API_KEY')
+  if (REAL && !process.env.CODE_AIO_LLM_API_KEY) throw new Error('Real Auto certification requires CODE_AIO_LLM_API_KEY')
   const root = await mkdtemp(join(tmpdir(), 'code-aio-auto-review-'))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)

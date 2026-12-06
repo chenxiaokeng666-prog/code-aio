@@ -17,7 +17,10 @@ export function apply(ctx: Context, config: Config): void {
     table.push({
       kind: 'global',
       name: ONBOARDING_CONFIG_GLOBAL,
-      value: { credentialOnboarding: config.credentialOnboarding, onboardingRoute: config.onboardingRoute },
+      value: {
+        credentialOnboarding: config.credentialOnboarding,
+        ...config.onboardingRoute === undefined ? {} : { onboardingRoute: config.onboardingRoute },
+      },
     })
   })
 }

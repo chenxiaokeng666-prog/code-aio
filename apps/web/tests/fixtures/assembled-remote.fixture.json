@@ -39,8 +39,8 @@
           "schema": {},
           "value": {
             "providers": {
-              "tokamak": {
-                "apiKeyEnv": "TOKAMAK_API_KEY"
+              "replay": {
+                "apiKeyEnv": "CODE_AIO_LLM_API_KEY"
               }
             }
           },
@@ -54,7 +54,7 @@
   "credentialsDescribe": {
     "ok": true,
     "value": {
-      "TOKAMAK_API_KEY": {
+      "CODE_AIO_LLM_API_KEY": {
         "configured": true,
         "source": "file",
         "writable": true
@@ -65,22 +65,22 @@
     "ok": true,
     "value": {
       "default": {
-        "provider": "tokamak-official",
-        "model": "tokamak-1-preview"
+        "provider": "replay-official",
+        "model": "replay-1-preview"
       },
       "routableProviders": [
-        "tokamak-official",
+        "replay-official",
         "openai",
         "acme-gateway"
       ],
       "groups": [
         {
-          "id": "tokamak-official",
-          "name": "Tokamak",
+          "id": "replay-official",
+          "name": "Replay",
           "models": [
             {
-              "id": "tokamak-1-preview",
-              "name": "Tokamak 1 Preview",
+              "id": "replay-1-preview",
+              "name": "Replay 1 Preview",
               "description": "快速响应",
               "reasoning": {
                 "efforts": [
@@ -101,8 +101,8 @@
               }
             },
             {
-              "id": "tokamak-1-pro",
-              "name": "Tokamak 1 Pro",
+              "id": "replay-1-pro",
+              "name": "Replay 1 Pro",
               "description": "复杂任务",
               "reasoning": {
                 "efforts": [

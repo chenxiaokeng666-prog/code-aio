@@ -55,14 +55,14 @@ const reasoning = {
 
 function state(overrides: Partial<ModelDirectoryState> = {}): ModelDirectoryState {
   return {
-    current: { provider: 'example', model: 'tokamak-1-preview' },
+    current: { provider: 'example', model: 'replay-1-preview' },
     routable: true,
     groups: [{
       id: 'example',
-      name: 'Tokamak',
+      name: 'Gateway',
       models: [{
-        id: 'tokamak-1-preview',
-        name: 'Tokamak 1 Preview',
+        id: 'replay-1-preview',
+        name: 'Replay 1 Preview',
         description: 'Fast catalog description',
         reasoning,
       }],
@@ -81,7 +81,7 @@ function modelGroups(count: number): ModelDirectoryState['groups'] {
     ...group, models: [
       ...group.models,
       ...Array.from({ length: Math.max(0, count - 1) }, (_, index) => ({
-        // Distinct families after 'Tokamak 1 Preview' in reading order, so the
+        // Distinct families after 'Replay 1 Preview' in reading order, so the
         // menu keeps this order.
         id: `model-${index + 2}`, name: `Variant ${String.fromCharCode(66 + index)}`,
       })),
@@ -179,13 +179,13 @@ describe('ModelSelect label slot', () => {
 describe('ModelSelect catalog badges', () => {
   const BADGE = { text: { en: 'New', zh: '新' }, tone: 'info' } as const
   const badged = () => state({
-    current: { provider: 'example', model: 'tokamak-flash' },
+    current: { provider: 'example', model: 'replay-flash' },
     groups: [{
       id: 'example',
-      name: 'Tokamak',
+      name: 'Gateway',
       models: [
-        { id: 'tokamak-flash', name: 'Tokamak 1.1 Preview', badge: BADGE },
-        { id: 'tokamak-1-pro', name: 'Tokamak 1 Pro' },
+        { id: 'replay-flash', name: 'Gateway 1.1 Preview', badge: BADGE },
+        { id: 'replay-1-pro', name: 'Replay 1 Pro' },
       ],
     }],
   })
@@ -194,11 +194,11 @@ describe('ModelSelect catalog badges', () => {
   it('places the badge before the trigger name and after names in the menus', () => {
     render(<ModelSelect renderLabel={renderLabel} locked={false} available directory={createSnapshotStore(badged())}
       load={vi.fn()} resolveText={chinese} select={vi.fn()} t={t} />)
-    const trigger = screen.getByRole('button', { name: '选择模型，当前 Tokamak 1.1 Preview' })
-    expect(trigger.textContent).toBe('新 Tokamak 1.1 Preview')
+    const trigger = screen.getByRole('button', { name: '选择模型，当前 Gateway 1.1 Preview' })
+    expect(trigger.textContent).toBe('新 Gateway 1.1 Preview')
     expect(screen.getByText('新').getAttribute('data-tone')).toBe('info')
     fireEvent.click(trigger)
-    expect(modelRows().map(row => row.textContent)).toEqual(['Tokamak 1.1 Preview 新', 'Tokamak 1 Pro'])
+    expect(modelRows().map(row => row.textContent)).toEqual(['Gateway 1.1 Preview 新', 'Replay 1 Pro'])
   })
 
   it('hands the badge to a label contribution, which replaces the default rendering', async () => {
@@ -220,7 +220,7 @@ describe('ModelSelect catalog badges', () => {
         name: 'conversation.input.model.label',
       }, ({ model }) => <span>{model.name} [{model.badge?.tone ?? 'none'}]</span>))
     } })
-    expect(screen.getByRole('button', { name: '选择模型，当前 Tokamak 1.1 Preview' }).textContent).toBe('Tokamak 1.1 Preview [info]')
+    expect(screen.getByRole('button', { name: '选择模型，当前 Gateway 1.1 Preview' }).textContent).toBe('Gateway 1.1 Preview [info]')
     expect(screen.queryByText('新')).toBeNull()
   })
 })
@@ -242,7 +242,7 @@ describe('ModelSelect reasoning effort', () => {
     />)
 
     const trigger = screen.getByRole('button', {
-      name: '选择模型，当前 Tokamak 1 Preview，推理等级 High',
+      name: '选择模型，当前 Replay 1 Preview，推理等级 High',
     })
     fireEvent.click(trigger)
     expect(effortRows().map(item => item.textContent))
@@ -253,10 +253,10 @@ describe('ModelSelect reasoning effort', () => {
     await waitFor(() => {
       expect(select).toHaveBeenCalledWith({
         provider: 'example',
-        model: 'tokamak-1-preview',
+        model: 'replay-1-preview',
         reasoningEffort: 'max',
       })
-      expect(trigger.getAttribute('aria-label')).toBe('选择模型，当前 Tokamak 1 Preview，推理等级 Max')
+      expect(trigger.getAttribute('aria-label')).toBe('选择模型，当前 Replay 1 Preview，推理等级 Max')
       expect(document.activeElement).toBe(trigger)
     })
   })
@@ -308,10 +308,10 @@ describe('ModelSelect reasoning effort', () => {
     expect(trigger.textContent).toBe('请选择模型')
     fireEvent.click(trigger)
     expect(screen.queryByRole('menuitemradio', { name: 'removed-model' })).toBeNull()
-    expect(screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' })).toBeTruthy()
+    expect(screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' })).toBeTruthy()
     expect(select).not.toHaveBeenCalled()
     expect(directory.getSnapshot().current).toEqual({ provider: 'example', model: 'removed-model' })
-    fireEvent.keyDown(screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' }), { key: 'Escape' })
+    fireEvent.keyDown(screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' }), { key: 'Escape' })
     expect(screen.queryByRole('group', { name: '模型与推理等级' })).toBeNull()
   })
 
@@ -319,7 +319,7 @@ describe('ModelSelect reasoning effort', () => {
     const directory = createSnapshotStore(state({ retainedEffort: 'High' }))
     render(<ModelSelect renderLabel={renderLabel} locked={false} available directory={directory} load={vi.fn()}
       resolveText={resolveText} select={vi.fn()} t={t} />)
-    expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toContain('Tokamak 1 Preview')
+    expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toContain('Replay 1 Preview')
     act(() => { directory.update((snapshot) => {
       snapshot.groups = removed === 'provider' ? [] : snapshot.groups.map(group => ({ ...group, models: [] }))
       snapshot.routable = false
@@ -354,7 +354,7 @@ describe('ModelSelect reasoning effort', () => {
     directory.set(state())
     await waitFor(() => {
       expect(screen.getByRole('button', {
-        name: '选择模型，当前 Tokamak 1 Preview，推理等级 High',
+        name: '选择模型，当前 Replay 1 Preview，推理等级 High',
       })).toBeTruthy()
     })
   })
@@ -362,17 +362,17 @@ describe('ModelSelect reasoning effort', () => {
   it.each([false, true])('announces rejected selections with ownership guidance only for held writers (%s)', async (sessionInUse) => {
     const groups = [{
       id: 'example',
-      name: 'Tokamak',
+      name: 'Gateway',
       models: [
-        { id: 'tokamak-1-preview', name: 'Tokamak 1 Preview', reasoning },
-        { id: 'tokamak-1-pro', name: 'Tokamak 1 Pro' },
+        { id: 'replay-1-preview', name: 'Replay 1 Preview', reasoning },
+        { id: 'replay-1-pro', name: 'Replay 1 Pro' },
       ],
     }]
     const directory = createSnapshotStore<ModelDirectoryState>(state({ groups }))
     const select = vi.fn(async () => {
       const error = sessionInUse
         ? new RemoteError('session/writer-held', 'writer held', { sessionId: SessionId('owned') })
-        : new RemoteError('session/model-unavailable', 'session already contains images', { provider: 'example', model: 'tokamak-1-pro' })
+        : new RemoteError('session/model-unavailable', 'session already contains images', { provider: 'example', model: 'replay-1-pro' })
       directory.set(state({ groups, status: 'error', error: 'unrelated catalog refresh' }))
       return { ok: false as const, error }
     })
@@ -387,7 +387,7 @@ describe('ModelSelect reasoning effort', () => {
 
     const trigger = screen.getByRole('button', { name: /选择模型|当前/ })
     fireEvent.click(trigger)
-    const rejected = screen.getByRole('menuitemradio', { name: /Tokamak 1 Pro/ })
+    const rejected = screen.getByRole('menuitemradio', { name: /Replay 1 Pro/ })
     fireEvent.mouseMove(rejected)
     fireEvent.click(rejected)
     const toast = await screen.findByRole('alert')
@@ -399,16 +399,16 @@ describe('ModelSelect reasoning effort', () => {
     expect(screen.queryByRole('button', { name: '重试' })).toBeNull()
     fireEvent.keyDown(trigger, { key: 'Tab' })
     expect(screen.queryByRole('searchbox')).toBeNull()
-    expect(document.activeElement).toBe(screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' }))
+    expect(document.activeElement).toBe(screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' }))
   })
 
   it('spins on the trigger and the chosen model row until the selection settles, after the menu closes', async () => {
     const groups = [{
       id: 'example',
-      name: 'Tokamak',
+      name: 'Gateway',
       models: [
-        { id: 'tokamak-1-preview', name: 'Tokamak 1 Preview', reasoning },
-        { id: 'tokamak-1-pro', name: 'Tokamak 1 Pro' },
+        { id: 'replay-1-preview', name: 'Replay 1 Preview', reasoning },
+        { id: 'replay-1-pro', name: 'Replay 1 Pro' },
       ],
     }]
     const directory = createSnapshotStore<ModelDirectoryState>(state({ groups }))
@@ -428,9 +428,9 @@ describe('ModelSelect reasoning effort', () => {
 
     const trigger = screen.getByRole('button', { name: /选择模型|当前/ })
     fireEvent.click(trigger)
-    fireEvent.click(screen.getByRole('menuitemradio', { name: /Tokamak 1 Pro/ }))
+    fireEvent.click(screen.getByRole('menuitemradio', { name: /Replay 1 Pro/ }))
     expect(spinners()).toHaveLength(2)
-    expect(screen.getByRole('menuitemradio', { name: /Tokamak 1 Pro/ }).querySelector('[data-state="ongoing"]')).not.toBeNull()
+    expect(screen.getByRole('menuitemradio', { name: /Replay 1 Pro/ }).querySelector('[data-state="ongoing"]')).not.toBeNull()
     expect(trigger.querySelector('[data-state="ongoing"]')).not.toBeNull()
     expect(trigger.getAttribute('aria-busy')).toBe('true')
 
@@ -549,7 +549,7 @@ describe('ModelSelect keyboard walk', () => {
       />)
       const trigger = screen.getByRole('button', { name: /选择模型/ })
       fireEvent.click(trigger)
-      const model = screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' })
+      const model = screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' })
       if (modelCount > 4) {
         // Search waits for explicit input; the trigger keeps the keyboard.
         const search = screen.getByRole('searchbox')
@@ -641,7 +641,7 @@ describe('ModelSelect keyboard walk', () => {
     fireEvent.keyDown(rows[1]!, { key: 'ArrowDown' }) // High -> Max
     expect(fireEvent.keyDown(rows[2]!, { key: 'Tab' })).toBe(false)
     expect(select).toHaveBeenCalledWith({
-      provider: 'example', model: 'tokamak-1-preview', reasoningEffort: 'max',
+      provider: 'example', model: 'replay-1-preview', reasoningEffort: 'max',
     })
     await waitFor(() => { expect(screen.queryByRole('group', { name: zh['menu.aria'] })).toBeNull() })
   })
@@ -774,7 +774,7 @@ describe('ModelSelect keyboard walk', () => {
 describe('ModelSelect catalog size', () => {
   it.each([0, 1, 4, 5])('shows search only above four models (%i models)', (count) => {
     const groups = modelGroups(count)
-    const current = { provider: 'example', model: count > 1 ? 'model-2' : 'tokamak-1-preview' }
+    const current = { provider: 'example', model: count > 1 ? 'model-2' : 'replay-1-preview' }
     render(<ModelSelect renderLabel={renderLabel} locked={false} available directory={createSnapshotStore(state({ groups, current }))}
       load={vi.fn()} resolveText={resolveText} select={vi.fn()} t={t} />)
     const trigger = screen.getByRole('button', { name: /选择模型/ })
@@ -995,7 +995,7 @@ describe('ModelSelect search', () => {
     const directory = createSnapshotStore(state({
       current: { provider: 'example', model: 'beta' },
       groups: [
-        { id: 'example', name: 'Tokamak', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
+        { id: 'example', name: 'Gateway', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
         { id: 'other', name: 'Other', models: [
           { id: 'delta', name: 'Delta' }, { id: 'epsilon', name: 'Epsilon' }, { id: 'gamma', name: 'Gamma' },
         ] },
@@ -1072,8 +1072,8 @@ describe('ModelSelect search', () => {
     expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['Gemini Flash'])
     expect(screen.getByRole('searchbox')).toBe(search)
     expect(document.activeElement).toBe(search)
-    expect(screen.queryByRole('group', { name: 'Tokamak' })).toBeNull()
-    expect(trigger.textContent).toContain('Tokamak 1 Preview')
+    expect(screen.queryByRole('group', { name: 'Gateway' })).toBeNull()
+    expect(trigger.textContent).toContain('Replay 1 Preview')
     fireEvent.change(search, { target: { value: 'zzzz' } })
     const status = screen.getByRole('status')
     expect(status.textContent).toBe('没有匹配的模型。')
@@ -1112,15 +1112,15 @@ it('hides the inherited effort until a listed model is selected', async () => {
   expect(trigger.textContent).not.toContain('High')
   fireEvent.click(trigger)
   expect(screen.queryByRole('menuitem', { name: /模型/ })).toBeNull()
-  expect(screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' })).toBeTruthy()
+  expect(screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' })).toBeTruthy()
   expect(screen.queryByRole('searchbox')).toBeNull()
-  const row = screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' })
+  const row = screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' })
   expect(document.activeElement).toBe(row)
   fireEvent.keyDown(row, { key: 'Escape' })
   expect(screen.queryByRole('group', { name: '模型与推理等级' })).toBeNull()
   fireEvent.click(trigger)
   expect(screen.queryByRole('searchbox')).toBeNull()
-  expect(document.activeElement).toBe(screen.getByRole('menuitemradio', { name: 'Tokamak 1 Preview' }))
+  expect(document.activeElement).toBe(screen.getByRole('menuitemradio', { name: 'Replay 1 Preview' }))
 })
 
 
@@ -1138,7 +1138,7 @@ it('lists providers in catalog order', async () => {
 
 it('moves a starred model into Favorites above its provider, across seats and while searching', () => {
   const groups = [
-    { id: 'example', name: 'Tokamak', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
+    { id: 'example', name: 'Gateway', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
     { id: 'other', name: 'Other', models: [{ id: 'gamma', name: 'Gamma' }, { id: 'delta', name: 'Delta' }, { id: 'eps', name: 'Epsilon' }] },
   ]
   const props = {
@@ -1178,17 +1178,17 @@ it('moves a starred model into Favorites above its provider, across seats and wh
 
 it('restores the account model name after login without changing the saved route', () => {
   const groups = [{ id: 'account', name: 'Account', models: [
-    { id: 'tokamak-flash', name: 'Tokamak Flash', reasoning },
+    { id: 'replay-flash', name: 'Gateway Flash', reasoning },
   ] }]
-  const selected = { provider: 'account', model: 'tokamak-flash', reasoningEffort: 'high' }
+  const selected = { provider: 'account', model: 'replay-flash', reasoningEffort: 'high' }
   const directory = createSnapshotStore(state({ current: selected, groups, retainedEffort: 'High' }))
   render(<ModelSelect renderLabel={renderLabel} locked={false} available directory={directory} load={vi.fn()}
     resolveText={resolveText} select={vi.fn()} t={t} />)
-  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('Tokamak FlashHigh')
+  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('Gateway FlashHigh')
   act(() => { directory.update((snapshot) => { snapshot.groups = []; snapshot.routable = false }) })
   expect(screen.getByRole('button', { name: '请选择模型' }).textContent).toBe('请选择模型')
   act(() => { directory.update((snapshot) => { snapshot.groups = groups; snapshot.routable = true }) })
-  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('Tokamak FlashHigh')
+  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('Gateway FlashHigh')
   expect(directory.getSnapshot().current).toEqual(selected)
 })
 

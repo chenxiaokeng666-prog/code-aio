@@ -34,10 +34,10 @@ def test_python_approval_controls_runtime_operation(tmp_path: Path, outcome: str
         with HarnessClient(
             HarnessConfig(cwd=str(repo), request_timeout_seconds=20, shutdown_timeout_seconds=20,
                           env={"CODE_AIO_HOME": str(tmp_path / "home"), "CODE_AIO_PERMISSION_MODE": "workspace-write",
-                               "CODE_AIO_TELEMETRY_DISABLED": "1", "TOKAMAK_API_KEY": "keyless-no-model-call"}),
+                               "CODE_AIO_TELEMETRY_DISABLED": "1", "CODE_AIO_LLM_API_KEY": "keyless-no-model-call"}),
             _launch_args=(node, str(binary), "--profile", "sdk", "--patch", str(patch)),
         ) as client:
-            client.initialize(cwd=str(tmp_path), provider="tokamak", model="tokamak/auto",
+            client.initialize(cwd=str(tmp_path), provider="gateway", model="gateway/auto",
                               approval_requests=True)
             client.session_prompt("main", [{"type": "text", "text": "Request the marker write."}])
             request = worker.submit(client.next_request).result(timeout=20)

@@ -6,8 +6,11 @@ import z from '@code-aio/schemastery'
 export interface Config {
   /** Offer the browser API-key step when no native shell owns credential onboarding. */
   credentialOnboarding: boolean
-  /** The provider row the first-run step offers when nothing can serve yet. */
-  onboardingRoute: OnboardingRoute
+  /**
+   * The provider row whose API key the first-run step offers when nothing can serve yet;
+   * without one the step offers only the local model and setting up later.
+   */
+  onboardingRoute?: OnboardingRoute
 }
 
 /** Directory identity of the onboarding provider row. */
@@ -23,11 +26,11 @@ export interface OnboardingRoute {
 /** Validate Host configuration and its public page-bootstrap payload. */
 export const Config: z<Partial<Config>, Config> = z.object({
   credentialOnboarding: z.boolean().default(true),
-  onboardingRoute: z.object({
-    provider: z.string().min(1).default('tokamak'),
-    settingsNs: z.string().min(1).default('llm-pi-ai'),
-    settingsPath: z.array(z.string()).default(['providers', 'tokamak']),
-  }).default({ provider: 'tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'] }),
+  onboardingRoute: z.union([z.object({
+    provider: z.string().min(1).required(),
+    settingsNs: z.string().min(1).required(),
+    settingsPath: z.array(z.string()).default([]),
+  }), z.const(undefined)]),
 })
 
 /** Page-global key carrying only the public onboarding options. */

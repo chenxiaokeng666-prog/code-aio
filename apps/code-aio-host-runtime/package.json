@@ -123,7 +123,6 @@
     "@code-aio/code-aio-terminal-bash": "workspace:*",
     "@code-aio/code-aio-time-context": "workspace:*",
     "@code-aio/code-aio-timeout": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-token-meter": "workspace:*",
     "@code-aio/code-aio-tool-agent-team": "workspace:*",
     "@code-aio/code-aio-tool-ask-user": "workspace:*",

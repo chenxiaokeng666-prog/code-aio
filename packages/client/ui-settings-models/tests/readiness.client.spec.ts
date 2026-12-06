@@ -86,6 +86,12 @@ describe('onboardingReadiness', () => {
     expect(onboardingReadiness(state(), ROUTE)).toEqual({ kind: 'credential-missing' })
   })
 
+  it('reports no provider when nothing can serve and no API-key route is configured', () => {
+    expect(onboardingReadiness(state({ rows: [] }), undefined)).toEqual({ kind: 'no-provider' })
+    expect(onboardingReadiness(state(), undefined)).toEqual({ kind: 'no-provider' })
+    expect(onboardingReadiness(state({ rows: [row(), otherRow()] }), undefined)).toEqual({ kind: 'provider-ready' })
+  })
+
   it('ends onboarding once any other registered provider can serve requests', () => {
     expect(onboardingReadiness(state({ rows: [row(), otherRow()] }), ROUTE)).toEqual({ kind: 'provider-ready' })
     // A provider the user cannot reach yet leaves the prompt in place.

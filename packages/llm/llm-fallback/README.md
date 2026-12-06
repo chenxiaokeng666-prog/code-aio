@@ -30,8 +30,8 @@ Mount it next to [llm-retry](../llm-retry/README.md) in any composition that run
   name: '@code-aio/code-aio-llm-fallback'
   config:
     chain:
-      - provider: tokamak
-        model: openai/gpt-6.1
+      - provider: openai
+        model: gpt-6.1
       - provider: llama-cpp
         model: default
     cooldownSeconds: 300

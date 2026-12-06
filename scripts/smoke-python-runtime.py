@@ -32,9 +32,8 @@ if TYPE_CHECKING:
 
 
 EXPECTED_TEXT = "runtime smoke ok"
-# The shipped `tokamak` route lists router models over the OpenAI API, which the Messages mock does not serve.
-# `tokamak/auto` is the SDK's default model, which the unmodified examples request.
-SMOKE_MODELS = ("smoke-model", "resumed-smoke-model", "tokamak/auto")
+# The shipped `gateway` route lists router models over the OpenAI API, which the Messages mock does not serve.
+SMOKE_MODELS = ("smoke-model", "resumed-smoke-model")
 # A pi-ai catalog model with in-history system-prompt and tool updates.
 UPDATE_PROVIDER = "anthropic"
 UPDATE_MODEL = "claude-opus-4-8"
@@ -316,26 +315,26 @@ def write_mcp_patch(root: Path, sessions: Path, server_script: Path) -> Path:
 
 
 def smoke_route(models: list[dict[str, object]]) -> dict[str, object]:
-    """Point the `tokamak` route at the Messages mock that TOKAMAK_BASE_URL names."""
-    return {"api": "anthropic-messages", "baseURLEnv": "TOKAMAK_BASE_URL", "apiKeyEnv": "TOKAMAK_API_KEY", "models": models}
+    """Point the `gateway` route at the Messages mock that CODE_AIO_LLM_BASE_URL names."""
+    return {"api": "anthropic-messages", "baseURLEnv": "CODE_AIO_LLM_BASE_URL", "apiKeyEnv": "CODE_AIO_LLM_API_KEY", "models": models}
 
 
 def update_route_row() -> dict[str, object]:
-    """Serve the catalog model whose mid-conversation updates a configured `tokamak` model cannot declare."""
+    """Serve the catalog model whose mid-conversation updates a configured `gateway` model cannot declare."""
     return {"id": "llm-pi-ai", "config": {"providers": {UPDATE_PROVIDER: {
-        "api": "anthropic-messages", "baseURLEnv": "TOKAMAK_BASE_URL", "apiKeyEnv": "TOKAMAK_API_KEY",
+        "api": "anthropic-messages", "baseURLEnv": "CODE_AIO_LLM_BASE_URL", "apiKeyEnv": "CODE_AIO_LLM_API_KEY",
     }}}}
 
 
 def write_smoke_route(code_aio_home: Path) -> Path:
-    """Serve the mock's models through the `tokamak` route in every profile this home boots.
+    """Serve the mock's models through the `gateway` route in every profile this home boots.
 
     The home-level patch outranks profile layers; scenario `--patch` overlays outrank it.
     """
     code_aio_home.mkdir(parents=True, exist_ok=True)
     path = code_aio_home / "cordis.patch.yml"
     path.write_text(json.dumps([
-        {"id": "llm-pi-ai", "config": {"providers": {"tokamak": smoke_route(
+        {"id": "llm-pi-ai", "config": {"providers": {"gateway": smoke_route(
             [{"id": model, "input": ["text", "image"]} for model in SMOKE_MODELS],
         )}}},
     ], indent=2))
@@ -1052,7 +1051,7 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
             patch.write_text(json.dumps(patch_rows))
             first = len(MockModelHandler.requests)
             with CodeAio(
-                provider="tokamak", model="smoke-model", cwd=str(root),
+                provider="gateway", model="smoke-model", cwd=str(root),
                 code_aio_bin=str(executable), code_aio_home=str(home), patches=(str(patch),),
                 api_key="sk-keyless-smoke", base_url=base_url,
                 env={"CODE_AIO_PERMISSION_MODE": "danger-full-access", "CODE_AIO_TELEMETRY_DISABLED": "1", "CODE_AIO_RESOURCE_CACHE": str(cache),
@@ -1131,7 +1130,7 @@ def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> No
         write_smoke_route(home)
         environment = {"PATH": "", "CODE_AIO_RESOURCE_CACHE": str(cache),
                        "CODE_AIO_PERMISSION_MODE": "workspace-write", "CODE_AIO_TELEMETRY_DISABLED": "1"}
-        config = dict(provider="tokamak", model="smoke-model", cwd=str(root),
+        config = dict(provider="gateway", model="smoke-model", cwd=str(root),
                       code_aio_bin=str(executable), code_aio_home=str(home), env=environment,
                       api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60)
         with ThreadPoolExecutor(max_workers=2) as worker:
@@ -1165,8 +1164,8 @@ def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> No
         example = Path(__file__).resolve().parent.parent / "python/sdk/examples/manage_plugins.py"
         example_home = root / "example-home"
         write_smoke_route(example_home)
-        example_environment = {**os.environ, **environment, "TOKAMAK_BASE_URL": base_url,
-                               "TOKAMAK_API_KEY": "sk-keyless-smoke"}
+        example_environment = {**os.environ, **environment, "CODE_AIO_LLM_BASE_URL": base_url,
+                               "CODE_AIO_LLM_API_KEY": "sk-keyless-smoke"}
         example_args = [sys.executable, str(example), "--code-aio-home", str(example_home),
                         "--workspace", str(root), "--code-aio-bin", str(executable)]
         for decision, expected in (("n", "plugin installation rejected"), ("y", "plugin installation saved")):
@@ -1235,7 +1234,7 @@ def smoke_sdk_office(executable: Path) -> None:
                        "imageInput": str(documents["pptx"]), "imageOutput": str(root / "node-pptx")},
         }]}]))
         with CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_bin=str(relocated),
@@ -1339,12 +1338,12 @@ def smoke_sdk_live() -> None:
     """Run a real-model, tool-using two-turn task through installed wheels."""
     from code_aio import CodeAio
 
-    api_key = os.environ.get("TOKAMAK_API_KEY")
-    base_url = os.environ.get("TOKAMAK_BASE_URL")
+    api_key = os.environ.get("CODE_AIO_LLM_API_KEY")
+    base_url = os.environ.get("CODE_AIO_LLM_BASE_URL")
     if not api_key:
-        raise AssertionError("sdk-live requires TOKAMAK_API_KEY")
+        raise AssertionError("sdk-live requires CODE_AIO_LLM_API_KEY")
     if not base_url:
-        raise AssertionError("sdk-live requires an explicit TOKAMAK_BASE_URL")
+        raise AssertionError("sdk-live requires an explicit CODE_AIO_LLM_BASE_URL")
 
     with tempfile.TemporaryDirectory(prefix="code-aio-sdk-live-") as temporary:
         root = Path(temporary).resolve()
@@ -1359,8 +1358,8 @@ def smoke_sdk_live() -> None:
             f"Then reply with exactly {LIVE_API_SENTINEL}.\n{marker}"
         )
         with CodeAio(
-            provider="tokamak",
-            model="tokamak-1-preview",
+            provider="gateway",
+            model="replay-1-preview",
             cwd=str(root),
             code_aio_home=str(code_aio_home),
             env={
@@ -1457,7 +1456,7 @@ def smoke_sdk_default(base_url: str) -> None:
         write_smoke_route(code_aio_home)
         sessions = code_aio_home / "sessions"
         with CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_home=str(code_aio_home),
@@ -1479,7 +1478,7 @@ def smoke_sdk_default(base_url: str) -> None:
         # The installed runtime starts with an empty PATH; no checkout or global pnpm can satisfy the tool.
         before = (code_aio_home / "profiles/sdk/package.json").read_bytes()
         with CodeAio(
-            provider="tokamak", model="smoke-model", cwd=str(root), code_aio_home=str(code_aio_home),
+            provider="gateway", model="smoke-model", cwd=str(root), code_aio_home=str(code_aio_home),
             env={"CODE_AIO_PERMISSION_MODE": "danger-full-access", "CODE_AIO_TELEMETRY_DISABLED": "1", "PATH": "",
                  "CODE_AIO_PRIMARY_RUNTIME": "", "CODE_AIO_RESOURCE_CACHE": str(root / "empty-resource-cache")},
             api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
@@ -1504,7 +1503,7 @@ def smoke_sdk_custom(base_url: str, executable: Path) -> None:
             sessions = code_aio_home / "sessions"
             patch = write_advanced_profile_patch(root, "custom.patch.yml", sessions, mode)
             with CodeAio(
-                provider="tokamak",
+                provider="gateway",
                 model="smoke-model",
                 cwd=str(root),
                 code_aio_bin=str(executable),
@@ -1549,7 +1548,7 @@ def smoke_sdk_minimal(
             ]))
             patches = (str(patch),)
         with CodeAio(
-            provider=UPDATE_PROVIDER if in_history else "tokamak",
+            provider=UPDATE_PROVIDER if in_history else "gateway",
             model=UPDATE_MODEL if in_history else "smoke-model",
             cwd=str(root),
             code_aio_bin=str(executable),
@@ -1648,7 +1647,7 @@ def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
             {"id": "tool-fs-search", "config": {"sampleOverCapGlobResults": False}},
         ])
         with CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_bin=str(executable),
@@ -1679,7 +1678,7 @@ def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
         sessions = code_aio_home / "sessions"
         patch = write_profile_patch(root, "spawn-node.patch.yml", sessions, [])
         with CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_bin=str(executable),
@@ -1713,7 +1712,7 @@ def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
         patch = write_mcp_patch(root, sessions, server_script)
         discovery_log = server_script.with_suffix(".log")
         with CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_bin=None if executable is None else str(executable),
@@ -1799,7 +1798,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             raise AssertionError(f"code-aio plugin did not activate the external bundle: {manifest}")
 
         harness = CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_home=str(code_aio_home),
@@ -1867,7 +1866,7 @@ def smoke_sdk_snapshot_mode(
             }]},
         ])
         with CodeAio(
-            provider="tokamak",
+            provider="gateway",
             model="smoke-model",
             cwd=str(root),
             code_aio_bin=str(executable),
@@ -1979,7 +1978,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
 
         def connect(model: str = "smoke-model") -> CodeAio:
             return CodeAio(
-                provider="tokamak",
+                provider="gateway",
                 model=model,
                 cwd=str(root),
                 code_aio_bin=str(executable),
@@ -2073,7 +2072,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
             if record.get("type") == "model/selection"
         ]
         if selection_events != [{"type": "model/selection", "data": {
-            "provider": "tokamak", "model": "resumed-smoke-model",
+            "provider": "gateway", "model": "resumed-smoke-model",
         }}]:
             raise AssertionError(f"resume did not persist the initialized model: {selection_events}")
         if requests[0].get("model") != "resumed-smoke-model":
@@ -2115,7 +2114,7 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
 
         def connect() -> CodeAio:
             return CodeAio(
-                provider="tokamak", model="smoke-model", cwd=str(root),
+                provider="gateway", model="smoke-model", cwd=str(root),
                 code_aio_bin=str(executable), code_aio_home=str(code_aio_home),
                 patches=(str(base_patch), str(patch)),
                 env={"CODE_AIO_PERMISSION_MODE": "danger-full-access", "CODE_AIO_TELEMETRY_DISABLED": "1"},
@@ -2193,8 +2192,8 @@ def smoke_direct(base_url: str, executable: Path) -> None:
             "CODE_AIO_HOME": str(code_aio_home),
             "CODE_AIO_PERMISSION_MODE": "danger-full-access",
             "CODE_AIO_TELEMETRY_DISABLED": "1",
-            "TOKAMAK_API_KEY": "sk-keyless-smoke",
-            "TOKAMAK_BASE_URL": base_url,
+            "CODE_AIO_LLM_API_KEY": "sk-keyless-smoke",
+            "CODE_AIO_LLM_BASE_URL": base_url,
         }
         peer = RuntimePeer(
             [str(executable), "--profile", "sdk", "--patch", str(patch)],
@@ -2202,7 +2201,7 @@ def smoke_direct(base_url: str, executable: Path) -> None:
             environment,
         )
         try:
-            peer.send({"jsonrpc": "2.0", "id": "initialize", "method": "initialize", "params": {"cwd": str(root), "provider": "tokamak", "model": "smoke-model"}})
+            peer.send({"jsonrpc": "2.0", "id": "initialize", "method": "initialize", "params": {"cwd": str(root), "provider": "gateway", "model": "smoke-model"}})
             peer.read_until(lambda message: message.get("id") == "initialize")
             peer.send({
                 "jsonrpc": "2.0",

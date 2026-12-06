@@ -8,7 +8,6 @@ import userQuestionsRemote from '@code-aio/code-aio-user-questions/remote'
 import commandsRemote from '@code-aio/code-aio-commands/remote'
 import agentTeamsRemote from '@code-aio/code-aio-agent-team/remote'
 export type {} from '@code-aio/code-aio-agent-team/remote'
-import accountRemote from '@code-aio/code-aio-api-account-controller/remote'
 import settingsControllerRemote from '@code-aio/code-aio-api-settings-controller/remote'
 import officeToPdfRemote from '@code-aio/code-aio-office-to-pdf/remote'
 import goalsRemote from '@code-aio/code-aio-goal/remote'
@@ -65,7 +64,6 @@ export type {} from '@code-aio/code-aio-user-questions/remote'
 export type {} from '@code-aio/code-aio-commands/remote'
 export type {} from '@code-aio/code-aio-web/remote'
 export type {} from '@code-aio/code-aio-api-settings-controller/remote'
-export type {} from '@code-aio/code-aio-api-account-controller/remote'
 export type {} from '@code-aio/code-aio-goal/remote'
 export type {} from '@code-aio/code-aio-schedule/remote'
 export type {} from '@code-aio/code-aio-office-to-pdf/remote'
@@ -203,7 +201,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
   const disposers: Array<() => Promise<void>> = []
   try {
     for (const contribution of [
-      productAnalyticsRemote, agentPresetsRemote, commandsRemote, agentTeamsRemote, settingsControllerRemote, accountRemote,
+      productAnalyticsRemote, agentPresetsRemote, commandsRemote, agentTeamsRemote, settingsControllerRemote,
       goalsRemote, llmRemote, dynamicRemote, scheduleRemote,
       pluginInventoryRemote, pluginI18nRemote, pluginManagerRemote, mcpManagerRemote, pluginMarketRemote, pluginRegistryProbeRemote,
       toolResultsRemote,

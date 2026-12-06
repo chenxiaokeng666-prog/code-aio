@@ -3,9 +3,9 @@
 - term: Status
 - definition: Pending
 - term: Provider
-- definition: tokamak-official
+- definition: replay-official
 - term: Model
-- definition: tokamak-1-preview
+- definition: replay-1-preview
 - term: Tool calls
 - definition: "0"
 
@@ -24,9 +24,9 @@
 - term: Status
 - definition: Pending
 - term: Provider
-- definition: tokamak-official
+- definition: replay-official
 - term: Model
-- definition: tokamak-1-preview
+- definition: replay-1-preview
 - term: Tool calls
 - definition: "1"
 - term: Result
@@ -38,9 +38,9 @@
 - term: Status
 - definition: Completed
 - term: Provider
-- definition: tokamak-official
+- definition: replay-official
 - term: Model
-- definition: tokamak-1-preview
+- definition: replay-1-preview
 - term: Tool calls
 - definition: "1"
 - term: Subtool calls

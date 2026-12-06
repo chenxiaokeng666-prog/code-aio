@@ -30,7 +30,7 @@ Resolve user-facing values through the snapshot instead of `process.env` wheneve
 import { launchEnvironmentOf } from '@code-aio/code-aio-launch-environment'
 
 declare const ctx: import('@code-aio/cordis').Context
-const endpoint = launchEnvironmentOf(ctx).get('TOKAMAK_BASE_URL')?.value
+const endpoint = launchEnvironmentOf(ctx).get('CODE_AIO_LLM_BASE_URL')?.value
 ```
 
 `get(name)` searches every layer, most trusted first. `getFrom(name, sources)` searches only the named layers without changing that trust order — a caller that must never accept a layer leaves it out of the list, so no future reordering can let it back in.
@@ -45,7 +45,7 @@ const endpoint = launchEnvironmentOf(ctx).get('TOKAMAK_BASE_URL')?.value
 | `<invocation cwd>/.env` | The project the harness was launched in, which the product trusts to configure its own agent |
 | `$CODE_AIO_HOME/.env` | The user's own machine-level defaults |
 
-Names match the way the platform matches them: exactly on POSIX, case-insensitively on Windows. A case-sensitive lookup on Windows would rank the wrong layer — a shell's `tokamak_api_key` and a project `.env`'s `TOKAMAK_API_KEY` are one variable to the OS.
+Names match the way the platform matches them: exactly on POSIX, case-insensitively on Windows. A case-sensitive lookup on Windows would rank the wrong layer — a shell's `openai_api_key` and a project `.env`'s `OPENAI_API_KEY` are one variable to the OS.
 
 ### When no launcher booted the tree
 

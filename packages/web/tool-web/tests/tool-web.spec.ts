@@ -1205,7 +1205,7 @@ describe('web tool admission per model step', () => {
     const fiber = await ctx.plugin(ToolWeb, {})
     const agent = { id: SessionId('web-search-admission') } as Agent
     await ctx.plugin(Object.assign((inner: Context) => { createScope(inner, agent) }, { inject: ['tools'] }))
-    const selection: ModelSelection = { provider: setup.route ?? 'tokamak', model: 'tokamak-1-preview' }
+    const selection: ModelSelection = { provider: setup.route ?? 'gateway', model: 'replay-1-preview' }
     const step = async (): Promise<{ toolSet: ResolvedToolSet; tools: string[]; prompt: string }> => {
       const modelSelection = { ...selection }
       const toolSet = await ctx.tools.resolve({ agent, modelSelection, signal: testToolSignal })
@@ -1222,7 +1222,7 @@ describe('web tool admission per model step', () => {
     expect(tools).toContain('web_fetch')
     expect(tools).not.toContain('web_search')
     expect(prompt).not.toContain(searchGuidance)
-    expect(asked).toEqual(['tokamak'])
+    expect(asked).toEqual(['gateway'])
   })
 
   it('offers web_search and its guidance when the selected provider can authenticate the route', async () => {
@@ -1236,7 +1236,7 @@ describe('web tool admission per model step', () => {
     const deepseekAsked: (string | undefined)[] = []
     const { step } = await compose({
       searchProvider: 'exa',
-      providers: [routeProvider('exa', ['tokamak']), routeProvider('deepseek', [], deepseekAsked)],
+      providers: [routeProvider('exa', ['gateway']), routeProvider('deepseek', [], deepseekAsked)],
     })
     expect((await step()).tools).toContain('web_search')
     expect(deepseekAsked).toEqual([])
@@ -1245,7 +1245,7 @@ describe('web tool admission per model step', () => {
   it('follows the model selected for each step', async () => {
     const { selection, step } = await compose({ providers: [routeProvider('deepseek', ['local'])], route: 'local' })
     expect((await step()).tools).toContain('web_search')
-    selection.provider = 'tokamak'
+    selection.provider = 'gateway'
     expect((await step()).tools).not.toContain('web_search')
     selection.provider = 'local'
     expect((await step()).tools).toContain('web_search')
@@ -1265,7 +1265,7 @@ describe('web tool admission per model step', () => {
   it('withholds web_fetch, its guidance, and its mention in search guidance when the selected fetch provider cannot authenticate the route', async () => {
     const asked: (string | undefined)[] = []
     const { step } = await compose({
-      providers: [routeProvider('deepseek', ['tokamak'])],
+      providers: [routeProvider('deepseek', ['gateway'])],
       fetchProviders: [fetchRouteProvider('deepseek-fetch', ['local'], asked)],
     })
     const { tools, prompt } = await step()
@@ -1273,7 +1273,7 @@ describe('web tool admission per model step', () => {
     expect(tools).not.toContain('web_fetch')
     expect(prompt).not.toContain(fetchGuidance)
     expect(prompt).toContain('Use the returned source snippets when available')
-    expect(asked).toEqual(['tokamak'])
+    expect(asked).toEqual(['gateway'])
   })
 
   it('offers web_fetch and its guidance when the selected fetch provider can authenticate the route', async () => {
@@ -1290,7 +1290,7 @@ describe('web tool admission per model step', () => {
     const { step } = await compose({
       providers: [],
       fetchProvider: 'http',
-      fetchProviders: [fetchRouteProvider('http', ['tokamak']), fetchRouteProvider('deepseek-fetch', [], deepseekAsked)],
+      fetchProviders: [fetchRouteProvider('http', ['gateway']), fetchRouteProvider('deepseek-fetch', [], deepseekAsked)],
     })
     expect((await step()).tools).toContain('web_fetch')
     expect(deepseekAsked).toEqual([])

@@ -50,7 +50,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio web browser-open assembled snaps
       cwd: root,
       env: {
         ...process.env,
-        TOKAMAK_API_KEY: 'keyless-browser-open-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-browser-open-no-call',
         CODE_AIO_AGENTS_HOME: join(root, '.agents'),
         CODE_AIO_HOME: join(root, '.code-aio'),
         CODE_AIO_TELEMETRY_DISABLED: '1',
@@ -109,7 +109,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio web browser-open assembled snaps
       env: {
         ...process.env,
         BROWSER_OPEN_TEST_FAILURE: 'fixture desktop unavailable',
-        TOKAMAK_API_KEY: 'keyless-browser-open-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-browser-open-no-call',
         CODE_AIO_AGENTS_HOME: join(root, '.agents'),
         CODE_AIO_BROWSER_OPEN_TEST_EXIT_ON_FAILURE: '1',
         CODE_AIO_HOME: join(root, '.code-aio'),
@@ -156,7 +156,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio web browser-open assembled snaps
       cwd: root,
       env: {
         ...process.env,
-        TOKAMAK_API_KEY: 'keyless-browser-open-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-browser-open-no-call',
         CODE_AIO_AGENTS_HOME: join(root, '.agents'),
         CODE_AIO_BROWSER_OPEN_TEST_EXIT_ON_READY: '1',
         CODE_AIO_HOME: join(root, '.code-aio'),
@@ -203,7 +203,7 @@ describe.skipIf(!builtArtifactsExist)('code-aio web browser-open assembled snaps
       cwd: root,
       env: {
         ...process.env,
-        TOKAMAK_API_KEY: 'keyless-browser-open-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-browser-open-no-call',
         CODE_AIO_AGENTS_HOME: join(root, '.agents'),
         CODE_AIO_HOME: join(root, '.code-aio'),
         CODE_AIO_TELEMETRY_DISABLED: '1',

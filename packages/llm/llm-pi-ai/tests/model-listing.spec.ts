@@ -53,7 +53,7 @@ afterEach(async () => {
 
 async function router(): Promise<Router> {
   const state: Omit<Router, 'url'> = {
-    models: [{ id: 'tokamak/auto' }, { id: 'anthropic/opus' }],
+    models: [{ id: 'gateway/auto' }, { id: 'anthropic/opus' }],
     keys: new Set(['tk-one']),
     fail: undefined,
     hang: false,
@@ -97,7 +97,7 @@ async function router(): Promise<Router> {
 
 /** Agent default model stand-in recording saves. */
 class FakeDefaults extends Service {
-  selection = { provider: 'tokamak', model: 'tokamak-1-preview' }
+  selection = { provider: 'gateway', model: 'replay-1-preview' }
   saves: { provider: string; model: string }[] = []
   constructor(ctx: Context) { super(ctx, 'agentDefaultModel') }
   currentSelection(): { provider: string; model: string } { return this.selection }
@@ -111,11 +111,11 @@ class FakeDefaults extends Service {
 function route(url: string, listing: LlmPiAi.PiAiModelListing = {}): LlmPiAi.Options {
   return {
     providers: {
-      tokamak: {
-        displayName: 'Tokamak',
+      gateway: {
+        displayName: 'Gateway',
         api: 'openai-completions',
         baseURL: url,
-        apiKeyEnv: 'TOKAMAK_LISTING_KEY',
+        apiKeyEnv: 'CODE_AIO_LLM_LISTING_KEY',
         defaultContextWindow: 200000,
         modelListing: listing,
         models: [{ id: 'anthropic/opus', contextWindow: 1000000 }, { id: 'unlisted', name: 'Never served' }],
@@ -128,11 +128,11 @@ async function boot(
   config: LlmPiAi.Options,
   options: { key?: string; defaults?: boolean; storage?: string } = {},
 ): Promise<{ ctx: Context; defaults: FakeDefaults | undefined; updates: () => number; saved: Promise<void> }> {
-  vi.stubEnv('TOKAMAK_LISTING_KEY', '')
+  vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', '')
   const dir = await mkdtemp(join(tmpdir(), 'code-aio-pi-listing-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   if (options.key !== undefined) {
-    await writeFile(join(dir, '.credentials.yaml'), `version: 1\nrefs:\n  TOKAMAK_LISTING_KEY: ${options.key}\n`, { mode: 0o600 })
+    await writeFile(join(dir, '.credentials.yaml'), `version: 1\nrefs:\n  CODE_AIO_LLM_LISTING_KEY: ${options.key}\n`, { mode: 0o600 })
   }
   const ctx = new Context()
   cleanups.push(async () => { await ctx.fiber.dispose() })
@@ -254,15 +254,15 @@ describe('runtime model listing', () => {
     const server = await router()
     const { ctx } = await boot(route(server.url), { key: 'tk-one' })
 
-    const models = await ctx.llm.listModels('tokamak')
-    expect(models.map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    const models = await ctx.llm.listModels('gateway')
+    expect(models.map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     expect(server.listings).toEqual(['tk-one'])
-    expect((await ctx.llm.resolveModelInfo('tokamak', 'anthropic/opus')).context?.contextWindow).toBe(1000000)
-    expect((await ctx.llm.resolveModelInfo('tokamak', 'tokamak/auto')).context?.contextWindow).toBe(200000)
-    await expect(ctx.llm.resolveModelInfo('tokamak', 'unlisted')).rejects.toMatchObject({ code: 'UNKNOWN_MODEL' })
+    expect((await ctx.llm.resolveModelInfo('gateway', 'anthropic/opus')).context?.contextWindow).toBe(1000000)
+    expect((await ctx.llm.resolveModelInfo('gateway', 'gateway/auto')).context?.contextWindow).toBe(200000)
+    await expect(ctx.llm.resolveModelInfo('gateway', 'unlisted')).rejects.toMatchObject({ code: 'UNKNOWN_MODEL' })
 
-    await assemble(ctx, { provider: 'tokamak', model: 'tokamak/auto', messages: [] })
-    expect(server.chats).toEqual(['tokamak/auto'])
+    await assemble(ctx, { provider: 'gateway', model: 'gateway/auto', messages: [] })
+    expect(server.chats).toEqual(['gateway/auto'])
     // A fresh listing is reused rather than fetched for every read.
     expect(server.listings).toEqual(['tk-one'])
   })
@@ -272,22 +272,22 @@ describe('runtime model listing', () => {
     server.keys.add('tk-two')
     const { ctx, updates } = await boot(route(server.url))
 
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
     expect(server.listings).toEqual([])
 
-    await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_KEY'), 'tk-one')
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_KEY'), 'tk-one')
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     const afterSignIn = updates()
 
-    server.models = [{ id: 'tokamak/auto' }]
-    await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_KEY'), 'tk-two')
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto'])
+    server.models = [{ id: 'gateway/auto' }]
+    await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_KEY'), 'tk-two')
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto'])
     expect(server.listings).toEqual(['tk-one', 'tk-two'])
     expect(updates()).toBe(afterSignIn + 1)
 
     // Signing out withdraws the listing and announces it.
-    await ctx.credentials.unset(credentialRef('TOKAMAK_LISTING_KEY'))
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
+    await ctx.credentials.unset(credentialRef('CODE_AIO_LLM_LISTING_KEY'))
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
     expect(updates()).toBe(afterSignIn + 2)
   })
 
@@ -298,17 +298,17 @@ describe('runtime model listing', () => {
     const { ctx } = await boot(route(server.url), { key: 'tk-one' })
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => undefined)
 
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED', message: `${server.url}/models answered 503` })
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED', message: `${server.url}/models answered 503` })
     // Without a listing, an exact model resolves provisionally; the request decides.
-    expect((await ctx.llm.resolveModelInfo('tokamak', 'tokamak/auto')).context?.contextWindow).toBe(200000)
+    expect((await ctx.llm.resolveModelInfo('gateway', 'gateway/auto')).context?.contextWindow).toBe(200000)
 
     server.fail = undefined
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     server.fail = 500
     // A listing past its refresh interval makes the read wait for its refresh.
     vi.setSystemTime(Date.now() + 600000)
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
-    expect(warn).toHaveBeenCalledWith('llm-pi-ai: could not refresh the model listing of provider route "tokamak"; keeping the last listing')
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
+    expect(warn).toHaveBeenCalledWith('llm-pi-ai: could not refresh the model listing of provider route "gateway"; keeping the last listing')
   })
 
   it('resolves and prepares an exact model without a listing, leaving the failure to the request', async () => {
@@ -317,16 +317,16 @@ describe('runtime model listing', () => {
     const { ctx } = await boot(route(server.url))
 
     // An SDK handshake validates the route before any key is stored or the router answers.
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
-    expect(await ctx.llm.resolveModelInfo('tokamak', 'anything/listed-later')).toMatchObject({ id: 'anything/listed-later' })
-    const keyless = (await assemble(ctx, { provider: 'tokamak', model: 'tokamak/auto', messages: [] })).finish
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
+    expect(await ctx.llm.resolveModelInfo('gateway', 'anything/listed-later')).toMatchObject({ id: 'anything/listed-later' })
+    const keyless = (await assemble(ctx, { provider: 'gateway', model: 'gateway/auto', messages: [] })).finish
     expect(keyless.kind === 'error' ? keyless.failure.code : keyless.kind).toBe('MISSING_CREDENTIAL')
 
-    await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_KEY'), 'tk-one')
-    await assemble(ctx, { provider: 'tokamak', model: 'tokamak/auto', messages: [] })
-    expect(server.chats).toEqual(['tokamak/auto'])
+    await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_KEY'), 'tk-one')
+    await assemble(ctx, { provider: 'gateway', model: 'gateway/auto', messages: [] })
+    expect(server.chats).toEqual(['gateway/auto'])
     // The provisional model never joins the shared catalog.
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' })
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' })
   })
 
   it('fails an exact-model read without a held listing when the adapter has no provisional profile', async () => {
@@ -347,7 +347,7 @@ describe('runtime model listing', () => {
     server.hang = true
     const { ctx } = await boot(route(server.url, { timeoutMs: 60000 }), { key: 'tk-one' })
     const started = Date.now()
-    expect((await ctx.llm.resolveModelInfo('tokamak', 'tokamak/auto')).id).toBe('tokamak/auto')
+    expect((await ctx.llm.resolveModelInfo('gateway', 'gateway/auto')).id).toBe('gateway/auto')
     expect(Date.now() - started).toBeLessThan(2000)
   })
 
@@ -357,42 +357,42 @@ describe('runtime model listing', () => {
     const { ctx } = await boot(route(server.url), { key: 'tk-one' })
     // The launch refresh fails once; exact-model reads within the interval send no more requests.
     await vi.waitFor(() => { expect(server.listings).toHaveLength(1) })
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' })
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' })
     const afterRead = server.listings.length
-    for (let turn = 0; turn < 3; turn++) await ctx.llm.resolveModelInfo('tokamak', 'tokamak/auto')
+    for (let turn = 0; turn < 3; turn++) await ctx.llm.resolveModelInfo('gateway', 'gateway/auto')
     await new Promise(resolve => setTimeout(resolve, 50))
     expect(server.listings).toHaveLength(afterRead)
 
     // A selector read retries directly, and a success ends the back-off.
     server.fail = undefined
-    expect(await ctx.llm.listModels('tokamak')).toHaveLength(2)
+    expect(await ctx.llm.listModels('gateway')).toHaveLength(2)
   })
 
   it('lists an unauthenticated route without a credential', async () => {
     const server = await router()
     const config = route(server.url)
-    delete config.providers!['tokamak']!.apiKeyEnv
+    delete config.providers!['gateway']!.apiKeyEnv
     const { ctx } = await boot(config)
 
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     expect(server.listings).toEqual([''])
   })
 
   it('lists the endpoint a baseURLEnv route resolves, and reports one it cannot use', async () => {
     const server = await router()
-    vi.stubEnv('TOKAMAK_LISTING_URL', '')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_URL', '')
     const config = route(server.url)
-    const { baseURL: _baseURL, ...rest } = config.providers!['tokamak']!
-    const { ctx } = await boot({ providers: { tokamak: { ...rest, baseURLEnv: 'TOKAMAK_LISTING_URL' } } }, { key: 'tk-one' })
+    const { baseURL: _baseURL, ...rest } = config.providers!['gateway']!
+    const { ctx } = await boot({ providers: { gateway: { ...rest, baseURLEnv: 'CODE_AIO_LLM_LISTING_URL' } } }, { key: 'tk-one' })
 
-    await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_URL'), 'not a url')
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'INVALID_CONFIG' })
+    await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_URL'), 'not a url')
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'INVALID_CONFIG' })
     // An exact-model read resolves provisionally; the request reports the bad endpoint.
-    expect((await ctx.llm.resolveModelInfo('tokamak', 'tokamak/auto')).id).toBe('tokamak/auto')
-    const bad = (await assemble(ctx, { provider: 'tokamak', model: 'tokamak/auto', messages: [] })).finish
+    expect((await ctx.llm.resolveModelInfo('gateway', 'gateway/auto')).id).toBe('gateway/auto')
+    const bad = (await assemble(ctx, { provider: 'gateway', model: 'gateway/auto', messages: [] })).finish
     expect(bad.kind === 'error' ? bad.failure.code : bad.kind).toBe('INVALID_CONFIG')
-    await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_URL'), server.url)
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_URL'), server.url)
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
   })
 
   it('shares one request between concurrent reads', async () => {
@@ -401,7 +401,7 @@ describe('runtime model listing', () => {
     server.gate = gate.promise
     const { ctx } = await boot(route(server.url), { key: 'tk-one' })
 
-    const reads = [ctx.llm.listModels('tokamak'), ctx.llm.listModels('tokamak')]
+    const reads = [ctx.llm.listModels('gateway'), ctx.llm.listModels('gateway')]
     await vi.waitFor(() => { expect(server.listings).toHaveLength(1) })
     gate.resolve(undefined)
     expect((await Promise.all(reads)).map(models => models.length)).toEqual([2, 2])
@@ -415,11 +415,11 @@ describe('runtime model listing', () => {
       const gate = Promise.withResolvers<undefined>()
       server.gate = gate.promise
       server.fail = fail
-      await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_KEY'), 'tk-one')
-      const stale = ctx.llm.listModels('tokamak')
+      await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_KEY'), 'tk-one')
+      const stale = ctx.llm.listModels('gateway')
       await vi.waitFor(() => { expect(server.listings.length).toBeGreaterThan(0) })
-      await ctx.credentials.unset(credentialRef('TOKAMAK_LISTING_KEY'))
-      await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
+      await ctx.credentials.unset(credentialRef('CODE_AIO_LLM_LISTING_KEY'))
+      await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
       gate.resolve(undefined)
       // The superseded request stores nothing; its reader answers for the signed-out state.
       await expect(stale).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
@@ -431,7 +431,7 @@ describe('runtime model listing', () => {
     const server = await router()
     server.hang = true
     const { ctx } = await boot(route(server.url), { key: 'tk-one' })
-    const pending = ctx.llm.listModels('tokamak')
+    const pending = ctx.llm.listModels('gateway')
     await vi.waitFor(() => { expect(server.listings.length).toBeGreaterThan(0) })
     const adapter = pending.catch((error: unknown) => error)
     await ctx.fiber.dispose()
@@ -442,10 +442,10 @@ describe('runtime model listing', () => {
     // A frozen Date keeps the launch listing fresh however long the worker stalls.
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
     const server = await router()
-    vi.stubEnv('TOKAMAK_LISTING_KEY', '')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', '')
     const dir = await mkdtemp(join(tmpdir(), 'code-aio-pi-listing-'))
     cleanups.push(() => rm(dir, { recursive: true, force: true }))
-    await writeFile(join(dir, '.credentials.yaml'), 'version: 1\nrefs:\n  TOKAMAK_LISTING_KEY: tk-one\n', { mode: 0o600 })
+    await writeFile(join(dir, '.credentials.yaml'), 'version: 1\nrefs:\n  CODE_AIO_LLM_LISTING_KEY: tk-one\n', { mode: 0o600 })
     const ctx = new Context()
     cleanups.push(async () => { await ctx.fiber.dispose() })
     await ctx.plugin(LlmRuntime)
@@ -462,14 +462,14 @@ describe('runtime model listing', () => {
     }
     await listed(1)
     // The server counts a request on arrival; a tick during the launch request would join it.
-    await ctx.llm.listModels('tokamak')
+    await ctx.llm.listModels('gateway')
     vi.advanceTimersByTime(20)
     await listed(2)
 
-    await live.replace({ providers: { tokamak: { api: 'openai-completions', baseURL: server.url, models: [{ id: 'fixed' }] } } })
+    await live.replace({ providers: { gateway: { api: 'openai-completions', baseURL: server.url, models: [{ id: 'fixed' }] } } })
     expect(vi.getTimerCount()).toBe(scheduled - 1)
     vi.advanceTimersByTime(100)
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['fixed'])
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['fixed'])
     expect(server.listings).toHaveLength(2)
   })
 
@@ -478,7 +478,7 @@ describe('runtime model listing', () => {
     server.hang = true
     const { ctx } = await boot(route(server.url, { timeoutMs: 50 }), { key: 'tk-one' })
 
-    await expect(ctx.llm.listModels('tokamak')).rejects.toMatchObject({
+    await expect(ctx.llm.listModels('gateway')).rejects.toMatchObject({
       code: 'DISCOVERY_FAILED',
       message: `${server.url} did not list its models within 50 ms`,
     })
@@ -490,10 +490,10 @@ describe('runtime model listing', () => {
     await vi.waitFor(() => { expect(server.listings.length).toBeGreaterThan(0) })
     const before = updates()
 
-    server.models = [{ id: 'tokamak/auto' }, { id: 'openai/new', context_window: 64000 }]
+    server.models = [{ id: 'gateway/auto' }, { id: 'openai/new', context_window: 64000 }]
     await vi.waitFor(() => { expect(updates()).toBeGreaterThan(before) })
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'openai/new'])
-    expect((await ctx.llm.resolveModelInfo('tokamak', 'openai/new')).context?.contextWindow).toBe(64000)
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'openai/new'])
+    expect((await ctx.llm.resolveModelInfo('gateway', 'openai/new')).context?.contextWindow).toBe(64000)
   })
 
   it('refetches a fresh listing on every background tick of its interval', async () => {
@@ -505,10 +505,10 @@ describe('runtime model listing', () => {
 
   it('reschedules a route whose interval changes, keeping one timer per route', async () => {
     const server = await router()
-    vi.stubEnv('TOKAMAK_LISTING_KEY', '')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', '')
     const dir = await mkdtemp(join(tmpdir(), 'code-aio-pi-listing-'))
     cleanups.push(() => rm(dir, { recursive: true, force: true }))
-    await writeFile(join(dir, '.credentials.yaml'), 'version: 1\nrefs:\n  TOKAMAK_LISTING_KEY: tk-one\n', { mode: 0o600 })
+    await writeFile(join(dir, '.credentials.yaml'), 'version: 1\nrefs:\n  CODE_AIO_LLM_LISTING_KEY: tk-one\n', { mode: 0o600 })
     const ctx = new Context()
     cleanups.push(async () => { await ctx.fiber.dispose() })
     await ctx.plugin(LlmRuntime)
@@ -516,11 +516,11 @@ describe('runtime model listing', () => {
     const live = await liveConfig(ctx, LlmPiAi, route(server.url, { refreshIntervalMs: 600000 }))
     await vi.waitFor(() => { expect(server.listings).toHaveLength(1) })
     // An unrelated edit keeps the schedule.
-    await live.update({ providers: { tokamak: { displayName: 'Tokamak router' } } })
+    await live.update({ providers: { gateway: { displayName: 'Gateway router' } } })
     await new Promise(resolve => setTimeout(resolve, 50))
     expect(server.listings).toHaveLength(1)
 
-    await live.update({ providers: { tokamak: { modelListing: { refreshIntervalMs: 20 } } } })
+    await live.update({ providers: { gateway: { modelListing: { refreshIntervalMs: 20 } } } })
     await vi.waitFor(() => { expect(server.listings.length).toBeGreaterThan(3) })
   })
 
@@ -542,18 +542,18 @@ describe('runtime model listing', () => {
       exclude: ['openai/gpt-image-*'],
     }), { key: 'tk-one', defaults: true })
 
-    await vi.waitFor(() => { expect(defaults?.saves).toEqual([{ provider: 'tokamak', model: 'anthropic/opus' }]) })
+    await vi.waitFor(() => { expect(defaults?.saves).toEqual([{ provider: 'gateway', model: 'anthropic/opus' }]) })
   })
 
   it('moves an unlisted agent default to the first listed model without a listed preference, and leaves a listed one', async () => {
     const server = await router()
     const { ctx, defaults } = await boot(route(server.url), { key: 'tk-one', defaults: true })
-    await vi.waitFor(() => { expect(defaults?.saves).toEqual([{ provider: 'tokamak', model: 'tokamak/auto' }]) })
+    await vi.waitFor(() => { expect(defaults?.saves).toEqual([{ provider: 'gateway', model: 'gateway/auto' }]) })
 
     server.keys.add('tk-two')
-    server.models = [{ id: 'anthropic/opus' }, { id: 'tokamak/auto' }]
-    await ctx.credentials.set(credentialRef('TOKAMAK_LISTING_KEY'), 'tk-two')
-    await ctx.llm.listModels('tokamak')
+    server.models = [{ id: 'anthropic/opus' }, { id: 'gateway/auto' }]
+    await ctx.credentials.set(credentialRef('CODE_AIO_LLM_LISTING_KEY'), 'tk-two')
+    await ctx.llm.listModels('gateway')
     expect(defaults?.saves).toHaveLength(1)
   })
 
@@ -564,20 +564,20 @@ describe('runtime model listing', () => {
     const failing = class extends FakeDefaults {
       override saveSelection(): Promise<void> { return Promise.reject(new Error('profile is read-only')) }
     }
-    vi.stubEnv('TOKAMAK_LISTING_KEY', 'tk-one')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', 'tk-one')
     cleanups.push(async () => { await ctx.fiber.dispose() })
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(failing)
     await ctx.plugin(LlmPiAi, route(server.url))
     await vi.waitFor(() => {
-      expect(warn).toHaveBeenCalledWith('llm-pi-ai: could not move the default model to a model provider route "tokamak" lists')
+      expect(warn).toHaveBeenCalledWith('llm-pi-ai: could not move the default model to a model provider route "gateway" lists')
     })
   })
 
   it('moves no default when every listed model is excluded', async () => {
     const server = await router()
     const { ctx, defaults } = await boot(route(server.url, { exclude: ['*'] }), { key: 'tk-one', defaults: true })
-    expect(await ctx.llm.listModels('tokamak')).toEqual([])
+    expect(await ctx.llm.listModels('gateway')).toEqual([])
     expect(defaults?.saves).toEqual([])
   })
 
@@ -585,7 +585,7 @@ describe('runtime model listing', () => {
     const server = await router()
     const root = await storageRoot()
     const first = await boot(route(server.url), { key: 'tk-one', storage: root })
-    expect((await first.ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await first.ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     await first.saved
     await first.ctx.fiber.dispose()
 
@@ -593,17 +593,17 @@ describe('runtime model listing', () => {
     server.fail = 503
     const offline = await boot(route(server.url), { key: 'tk-one', storage: root })
     await vi.waitFor(async () => {
-      expect((await offline.ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+      expect((await offline.ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     })
     await offline.ctx.fiber.dispose()
 
     // Online restart: launch refetches even though the stored listing is fresh.
     server.fail = undefined
-    server.models = [{ id: 'tokamak/auto' }]
+    server.models = [{ id: 'gateway/auto' }]
     const before = server.listings.length
     const online = await boot(route(server.url), { key: 'tk-one', storage: root })
     await vi.waitFor(async () => {
-      expect((await online.ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto'])
+      expect((await online.ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto'])
     })
     expect(server.listings.length).toBeGreaterThan(before)
   })
@@ -612,7 +612,7 @@ describe('runtime model listing', () => {
     const server = await router()
     const root = await storageRoot()
     const first = await boot(route(server.url, { refreshIntervalMs: 1 }), { key: 'tk-one', storage: root })
-    await first.ctx.llm.listModels('tokamak')
+    await first.ctx.llm.listModels('gateway')
     await first.saved
     await first.ctx.fiber.dispose()
 
@@ -622,7 +622,7 @@ describe('runtime model listing', () => {
     const booted = restarted.updates()
     await mountStorage(restarted.ctx, root)
     await vi.waitFor(() => { expect(restarted.updates()).toBeGreaterThan(booted) })
-    expect((await restarted.ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await restarted.ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     // The default names an unlisted model, but only a fetched listing may move it.
     expect(restarted.defaults?.saves).toEqual([])
   })
@@ -631,13 +631,13 @@ describe('runtime model listing', () => {
     const server = await router()
     const root = await storageRoot()
     const first = await boot(route(server.url), { key: 'tk-one', storage: root })
-    await first.ctx.llm.listModels('tokamak')
+    await first.ctx.llm.listModels('gateway')
     await first.saved
     await first.ctx.fiber.dispose()
 
     // The launch fetch returns the stored models unchanged, yet still re-checks the default.
     const restarted = await boot(route(server.url), { key: 'tk-one', storage: root, defaults: true })
-    await vi.waitFor(() => { expect(restarted.defaults?.saves).toEqual([{ provider: 'tokamak', model: 'tokamak/auto' }]) })
+    await vi.waitFor(() => { expect(restarted.defaults?.saves).toEqual([{ provider: 'gateway', model: 'gateway/auto' }]) })
   })
 
   it('does not serve another account\'s stored listing, and forgets it on sign-out', async () => {
@@ -645,22 +645,22 @@ describe('runtime model listing', () => {
     server.keys.add('tk-two')
     const root = await storageRoot()
     const first = await boot(route(server.url), { key: 'tk-one', storage: root })
-    await first.ctx.llm.listModels('tokamak')
+    await first.ctx.llm.listModels('gateway')
     await first.saved
     await first.ctx.fiber.dispose()
 
     server.models = [{ id: 'anthropic/opus' }]
     const other = await boot(route(server.url), { key: 'tk-two', storage: root })
-    expect((await other.ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['anthropic/opus'])
+    expect((await other.ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['anthropic/opus'])
     await other.saved
-    await other.ctx.credentials.unset(credentialRef('TOKAMAK_LISTING_KEY'))
-    await expect(other.ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
+    await other.ctx.credentials.unset(credentialRef('CODE_AIO_LLM_LISTING_KEY'))
+    await expect(other.ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'MISSING_CREDENTIAL' })
     await other.ctx.fiber.dispose()
 
     // Nothing remains to serve offline for the signed-out route.
     server.fail = 503
     const offline = await boot(route(server.url), { key: 'tk-two', storage: root })
-    await expect(offline.ctx.llm.listModels('tokamak')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' })
+    await expect(offline.ctx.llm.listModels('gateway')).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' })
   })
 
   it('keeps serving from memory when its storage cannot open or write', async () => {
@@ -668,7 +668,7 @@ describe('runtime model listing', () => {
     const ctx = new Context()
     cleanups.push(async () => { await ctx.fiber.dispose() })
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => undefined)
-    vi.stubEnv('TOKAMAK_LISTING_KEY', 'tk-one')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', 'tk-one')
     await ctx.plugin(LlmRuntime)
     const broken = class extends Service {
       constructor(scope: Context) { super(scope, 'storageDomain') }
@@ -676,7 +676,7 @@ describe('runtime model listing', () => {
     }
     await ctx.plugin(broken)
     await ctx.plugin(LlmPiAi, route(server.url))
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     await vi.waitFor(() => {
       expect(warn).toHaveBeenCalledWith('llm-pi-ai: model listings will not survive a restart; their storage did not open')
     })
@@ -690,7 +690,7 @@ describe('runtime model listing', () => {
     const ctx = new Context()
     cleanups.push(async () => { await ctx.fiber.dispose() })
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => undefined)
-    vi.stubEnv('TOKAMAK_LISTING_KEY', 'tk-one')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', 'tk-one')
     await ctx.plugin(LlmRuntime)
     const slow = class extends Service {
       constructor(scope: Context) { super(scope, 'storageDomain') }
@@ -699,7 +699,7 @@ describe('runtime model listing', () => {
         const stale = { fingerprint: '0'.repeat(64), fetchedAt: 1, models: [{ id: 'stale' }] }
         return {
           table: () => ({
-            entries: () => new Map([['tokamak', stale]]).entries(),
+            entries: () => new Map([['gateway', stale]]).entries(),
             put: (key: string) => { saved.push(key); return Promise.reject(new Error('disk full')) },
             delete: () => Promise.resolve(true),
           }),
@@ -709,14 +709,14 @@ describe('runtime model listing', () => {
     }
     await ctx.plugin(slow)
     await ctx.plugin(LlmPiAi, route(server.url))
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     gate.resolve(undefined)
     await vi.waitFor(() => {
-      expect(warn).toHaveBeenCalledWith('llm-pi-ai: could not save the model listing of provider route "tokamak"')
+      expect(warn).toHaveBeenCalledWith('llm-pi-ai: could not save the model listing of provider route "gateway"')
     })
-    expect(saved).toEqual(['tokamak'])
+    expect(saved).toEqual(['gateway'])
     // The fetched listing wins over the older stored one.
-    expect((await ctx.llm.listModels('tokamak')).map(model => model.id)).toEqual(['tokamak/auto', 'anthropic/opus'])
+    expect((await ctx.llm.listModels('gateway')).map(model => model.id)).toEqual(['gateway/auto', 'anthropic/opus'])
     await ctx.fiber.dispose()
     expect(closed).toHaveBeenCalledTimes(1)
   })
@@ -726,7 +726,7 @@ describe('runtime model listing', () => {
     const gate = Promise.withResolvers<undefined>()
     const closed = vi.fn()
     const ctx = new Context()
-    vi.stubEnv('TOKAMAK_LISTING_KEY', 'tk-one')
+    vi.stubEnv('CODE_AIO_LLM_LISTING_KEY', 'tk-one')
     await ctx.plugin(LlmRuntime)
     const slow = class extends Service {
       constructor(scope: Context) { super(scope, 'storageDomain') }
@@ -758,8 +758,8 @@ describe('runtime model listing', () => {
       const ctx = new Context()
       await mountStorage(ctx, root)
       const { store, close } = await openListingStore(ctx.storageDomain)
-      if (step === 'write') await store.save('tokamak', listing)
-      else expect([...store.entries()]).toEqual([['tokamak', listing]])
+      if (step === 'write') await store.save('gateway', listing)
+      else expect([...store.entries()]).toEqual([['gateway', listing]])
       await close()
       await ctx.fiber.dispose()
     }
@@ -769,7 +769,7 @@ describe('runtime model listing', () => {
     const server = await router()
     const { ctx, defaults } = await boot(route(server.url), { key: 'tk-one', defaults: true })
     defaults!.selection = { provider: 'local', model: 'local' }
-    await ctx.llm.listModels('tokamak')
+    await ctx.llm.listModels('gateway')
     expect(defaults?.saves).toEqual([])
   })
 })

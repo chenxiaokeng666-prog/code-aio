@@ -23,8 +23,8 @@ def main() -> None:
     parser.add_argument("--code-aio-home", required=True, type=Path)
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--session-id")
-    parser.add_argument("--provider", default="tokamak")
-    parser.add_argument("--model", default=os.environ.get("CODE_AIO_MODEL", "tokamak/auto"))
+    parser.add_argument("--provider", default=os.environ.get("CODE_AIO_PROVIDER", "local"))
+    parser.add_argument("--model", default=os.environ.get("CODE_AIO_MODEL", "local"))
     parser.add_argument("--max-tokens", type=int)
     args = parser.parse_args()
 

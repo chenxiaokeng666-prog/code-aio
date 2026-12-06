@@ -36,8 +36,8 @@ Every session the server creates uses the provider and model configured here. Bo
 ```yaml
 - name: '@code-aio/code-aio-acp'
   config:
-    provider: tokamak
-    model: tokamak-1-preview
+    provider: local
+    model: local
 ```
 
 | Field | Default | Meaning |

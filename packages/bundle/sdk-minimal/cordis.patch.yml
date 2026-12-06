@@ -14,24 +14,25 @@
       config:
         maxTokensAsSuccess: false
 
-    # Tokamak router route; another deployment replaces baseURL through a profile patch.
-    # Its models come from the router's GET {baseURL}/models listing.
+    # One OpenAI-compatible route configured by the launch environment:
+    # CODE_AIO_LLM_BASE_URL names the server (for example a local llama-server,
+    # Ollama or LM Studio endpoint ending in /v1) and CODE_AIO_LLM_API_KEY its key
+    # (any placeholder for a keyless local server). Its models come from the
+    # server's GET {baseURL}/models listing.
     - id: llm-pi-ai
       name: '@code-aio/code-aio-llm-pi-ai'
       config:
         providers:
-          tokamak:
-            displayName: Tokamak
+          custom:
+            displayName: Custom
             api: openai-completions
-            baseURL: https://api.tokamak.sh/v1
-            apiKeyEnv: TOKAMAK_API_KEY
+            baseURLEnv: CODE_AIO_LLM_BASE_URL
+            apiKeyEnv: CODE_AIO_LLM_API_KEY
             defaultContextWindow: !!js Number(process.env.CODE_AIO_CONTEXT_WINDOW ?? 200000)
             streamIdleTimeoutMs: 172800000
             modelListing:
               refreshIntervalMs: 600000
               timeoutMs: 15000
-              preferredDefaults: [tokamak/auto]
-              exclude: [openai/gpt-image-*]
 
     - id: sandbox
       name: '@code-aio/code-aio-sandbox-local'

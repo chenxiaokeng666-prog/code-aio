@@ -2657,9 +2657,9 @@ describe('ChatView', () => {
       '本轮运行失败当前请求的额度已用尽ACCOUNT_QUOTA',
       '任务已停止Code AIO 进程在本轮完成前退出（例如被强制结束、崩溃或关闭超时），重新启动后本轮已中止。未完成的工具调用结果未知。',
       '本轮运行失败这个对话已超出当前模型的上下文窗口，之后的消息也会失败。请用更短的内容开始新对话，或切换到上下文窗口更大的模型。CONTEXT_WINDOW_EXCEEDED',
-      '本轮运行失败当前模型需要登录或 API 密钥。前往设置 -> 模型下载免费的本地模型（在此电脑上运行，无需账号），或登录 Tokamak 或添加 API 密钥。前往设置 -> 模型MISSING_CREDENTIAL',
+      '本轮运行失败当前模型需要登录或 API 密钥。前往设置 -> 模型下载免费的本地模型（在此电脑上运行，无需账号），或登录 Gateway 或添加 API 密钥。前往设置 -> 模型MISSING_CREDENTIAL',
       '本轮运行失败这个对话无法压缩到所选模型的上下文窗口内。请切回之前的模型、开始新对话，或选择上下文窗口更大的模型。MODEL_SWITCH_COMPACTION_FAILED',
-      '本轮运行失败当前模型需要登录或 API 密钥。前往设置 -> 模型下载免费的本地模型（在此电脑上运行，无需账号），或登录 Tokamak 或添加 API 密钥。前往设置 -> 模型NO_ADAPTER',
+      '本轮运行失败当前模型需要登录或 API 密钥。前往设置 -> 模型下载免费的本地模型（在此电脑上运行，无需账号），或登录 Gateway 或添加 API 密钥。前往设置 -> 模型NO_ADAPTER',
     ])
     // The transient notice is the frame-wide host's job; the failure row keeps
     // neither a recharge affordance nor a toast of its own.

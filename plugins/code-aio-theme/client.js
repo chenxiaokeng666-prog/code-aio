@@ -3497,8 +3497,7 @@ html[data-code-aio-theme][data-jt-reading='terminal'] [data-trajectory-scroll] [
         ctx.effect(() => () => {
           for (const { id } of FOOTER_ITEMS) document.documentElement.removeAttribute(`data-sidebar-hide-${id}`)
         }, 'code-aio-theme: sidebar footer choices')
-        // The account menu carries Settings plus Sign in with Tokamak; it
-        // registers at the default rank, so ours renders only without it.
+        // A plugin registering at the default rank replaces this launcher.
         ctx.slots.inject('settings.launcher', () => ctx.slots.register({
           name: 'settings.launcher', priority: 1, locale: 'code-aio-theme',
         }, SettingsLauncher))

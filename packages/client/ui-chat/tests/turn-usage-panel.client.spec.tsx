@@ -72,12 +72,12 @@ describe('TurnUsagePanel', () => {
       uncachedInputTokens: 10,
       outputTokens: 5,
       totalTokens: 15,
-      routes: [{ provider: 'tokamak', model: 'tokamak/auto' }, { provider: 'deepseek', model: 'deepseek-chat' }],
+      routes: [{ provider: 'gateway', model: 'gateway/auto' }, { provider: 'deepseek', model: 'deepseek-chat' }],
     }
     const view = render(<TurnUsagePanel usage={usage} t={t} />)
     fireEvent.click(view.getByRole('button', { name: 'Turn usage' }))
     expect(view.getByRole('dialog').querySelector('[data-turn-usage-details]')?.textContent)
-      .toContain('Provider / modeltokamak/auto, deepseek/deepseek-chat')
+      .toContain('Provider / modelgateway/auto, deepseek/deepseek-chat')
   })
 
   it('omits unavailable optional facts instead of inventing values', () => {

@@ -32,8 +32,8 @@ afterEach(cleanup)
 const t: ModelsSectionInjected['t'] = key => en[key]
 const OPENAI_TARGET = { provider: 'openai', displayName: 'openai' }
 const openaiCopy = (template: string): string => providerCopy(template, OPENAI_TARGET)
-const TOKAMAK_TARGET = { provider: 'tokamak', displayName: 'Tokamak' }
-const tokamakCopy = (template: string): string => providerCopy(template, TOKAMAK_TARGET)
+const GATEWAY_TARGET = { provider: 'gateway', displayName: 'Gateway' }
+const gatewayCopy = (template: string): string => providerCopy(template, GATEWAY_TARGET)
 
 /** Open one row's capacity disclosure (1-based, as the labels read). */
 function expandRow(position: number): void {
@@ -65,18 +65,18 @@ const PiAiConfig = Schema.object({
   })),
 })
 
-const TOKAMAK_MODELS = [
+const GATEWAY_MODELS = [
   {
-    id: 'tokamak-flash',
-    name: 'Tokamak Flash',
+    id: 'replay-flash',
+    name: 'Gateway Flash',
     description: 'Preserved hidden detail',
     contextWindow: 1_000_000,
   },
-  { id: 'tokamak-pro', name: 'Tokamak Pro', contextWindow: 1_000_000 },
+  { id: 'gateway-pro', name: 'Gateway Pro', contextWindow: 1_000_000 },
 ]
 
-/** The composition-declared Tokamak route: its reference and catalog come from the base layer. */
-const TOKAMAK_BASE = { apiKeyEnv: 'TOKAMAK_API_KEY', models: TOKAMAK_MODELS }
+/** The composition-declared Gateway route: its reference and catalog come from the base layer. */
+const GATEWAY_BASE = { apiKeyEnv: 'CODE_AIO_LLM_API_KEY', models: GATEWAY_MODELS }
 const OPENAI_PROFILE = { apiKeyEnv: 'OPENAI_API_KEY', baseURL: 'https://proxy', headers: { 'X-Team': 'a' } }
 
 function wireNamespaces(): SettingsNamespaceView[] {
@@ -94,9 +94,9 @@ function wireNamespaces(): SettingsNamespaceView[] {
     {
       ns: 'llm-pi-ai',
       schema: JSON.parse(JSON.stringify(PiAiConfig.toJSON())) as JsonValue,
-      value: { providers: { tokamak: { ...TOKAMAK_BASE, baseURL: 'https://base' }, openai: OPENAI_PROFILE, zombie: {} } },
-      base: { providers: { tokamak: TOKAMAK_BASE } },
-      user: { providers: { tokamak: { baseURL: 'https://base' }, openai: OPENAI_PROFILE, zombie: {} } },
+      value: { providers: { gateway: { ...GATEWAY_BASE, baseURL: 'https://base' }, openai: OPENAI_PROFILE, zombie: {} } },
+      base: { providers: { gateway: GATEWAY_BASE } },
+      user: { providers: { gateway: { baseURL: 'https://base' }, openai: OPENAI_PROFILE, zombie: {} } },
       autoGenerate: true, applies: 'live',
       secrets: [],
       revision: 0,
@@ -116,14 +116,14 @@ function piAiView(): SettingsNamespaceView {
   return wireNamespaces().find(view => view.ns === 'llm-pi-ai')!
 }
 
-/** The pi-ai view after another writer stored `baseURL` on the Tokamak route. */
-function withTokamakBaseURL(view: SettingsNamespaceView, baseURL: string, revision: number): SettingsNamespaceView {
+/** The pi-ai view after another writer stored `baseURL` on the Gateway route. */
+function withGatewayBaseURL(view: SettingsNamespaceView, baseURL: string, revision: number): SettingsNamespaceView {
   const value = view.value as { providers: Record<string, object> }
   const user = view.user as { providers: Record<string, object> }
   return {
     ...view,
-    value: { providers: { ...value.providers, tokamak: { ...value.providers['tokamak'], baseURL } } },
-    user: { providers: { ...user.providers, tokamak: { baseURL } } },
+    value: { providers: { ...value.providers, gateway: { ...value.providers['gateway'], baseURL } } },
+    user: { providers: { ...user.providers, gateway: { baseURL } } },
     revision,
   }
 }
@@ -137,7 +137,7 @@ type RefusalCode = 'credential/rejected' | 'gateway/internal' | 'settings/confli
 
 /** One refusal per code, each carrying the details its own code declares. */
 const REFUSALS: { [Code in RefusalCode]: (message: string) => RemoteError<Code> } = {
-  'credential/rejected': message => new RemoteError('credential/rejected', message, { ref: 'TOKAMAK_API_KEY' }),
+  'credential/rejected': message => new RemoteError('credential/rejected', message, { ref: 'CODE_AIO_LLM_API_KEY' }),
   'gateway/internal': message => new RemoteError('gateway/internal', message, {}),
   'settings/conflict': message =>
     new RemoteError('settings/conflict', message, { ns: 'llm-pi-ai', expected: 4, actual: 5 }),
@@ -161,11 +161,11 @@ function scriptedFace(overrides: {
   const face = {
     llm: {
       listProviders: vi.fn((): ReturnType<PageContext['remote']['llm']['listProviders']> => Promise.resolve(remoteOk([
-        { id: 'tokamak', name: 'Tokamak' },
+        { id: 'gateway', name: 'Gateway' },
         { id: 'openai', name: 'openai' },
       ]))),
       listConfigurableProviders: vi.fn(() => Promise.resolve(remoteOk([
-        { provider: 'tokamak', displayName: 'Tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'], active: true },
+        { provider: 'gateway', displayName: 'Gateway', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'gateway'], active: true },
         {
           provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'], active: true,
           defaultBaseURL: 'https://api.openai.com/v1', baseURLEnv: ['FIXTURE_ENDPOINT'], nativeAuth: { env: ['OPENAI_API_KEY'], oauth: false },
@@ -305,10 +305,10 @@ async function mountSection(overrides: Parameters<typeof scriptedFace>[0] = {}) 
   return mountFace(scriptedFace(overrides))
 }
 
-/** Mount the section and open the Tokamak route's editor through its row's Edit action. */
-async function mountTokamakCard(overrides: Parameters<typeof scriptedFace>[0] = {}) {
+/** Mount the section and open the Gateway route's editor through its row's Edit action. */
+async function mountGatewayCard(overrides: Parameters<typeof scriptedFace>[0] = {}) {
   const mounted = await mountSection(overrides)
-  fireEvent.click(screen.getByRole('button', { name: tokamakCopy(en.editProvider) }))
+  fireEvent.click(screen.getByRole('button', { name: gatewayCopy(en.editProvider) }))
   return mounted
 }
 
@@ -342,7 +342,7 @@ describe('ModelsSection', () => {
     const { view, controller, face, mirror, mutate } = await mountSection()
     view.unmount()
     const before = controller.store.getSnapshot().namespaces.get('llm-pi-ai')!
-    mirror.acceptView(withTokamakBaseURL(before, 'https://current.example', 1))
+    mirror.acceptView(withGatewayBaseURL(before, 'https://current.example', 1))
     const read = Promise.withResolvers<RemoteResult<Record<string, CredentialInfo>>>()
     const started = Promise.withResolvers<undefined>()
     face.credentials.describe.mockImplementationOnce(() => { started.resolve(undefined); return read.promise })
@@ -359,24 +359,24 @@ describe('ModelsSection', () => {
         renderSlot={() => null}
       />)
       expect(screen.getByText(en.intro)).toBeTruthy()
-      expect(screen.queryByRole('button', { name: tokamakCopy(en.editProvider) })).toBeNull()
+      expect(screen.queryByRole('button', { name: gatewayCopy(en.editProvider) })).toBeNull()
       expect(screen.queryByRole('button', { name: en.add })).toBeNull()
     } finally {
       await act(async () => { read.resolve(remoteOk({})); await refreshing })
     }
-    fireEvent.click(await screen.findByRole('button', { name: tokamakCopy(en.editProvider) }))
+    fireEvent.click(await screen.findByRole('button', { name: gatewayCopy(en.editProvider) }))
     fireEvent.click(screen.getByText(en.customized))
     const url = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
     expect(url.value).toBe('https://current.example')
     fireEvent.change(url, { target: { value: 'https://next.example' } })
     fireEvent.click(screen.getByRole('button', { name: en.apply }))
     await waitFor(() => { expect(mutate).toHaveBeenCalledWith(
-      'llm-pi-ai', [{ op: 'set', path: ['providers', 'tokamak', 'baseURL'], value: 'https://next.example' }], 1,
+      'llm-pi-ai', [{ op: 'set', path: ['providers', 'gateway', 'baseURL'], value: 'https://next.example' }], 1,
     ) })
     await screen.findByRole('status')
   })
   it('waits for the current snapshot before remounting an editor after a failed page load', async () => {
-    const { controller, face, mirror, mutate } = await mountTokamakCard()
+    const { controller, face, mirror, mutate } = await mountGatewayCard()
     const oldKey = screen.getByLabelText<HTMLInputElement>(en.keyInput)
     fireEvent.change(oldKey, { target: { value: 'sk-discarded-on-error' } })
     face.llm.listProviders.mockResolvedValueOnce(remoteFail('directory unavailable', 'gateway/internal'))
@@ -384,7 +384,7 @@ describe('ModelsSection', () => {
     expect(screen.queryByLabelText(en.keyInput)).toBeNull()
     expect(screen.getByText(`${en.loadFailed}: directory unavailable`)).toBeTruthy()
     const before = controller.store.getSnapshot().namespaces.get('llm-pi-ai')!
-    mirror.acceptView(withTokamakBaseURL(before, 'https://recovered.example', 2))
+    mirror.acceptView(withGatewayBaseURL(before, 'https://recovered.example', 2))
     const read = Promise.withResolvers<RemoteResult<Record<string, CredentialInfo>>>()
     const started = Promise.withResolvers<undefined>()
     const describe = face.credentials.describe.getMockImplementation()!
@@ -414,12 +414,12 @@ describe('ModelsSection', () => {
     fireEvent.change(url, { target: { value: 'https://after-retry.example' } })
     fireEvent.click(screen.getByRole('button', { name: en.apply }))
     await waitFor(() => { expect(mutate).toHaveBeenCalledWith(
-      'llm-pi-ai', [{ op: 'set', path: ['providers', 'tokamak', 'baseURL'], value: 'https://after-retry.example' }], 2,
+      'llm-pi-ai', [{ op: 'set', path: ['providers', 'gateway', 'baseURL'], value: 'https://after-retry.example' }], 2,
     ) })
     await screen.findByRole('status')
   })
   it('preserves a mounted editor draft while its current refresh is pending', async () => {
-    const { controller, face } = await mountTokamakCard()
+    const { controller, face } = await mountGatewayCard()
     const key = screen.getByLabelText<HTMLInputElement>(en.keyInput)
     fireEvent.change(key, { target: { value: 'sk-unsaved-setup-draft' } })
     const read = Promise.withResolvers<RemoteResult<Record<string, CredentialInfo>>>()
@@ -438,7 +438,7 @@ describe('ModelsSection', () => {
 
   it('checks current readiness before opening an editor and preserves an open draft during refresh', async () => {
     const { controller } = await mountSection()
-    const edit = screen.getByRole('button', { name: tokamakCopy(en.editProvider) })
+    const edit = screen.getByRole('button', { name: gatewayCopy(en.editProvider) })
     const ready = controller.store.getSnapshot()
     const snapshot = vi.spyOn(controller.store, 'getSnapshot').mockReturnValue({ ...ready, status: 'loading' })
     try {
@@ -511,7 +511,7 @@ describe('ModelsSection', () => {
   })
 
   it('waits for saved credential confirmation before removing its managed key', async () => {
-    const configured = new Set(['TOKAMAK_API_KEY'])
+    const configured = new Set(['CODE_AIO_LLM_API_KEY'])
     const set = vi.fn((ref: string) => { configured.add(ref); return Promise.resolve(remoteOk(undefined)) })
     const scripted = scriptedFace({ set })
     const read = Promise.withResolvers<RemoteResult<Record<string, CredentialInfo>>>()
@@ -539,7 +539,7 @@ describe('ModelsSection', () => {
       fireEvent.click(remove)
       expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
       holdJoin = false
-      await act(async () => { read.resolve(answer(['TOKAMAK_API_KEY', 'OPENAI_API_KEY'])) })
+      await act(async () => { read.resolve(answer(['CODE_AIO_LLM_API_KEY', 'OPENAI_API_KEY'])) })
       await screen.findByText(openaiCopy(en.savedProvider))
       fireEvent.click(remove)
       const dialog = screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })
@@ -550,7 +550,7 @@ describe('ModelsSection', () => {
       await waitFor(() => { expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull() })
     } finally {
       holdJoin = false
-      await act(async () => { read.resolve(answer(['TOKAMAK_API_KEY', 'OPENAI_API_KEY'])) })
+      await act(async () => { read.resolve(answer(['CODE_AIO_LLM_API_KEY', 'OPENAI_API_KEY'])) })
     }
   })
 
@@ -599,7 +599,7 @@ describe('ModelsSection', () => {
     const { renderSlot } = await mountSection()
     const cards = cardSeatCalls(renderSlot)
     expect(cards).toContainEqual(['openai', true, true, 'llm-pi-ai'])
-    expect(cards).toContainEqual(['tokamak', true, false, 'llm-pi-ai'])
+    expect(cards).toContainEqual(['gateway', true, false, 'llm-pi-ai'])
     // The footer seat renders once below the rows and the add controls.
     expect(renderSlot.mock.calls.filter(call => call[0] === 'settings.models.footer')).toEqual([
       ['settings.models.footer', {}],
@@ -633,7 +633,7 @@ describe('ModelsSection', () => {
     const { renderSlot, face, controller } = await mountSection()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
     const directory = [
-      { provider: 'tokamak', displayName: 'Tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'], active: true },
+      { provider: 'gateway', displayName: 'Gateway', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'gateway'], active: true },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'], active: true },
     ].map(({ active: _active, ...entry }) => entry)
     face.llm.listConfigurableProviders.mockImplementation(() => Promise.resolve(remoteOk(directory)))
@@ -651,8 +651,8 @@ describe('ModelsSection', () => {
     expect(configured.className).toContain('credentialDotConfigured')
     expect(configured.closest('li')?.textContent).toContain('openai')
     const missing = screen.getByRole('img', { name: en.credentialMissing })
-    expect(missing.closest('li')?.textContent).toContain('Tokamak')
-    fireEvent.click(screen.getByRole('button', { name: tokamakCopy(en.editProvider) }))
+    expect(missing.closest('li')?.textContent).toContain('Gateway')
+    fireEvent.click(screen.getByRole('button', { name: gatewayCopy(en.editProvider) }))
     expect(screen.getByLabelText(en.keyInput)).toBeTruthy()
   })
   it('marks only a confirmed missing reference and leaves native or unavailable state unmarked', async () => {
@@ -675,7 +675,7 @@ describe('ModelsSection', () => {
     expect(missing.map(dot => dot.getAttribute('title'))).toEqual([en.credentialMissing, en.credentialMissing])
     expect(missing.every(dot => dot.className.includes('credentialDotMissing'))).toBe(true)
     expect(missing.map(dot => dot.closest('li')?.textContent)).toEqual([
-      expect.stringContaining('Tokamak'), expect.stringContaining('openai'),
+      expect.stringContaining('Gateway'), expect.stringContaining('openai'),
     ])
     expect(screen.queryByRole('img', { name: en.credentialConfigured })).toBeNull()
     expect(screen.getByText('zombie').closest('li')?.querySelector('[role="img"]')).toBeNull()
@@ -687,8 +687,8 @@ describe('ModelsSection', () => {
   })
 
   it('uses one stable provider identity in action copy', () => {
-    expect(providerTargetLabel(TOKAMAK_TARGET)).toBe('Tokamak (tokamak)')
-    expect(providerCopy(en.deleteTitle, TOKAMAK_TARGET)).toBe('Delete Tokamak (tokamak)?')
+    expect(providerTargetLabel(GATEWAY_TARGET)).toBe('Gateway (gateway)')
+    expect(providerCopy(en.deleteTitle, GATEWAY_TARGET)).toBe('Delete Gateway (gateway)?')
     expect(providerTargetLabel(OPENAI_TARGET)).toBe('openai')
   })
 
@@ -702,20 +702,20 @@ describe('ModelsSection', () => {
   })
 
   it('stores a typed key write-only from the provider card without touching settings', async () => {
-    const { set, mutate, face } = await mountTokamakCard()
+    const { set, mutate, face } = await mountGatewayCard()
     const key = screen.getByLabelText<HTMLInputElement>(en.keyInput)
     fireEvent.change(key, { target: { value: '  sk-live  ' } })
     fireEvent.click(screen.getByText(en.apply))
-    await waitFor(() => { expect(set).toHaveBeenCalledWith('TOKAMAK_API_KEY', 'sk-live') })
+    await waitFor(() => { expect(set).toHaveBeenCalledWith('CODE_AIO_LLM_API_KEY', 'sk-live') })
     expect(mutate).not.toHaveBeenCalled()
     // The saved key re-loads the join; the settings answer rides the shared
     // mirror, so the reload shows as a directory read rather than a describe.
     await waitFor(() => { expect(face.llm.listProviders.mock.calls.length).toBeGreaterThan(1) })
     expect((await screen.findByRole('status')).textContent).toBe(
-      providerCopy(en.savedProvider, TOKAMAK_TARGET),
+      providerCopy(en.savedProvider, GATEWAY_TARGET),
     )
     fireEvent.click(screen.getByText(en.add))
-    expect(screen.queryByText(providerCopy(en.savedProvider, TOKAMAK_TARGET))).toBeNull()
+    expect(screen.queryByText(providerCopy(en.savedProvider, GATEWAY_TARGET))).toBeNull()
   })
 
   it('reuses the provider editor as a required credential-only onboarding form', async () => {
@@ -728,12 +728,12 @@ describe('ModelsSection', () => {
     const { ProviderEditor } = await import('../src/client/ProviderEditor.tsx')
 
     render(<ProviderEditor
-      provider="tokamak"
-      displayName="Tokamak"
+      provider="gateway"
+      displayName="Gateway"
       hideTitle
       namespace={piAiView()}
       schema={settingsSchema}
-      settingsPath={['providers', 'tokamak']}
+      settingsPath={['providers', 'gateway']}
       operations={operationsWith(face)}
       t={t}
       readOnly={false}
@@ -766,7 +766,7 @@ describe('ModelsSection', () => {
     fireEvent.click(save)
 
     expect(await screen.findByText(en.onboardingSaving)).toBeTruthy()
-    expect(set).toHaveBeenCalledWith('TOKAMAK_API_KEY', 'sk-onboarding')
+    expect(set).toHaveBeenCalledWith('CODE_AIO_LLM_API_KEY', 'sk-onboarding')
     expect(mutate).not.toHaveBeenCalled()
     expect(onClose).not.toHaveBeenCalled()
 
@@ -779,11 +779,11 @@ describe('ModelsSection', () => {
   })
 
   it('materializes inherited models and adds an arbitrary model id', async () => {
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     expect(screen.getByText(en.modelsInherited)).toBeTruthy()
     expect(screen.getAllByLabelText(new RegExp(en.modelId)).map(input => (input as HTMLInputElement).value))
-      .toEqual(['tokamak-flash', 'tokamak-pro'])
+      .toEqual(['replay-flash', 'gateway-pro'])
 
     fireEvent.click(screen.getByText(en.addModel))
     const ids = screen.getAllByLabelText(new RegExp(en.modelId))
@@ -801,9 +801,9 @@ describe('ModelsSection', () => {
       'llm-pi-ai',
       [{
         op: 'set',
-        path: ['providers', 'tokamak', 'models'],
+        path: ['providers', 'gateway', 'models'],
         value: [
-          ...TOKAMAK_MODELS,
+          ...GATEWAY_MODELS,
           { id: 'private-preview', name: 'Private Preview', contextWindow: 131_072, input: ['text', 'image'] },
         ],
       }],
@@ -812,11 +812,11 @@ describe('ModelsSection', () => {
   })
 
   it('rejects duplicate model ids before writing', async () => {
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     fireEvent.click(screen.getByText(en.addModel))
     const ids = screen.getAllByLabelText(new RegExp(en.modelId))
-    fireEvent.change(ids[2] as HTMLInputElement, { target: { value: 'tokamak-flash' } })
+    fireEvent.change(ids[2] as HTMLInputElement, { target: { value: 'replay-flash' } })
     fireEvent.click(screen.getByText(en.apply))
 
     await screen.findByText(`Model 3: ${en.modelIdDuplicate}`)
@@ -882,7 +882,7 @@ describe('ModelsSection', () => {
   })
 
   it('accepts a suffixed context window and stores the plain count', async () => {
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     expandRow(1)
     expandRow(2)
@@ -906,10 +906,10 @@ describe('ModelsSection', () => {
       'llm-pi-ai',
       [{
         op: 'set',
-        path: ['providers', 'tokamak', 'models'],
+        path: ['providers', 'gateway', 'models'],
         value: [
-          { ...TOKAMAK_MODELS[0], contextWindow: 1_000_000 },
-          { ...TOKAMAK_MODELS[1], contextWindow: 256_000 },
+          { ...GATEWAY_MODELS[0], contextWindow: 1_000_000 },
+          { ...GATEWAY_MODELS[1], contextWindow: 256_000 },
         ],
       }],
       0,
@@ -917,7 +917,7 @@ describe('ModelsSection', () => {
   })
 
   it('keeps unreadable context-window text on screen and refuses the write', async () => {
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     expandRow(1)
     expandRow(2)
@@ -936,7 +936,7 @@ describe('ModelsSection', () => {
 
   it.each([
     ['the schema default', undefined],
-    ['the composition entry', { providers: { tokamak: { models: [{ id: 'pinned-by-deployment' }] } } }],
+    ['the composition entry', { providers: { gateway: { models: [{ id: 'pinned-by-deployment' }] } } }],
   ])('restores %s the moment the override is dropped, not after a reload', async (_label, base) => {
     // The regression: reset read the EFFECTIVE value, which still carries the
     // stored override until the unset is applied — so the rows did not change
@@ -947,7 +947,7 @@ describe('ModelsSection', () => {
         models: Schema.array(PiAiModel).default([{ id: 'schema-default' }]),
       })),
     })
-    const stored = { providers: { tokamak: { models: [{ id: 'user-only-model', name: 'User Only' }] } } }
+    const stored = { providers: { gateway: { models: [{ id: 'user-only-model', name: 'User Only' }] } } }
     const overridden: SettingsNamespaceView = {
       ns: 'llm-pi-ai',
       schema: JSON.parse(JSON.stringify(withCatalogDefault.toJSON())) as JsonValue,
@@ -960,11 +960,11 @@ describe('ModelsSection', () => {
     }
     const { ProviderEditor } = await import('../src/client/ProviderEditor.tsx')
     render(<ProviderEditor
-      provider="tokamak"
-      displayName="Tokamak"
+      provider="gateway"
+      displayName="Gateway"
       namespace={overridden}
       schema={settingsSchema}
-      settingsPath={['providers', 'tokamak']}
+      settingsPath={['providers', 'gateway']}
       operations={operationsWith(face)}
       t={t}
       readOnly={false}
@@ -986,7 +986,7 @@ describe('ModelsSection', () => {
     // The regression: one active buffer meant editing a second row displaced
     // the first, which then fell back to rendering its stored NaN as `NaN` —
     // losing the text the user was told they could still correct.
-    await mountTokamakCard()
+    await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     expandRow(1)
     expandRow(2)
@@ -1000,7 +1000,7 @@ describe('ModelsSection', () => {
   })
 
   it('re-keys the typed text around a removed row', async () => {
-    await mountTokamakCard()
+    await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     const windows = (): HTMLInputElement[] => capacityInputs(en.contextWindow)
     const removeRow = (at: number): void => {
@@ -1034,7 +1034,7 @@ describe('ModelsSection', () => {
     // The regression: reset removed the override but left the buffer, so an
     // inherited row displayed text no settings layer stores — and because an
     // unreadable buffer never settles, it stayed there indefinitely.
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     expandRow(1)
     const windows = capacityInputs(en.contextWindow)
@@ -1055,7 +1055,7 @@ describe('ModelsSection', () => {
   })
 
   it('edits an output cap per model and carries its text across a removal', async () => {
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     expandRow(1)
     expandRow(2)
@@ -1076,8 +1076,8 @@ describe('ModelsSection', () => {
       'llm-pi-ai',
       [{
         op: 'set',
-        path: ['providers', 'tokamak', 'models'],
-        value: [{ ...TOKAMAK_MODELS[1], maxTokens: 64_000 }],
+        path: ['providers', 'gateway', 'models'],
+        value: [{ ...GATEWAY_MODELS[1], maxTokens: 64_000 }],
       }],
       0,
     ])
@@ -1092,7 +1092,7 @@ describe('ModelsSection', () => {
   })
 
   it('can empty and reset the model override, then clear optional fields without dropping hidden data', async () => {
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     fireEvent.click(screen.getAllByLabelText(new RegExp(en.removeModel))[0] as HTMLElement)
     fireEvent.click(screen.getByLabelText(new RegExp(en.removeModel)))
@@ -1112,10 +1112,10 @@ describe('ModelsSection', () => {
       'llm-pi-ai',
       [{
         op: 'set',
-        path: ['providers', 'tokamak', 'models'],
+        path: ['providers', 'gateway', 'models'],
         value: [
-          { id: 'tokamak-flash', description: 'Preserved hidden detail' },
-          TOKAMAK_MODELS[1],
+          { id: 'replay-flash', description: 'Preserved hidden detail' },
+          GATEWAY_MODELS[1],
         ],
       }],
       0,
@@ -1124,7 +1124,7 @@ describe('ModelsSection', () => {
 
   it('clears an inherited override with an unset op, never a whole-section replace', async () => {
     // A whole-section replace would clobber sibling overrides to clear one field.
-    const { mutate } = await mountTokamakCard()
+    const { mutate } = await mountGatewayCard()
     fireEvent.click(screen.getByText(en.customized))
     const url = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
     expect(url.value).toBe('https://base')
@@ -1135,13 +1135,13 @@ describe('ModelsSection', () => {
     // sibling overrides with a whole-section replacement.
     expect(mutate.mock.calls[0]).toEqual([
       'llm-pi-ai',
-      [{ op: 'unset', path: ['providers', 'tokamak', 'baseURL'] }],
+      [{ op: 'unset', path: ['providers', 'gateway', 'baseURL'] }],
       0,
     ])
   })
 
   it('saves credentials', async () => {
-    const { set } = await mountTokamakCard()
+    const { set } = await mountGatewayCard()
     fireEvent.change(await screen.findByLabelText(en.keyInput), { target: { value: 'test-key' } })
     fireEvent.click(screen.getByText(en.apply))
     await waitFor(() => { expect(screen.queryByText(en.apply)).toBeNull() })
@@ -1149,7 +1149,7 @@ describe('ModelsSection', () => {
   })
 
   it('reveals only the current key draft and masks it again on change', async () => {
-    const { set } = await mountTokamakCard()
+    const { set } = await mountGatewayCard()
     const input = await screen.findByLabelText<HTMLInputElement>(en.keyInput)
     expect(input.type).toBe('password')
     expect(input.value).toBe('')
@@ -1316,15 +1316,15 @@ describe('ModelsSection', () => {
       t={t}
       renderSlot={() => null}
     />)
-    fireEvent.click(screen.getByRole('button', { name: tokamakCopy(en.editProvider) }))
+    fireEvent.click(screen.getByRole('button', { name: gatewayCopy(en.editProvider) }))
     const key = await screen.findByLabelText<HTMLInputElement>(en.keyInput)
-    expect(key.placeholder).toBe(en.keyPlaceholderFallback.replace('{hint}', 'TOKAMAK_API_KEY'))
+    expect(key.placeholder).toBe(en.keyPlaceholderFallback.replace('{hint}', 'CODE_AIO_LLM_API_KEY'))
   })
 
   it('tells the user to reopen when another writer moved the namespace first', async () => {
     // The stale-draft overwrite: two tabs open the same card, the other saves,
     // and this one must be refused rather than replay its opening snapshot.
-    const { set } = await mountTokamakCard({
+    const { set } = await mountGatewayCard({
       mutate: vi.fn(() => Promise.resolve(remoteFail('changed since it was read', 'settings/conflict'))),
     })
     fireEvent.click(screen.getByText(en.customized))
@@ -1335,7 +1335,7 @@ describe('ModelsSection', () => {
   })
 
   it('keeps the card usable after a refused write', async () => {
-    await mountTokamakCard({
+    await mountGatewayCard({
       mutate: vi.fn(() => Promise.resolve(remoteFail('the host refused', 'settings/rejected'))),
     })
     fireEvent.click(screen.getByText(en.customized))
@@ -1347,7 +1347,7 @@ describe('ModelsSection', () => {
   })
 
   it('surfaces a refused credential write on the card', async () => {
-    await mountTokamakCard({
+    await mountGatewayCard({
       set: vi.fn(() => Promise.resolve(remoteFail(
         'credentials-local: invalid document at /home/user/.config/code-aio-alpha/.credentials.yaml: BAD_INDENT at line 3, column 1',
       ))),
@@ -1531,7 +1531,7 @@ describe('ModelsSection', () => {
   it('opens on the custom mode when every catalog provider is already configured', async () => {
     const scripted = scriptedFace()
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
-      { provider: 'tokamak', displayName: 'Tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'] },
+      { provider: 'gateway', displayName: 'Gateway', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'gateway'] },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
     ]))
     await mountFace(scripted)
@@ -1584,7 +1584,7 @@ describe('ModelsSection', () => {
   it('picks a catalog target when the catalog becomes addable after the card opened', async () => {
     const scripted = scriptedFace()
     const exhausted = [
-      { provider: 'tokamak', displayName: 'Tokamak', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'tokamak'] },
+      { provider: 'gateway', displayName: 'Gateway', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'gateway'] },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
     ]
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk(exhausted))
@@ -1763,7 +1763,7 @@ describe('ModelsSection', () => {
       t={t}
       renderSlot={() => null}
     />)
-    await screen.findByText('Tokamak')
+    await screen.findByText('Gateway')
   })
 
   it('removes by unsetting the profile path, never by rebuilding the section', async () => {
@@ -1888,7 +1888,7 @@ describe('apiKeyFailure', () => {
   })
 
   it.each([
-    ['a pasted environment line', 'TOKAMAK_API_KEY=sk-abc'],
+    ['a pasted environment line', 'CODE_AIO_LLM_API_KEY=sk-abc'],
     ['double quotes', '"sk-abc"'],
     ['single quotes', '\'sk-abc\''],
     ['backticks', '`sk-abc`'],
@@ -2079,13 +2079,13 @@ it('shows endpoint configuration variables without presenting them as credential
 
 it.each([true, false, undefined])('shows the confirmed fallback state without assuming a connection works: %s', (configured) => {
   renderPiAiEditor('deepseek', piAiView(), {
-    nativeAuth: { env: ['TOKAMAK_API_KEY'], oauth: false },
-    ...configured === undefined ? {} : { credentialChecks: { TOKAMAK_API_KEY: { configured, writable: true } } },
+    nativeAuth: { env: ['CODE_AIO_LLM_API_KEY'], oauth: false },
+    ...configured === undefined ? {} : { credentialChecks: { CODE_AIO_LLM_API_KEY: { configured, writable: true } } },
   })
   const input = screen.getByLabelText<HTMLInputElement>(en.keyInput)
-  expect(input.placeholder).toBe(en.keyPlaceholderFallback.replace('{hint}', 'TOKAMAK_API_KEY'))
-  const hint = configured === true ? en.keyFallbackDetected.replace('{hint}', 'TOKAMAK_API_KEY')
-    : configured === false ? en.keyFallbackMissing.replace('{hint}', 'TOKAMAK_API_KEY') : en.keyFallbackUnchecked
+  expect(input.placeholder).toBe(en.keyPlaceholderFallback.replace('{hint}', 'CODE_AIO_LLM_API_KEY'))
+  const hint = configured === true ? en.keyFallbackDetected.replace('{hint}', 'CODE_AIO_LLM_API_KEY')
+    : configured === false ? en.keyFallbackMissing.replace('{hint}', 'CODE_AIO_LLM_API_KEY') : en.keyFallbackUnchecked
   expect(screen.getByText(hint).getAttribute('role')).toBeNull()
   expect(document.getElementById(input.getAttribute('aria-describedby')!)?.textContent).toBe(hint)
   fireEvent.change(input, { target: { value: 'new-key' } })

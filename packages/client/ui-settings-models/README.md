@@ -9,7 +9,7 @@ Desktop product events use the optional [product analytics service](../product-a
 
 ## Summary
 
-`code-aio-client-ui-settings-models` is the Models settings page of the code-aio web client: users configure API keys (stored write-only under the profile's credential reference), edit each provider's model list, and hand-declare custom pi-ai routes, with provider rows and one editor card at a time. The page joins the provider directory, the settings document, and the credential descriptions into one shared snapshot, so a row's state stays consistent across all three. It also walks first-run users through two ordered dialogs — a versioned preview notice and the conditional Tokamak credential step.
+`code-aio-client-ui-settings-models` is the Models settings page of the code-aio web client: users configure API keys (stored write-only under the profile's credential reference), edit each provider's model list, and hand-declare custom pi-ai routes, with provider rows and one editor card at a time. The page joins the provider directory, the settings document, and the credential descriptions into one shared snapshot, so a row's state stays consistent across all three. It also walks first-run users through two ordered dialogs — a versioned preview notice and the conditional model step.
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@ A provider with a stored catalog error remains visible with its diagnostic and e
 
 After Apply closes an editor, its saved status appears when the current provider, settings, and credential snapshot is ready. Opening any row's editor, adding a provider, and opening a removal confirmation wait for that refresh. A newly opened Models section, or one retrying after a page-load failure, waits for a ready snapshot before mounting editors. A background refresh preserves an open draft while its editor remains mounted; a failed page load or provider removal can close it.
 
-Host configuration `credentialOnboarding` defaults to `true`. The Electron preload marker suppresses automatic credential onboarding and the Web welcome notice; Models settings and explicit API-key editing remain available. The [account plugin](../ui-settings-account/README.md#desktop-onboarding) owns the Desktop introduction. Other native shells can disable only the credential step with `credentialOnboarding: false`. Host publishes these public options through `webserver/index-inject`, and Client validates them before registering dialogs. They are page initialization data, not a durable completion marker.
+Host configuration `credentialOnboarding` defaults to `true`. The Electron preload marker suppresses automatic credential onboarding and the Web welcome notice; Models settings and explicit API-key editing remain available. [ui-desktop-onboarding](../ui-desktop-onboarding/README.md) owns the Desktop introduction. Other native shells can disable only the credential step with `credentialOnboarding: false`. Host publishes these public options through `webserver/index-inject`, and Client validates them before registering dialogs. They are page initialization data, not a durable completion marker.
 
 ### API keys
 
@@ -67,7 +67,7 @@ Empty pi-ai capacity fields display `1M` for the context window and `128K` for m
 
 ### First-run dialogs
 
-After the versioned notice step completes, the model step projects first-run readiness from the same joined snapshot. ANY provider the user can already reach ends it without rendering; only a user with none is offered the `onboardingRoute` provider, which defaults to the `tokamak` route of `llm-pi-ai`. Configure later completes only this coordinator pass, and an absent adapter, inactive route, failed join, read-only deployment, or unusable capability completes the step without rendering — Models remains the diagnostic surface.
+After the versioned notice step completes, the model step projects first-run readiness from the same joined snapshot. ANY provider the user can already reach ends it without rendering; only a user with none is offered the local model and, when `onboardingRoute` names a provider row, that provider's API key. Configure later completes only this coordinator pass, and an absent adapter, inactive route, failed join, read-only deployment, or unusable capability completes the step without rendering — Models remains the diagnostic surface.
 
 ### Extension slots
 

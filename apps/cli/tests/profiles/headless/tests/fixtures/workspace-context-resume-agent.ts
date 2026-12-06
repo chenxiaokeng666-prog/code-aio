@@ -19,7 +19,7 @@ export const inject = ['agents', 'agentLoop', 'sessionPersistence']
 export async function apply(ctx: Context): Promise<void> {
   const handle = await ctx.agents.resume({
     resumeSessionId: 'workspace-context-resume' as SessionId,
-    agentOptions: { provider: 'tokamak-official', model: 'tokamak-1-preview' },
+    agentOptions: { provider: 'replay-official', model: 'replay-1-preview' },
   })
   ctx.effect(() => () => handle.dispose(), 'workspace-context-resume-agent.handle')
 }

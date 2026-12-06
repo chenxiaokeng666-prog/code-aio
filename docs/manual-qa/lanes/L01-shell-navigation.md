@@ -25,7 +25,7 @@ Needs: the seed. Port block 9410. Seed the chat list first: create five chats wi
 | L01-15 | any | Right-click a chat. | A menu offers at least rename, pin or favourite if present, and delete. Each does what it says. Delete asks first | P1 |
 | L01-16 | any | Rename a chat to a very long title, then to an empty title. | A long title ends with an ellipsis, never pushes the time label. An empty title is refused or reverts, never saved blank | P2 |
 | L01-17 | any | Look at the account footer. | One row: the settings icon, the account name and "Local" (or the signed-in name). Same height and hover as the nav rows | P2 |
-| L01-18 | any | Click the footer. | A menu: Settings (Cmd+,), Language, Inference configuration, View changelog, Learn more, and Sign in with Tokamak when signed out | P1 |
+| L01-18 | any | Click the footer. | A menu: Settings (Cmd+,), Language, Inference configuration, View changelog, and Learn more | P1 |
 | L01-19 | any | macOS: look at the traffic lights next to the sidebar title. | They are centred on the sidebar title line | P3 |
 | L01-20 | any | Close the window with the red button. Reopen the app from the Dock. | The window returns on the same page. Closing with a running turn asks or stops it clearly (see L11-05) | P1 |
 | L01-21 | any | Quit and relaunch. | Selected chat, scroll position of the list and sidebar visibility are as left | P1 |

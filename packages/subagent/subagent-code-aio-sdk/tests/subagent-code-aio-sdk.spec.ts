@@ -293,15 +293,15 @@ describe('code-aio-subagent-code-aio-sdk provider', () => {
     process.env.CODE_AIO_TEST_AMBIENT_SECRET_KEY = 'leak-me-not'
     try {
       const ctx = await setup({
-        FAKE_ECHO_ENV: 'CODE_AIO_TEST_AMBIENT_SECRET_KEY,TOKAMAK_API_KEY',
-        TOKAMAK_API_KEY: 'explicit-child-key',
+        FAKE_ECHO_ENV: 'CODE_AIO_TEST_AMBIENT_SECRET_KEY,CODE_AIO_LLM_API_KEY',
+        CODE_AIO_LLM_API_KEY: 'explicit-child-key',
         FAKE_TEXT: 'done',
       })
       const run = await startExternalActivation(ctx, 'code-aio-sdk', request())
       const result = await run.result
       const answer = text(result.output)
       expect(answer).toContain('CODE_AIO_TEST_AMBIENT_SECRET_KEY=\n')
-      expect(answer).toContain('TOKAMAK_API_KEY=explicit-child-key')
+      expect(answer).toContain('CODE_AIO_LLM_API_KEY=explicit-child-key')
       await run.dispose()
       await ctx.fiber.dispose()
     } finally {

@@ -19,27 +19,27 @@
     root: !!js process.env.CODE_AIO_SNAPSHOT_SESSIONS_ROOT ?? codeAioHomePath('sessions')
     compression: !!js "process.env.CODE_AIO_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
-# Recording route: the Tokamak endpoint under the provider id the replay patch serves.
+# Recording route: the Replay endpoint under the provider id the replay patch serves.
 - id: llm-pi-ai
   name: '@code-aio/code-aio-llm-pi-ai'
   config:
     providers:
-      tokamak-official:
-        displayName: Tokamak
+      replay-official:
+        displayName: Replay
         api: openai-completions
-        baseURL: !!js process.env.TOKAMAK_BASE_URL || 'https://api.tokamak.sh/v1'
-        apiKeyEnv: TOKAMAK_API_KEY
+        baseURL: !!js process.env.CODE_AIO_LLM_BASE_URL || 'https://api.replay.sh/v1'
+        apiKeyEnv: CODE_AIO_LLM_API_KEY
         models:
-          - id: tokamak-1-preview
-          - id: tokamak-1-pro
-          - id: tokamak-1-vision
+          - id: replay-1-preview
+          - id: replay-1-pro
+          - id: replay-1-vision
             input: [text, image]
 
 - id: acp
   name: '@code-aio/code-aio-acp'
   config:
-    provider: tokamak-official
-    model: tokamak-1-preview
+    provider: replay-official
+    model: replay-1-preview
 
 - id: system-prompt
   name: '@code-aio/code-aio-system-prompt'

@@ -14,7 +14,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@code-aio/code-aio-api-account-controller` | no | Expose safe account operations over authenticated Remote |
 | `@code-aio/code-aio-api-gateway` | yes | Typert Remote Host dispatcher and Client API endpoint |
 | `@code-aio/code-aio-api-job-controller` | yes | Job Remote observation stream and the reference-counted client job-output service |
 | `@code-aio/code-aio-api-llama-cpp-controller` | no | Authenticated browser access to the managed local llama.cpp model |
@@ -78,6 +77,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@code-aio/code-aio-client-ui-context-menu` | no | Typed, plugin-extensible context menus with captured targets and shared Web presentation |
 | `@code-aio/code-aio-client-ui-conversation` | no | Target-neutral Conversation assembly, shell, composer, queue, and view navigation |
 | `@code-aio/code-aio-client-ui-deliverables` | no | Changed-files card with per-file comparison tabs, delivery cards, and clickable final-response file references for Web |
+| `@code-aio/code-aio-client-ui-desktop-onboarding` | yes | Desktop first-run overlay that hosts the onboarding flow and stores its progress |
 | `@code-aio/code-aio-client-ui-directory-picker-browse` | no | In-app directory browsing surface: the workspace directory-flow owner rendering the host's listing and creation primitives |
 | `@code-aio/code-aio-client-ui-directory-picker-native` | no | Native directory-picker surface: the renderless workspace directory-flow occupant driving the local Desktop or Host OS chooser |
 | `@code-aio/code-aio-client-ui-entry-customization` | no | Customize plugin entries in the left sidebar, conversation views, and right sidebar, and quickly create new plugins. |
@@ -103,7 +103,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@code-aio/code-aio-client-ui-secret-mask` | no | Web display masking for recognized credentials in sent user text |
 | `@code-aio/code-aio-client-ui-session` | no | Session Controller adapter for React and session-scoped slots |
 | `@code-aio/code-aio-client-ui-settings` | no | Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract |
-| `@code-aio/code-aio-client-ui-settings-account` | yes | Manage Tokamak login and open Platform billing pages |
 | `@code-aio/code-aio-client-ui-settings-agent-loop` | no | Settings page of the agent loop on the code-aio web client's Plugins page: the parallel tool-call cap of the agent-loop namespace |
 | `@code-aio/code-aio-client-ui-settings-general` | no | Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice |
 | `@code-aio/code-aio-client-ui-settings-local-model` | no | Download, start and stop the managed local llama.cpp model from Settings and first-run setup |
@@ -176,7 +175,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@code-aio/code-aio-authorization` | no | Authorization seam (ctx.authorization): plugin-owned flows that obtain a credential through a conversation with the human |
 | `@code-aio/code-aio-credentials-local` | yes | File-backed credentials provider ($CODE_AIO_HOME/.env under the live process environment) for Code AIO |
-| `@code-aio/code-aio-tokamak-account` | yes | Authorize Tokamak accounts through the CLI device sign-in and store the minted API key |
 
 ## deliverables
 
@@ -526,7 +524,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@code-aio/code-aio-tool-web` | yes | Model-facing web tools (web_search, web_fetch) over the Code AIO web capability seam (ctx.web) |
 | `@code-aio/code-aio-web` | yes | Abstract web access capability seam (ctx.web) for the Code AIO — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy |
 | `@code-aio/code-aio-web-fetch-http` | yes | Anonymous HTTP(S) fetch provider for the Code AIO web capability seam (ctx.web) |
-| `@code-aio/code-aio-web-search` | yes | Tokamak, Exa, Tavily, SearXNG, and You.com web search and fetch providers for the ctx.web capability seam, ported from Code AIO's web search plugin |
+| `@code-aio/code-aio-web-search` | yes | Exa, Tavily, SearXNG, and You.com web search and fetch providers for the ctx.web capability seam, ported from Code AIO's web search plugin |
 
 ## workflow
 

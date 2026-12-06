@@ -26,11 +26,10 @@ window.__ModuleLoader__.load({
           setDefault: selectedDefault => settings('agent-preset-registry', { selectedDefault }),
           saveProfile: profile => settings(id, profile),
           // The first-run model choice, run once onboarding has closed. Each route uses the app's own
-          // flow: a local model chat, the account sign-in dialog, or the Models settings page.
+          // flow: a local model chat or the Models settings page.
           // `model` is the local pick: a curated catalog entry or a Hugging Face file from the catalog.
           connect(route, model) {
             if (route === 'local') return void openLocalChat(model)
-            if (route === 'account') return void ctx.get('accountSignIn')?.start().catch(() => {})
             if (route === 'api-key') ctx.get('settingsNavigation')?.open('models')
           },
           localAvailable: () => llama !== undefined,
@@ -137,7 +136,7 @@ window.__ModuleLoader__.load({
             : h('div', { role: 'status' }, t('onboardingLoading'))
         }
         ctx.slots.inject('settings.onboarding.flow', () => ctx.slots.register({
-          name: 'settings.onboarding.flow', locale: 'settings.account', inject: () => ({ hooks: { language: loadLocale } }),
+          name: 'settings.onboarding.flow', locale: 'settings.onboarding', inject: () => ({ hooks: { language: loadLocale } }),
         }, RenderFlow))
       },
     }

@@ -3,5 +3,5 @@
   - paragraph: Queue submission to retry
 - button "Add files or run commands"
 - 'button "Access mode, current: Project Write"': Project Write
-- button "Select model, current Tokamak 1 Preview": Tokamak 1 Preview
+- button "Select model, current Replay 1 Preview": Replay 1 Preview
 - button "Queue message"

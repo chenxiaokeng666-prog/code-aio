@@ -451,15 +451,15 @@
       - listitem: review-child — Layout review | {{timestamp}} | persisted
       - listitem: review-grandchild — Narrow layout | {{timestamp}} | persisted
 - button "Inspect"
-- button "List models tokamak" [expanded]
+- button "List models replay" [expanded]
 - text: Recorded result
 - list:
   - listitem:
-    - text: tokamak/tokamak-chat
-    - paragraph: Tokamak Chat
+    - text: replay/replay-chat
+    - paragraph: Replay Chat
   - listitem:
-    - text: tokamak/tokamak-reasoner
-    - paragraph: Tokamak Reasoner
+    - text: replay/replay-reasoner
+    - paragraph: Replay Reasoner
 - button "Inspect"
 - button "Create subagent 检查工具卡片布局，并列出三个最值得改进的地方。" [expanded]
 - text: Recorded result

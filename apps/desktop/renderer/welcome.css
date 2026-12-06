@@ -506,7 +506,7 @@ body {
 
 .auth-waiting .copy-link:disabled { cursor: default; }
 
-/* tokamak-harness: local model setup page. */
+/* Local model setup page. */
 #local-page {
   width: 100%;
   max-width: 420px;

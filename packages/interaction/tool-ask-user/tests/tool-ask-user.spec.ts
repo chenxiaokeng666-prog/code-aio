@@ -24,7 +24,7 @@ const testToolSignal = new AbortController().signal
 function headerEvent(seq: number, tools: ToolSchema[]): SessionEvent {
   return {
     type: 'request/header', seq: SessionSeq(seq), time: seq,
-    data: { header: { config: { provider: 'tokamak-official', model: 'tokamak-1-preview' }, tools }, reason: 'initial' },
+    data: { header: { config: { provider: 'replay-official', model: 'replay-1-preview' }, tools }, reason: 'initial' },
   }
 }
 

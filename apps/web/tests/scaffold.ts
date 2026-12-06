@@ -210,13 +210,13 @@ const INSTALL_ANCHOR = join(REPO_ROOT, 'apps/cli/package.json')
 // post-step pressure check would warn every step). The published
 // contextWindow keeps that pressure path provably inert for small fixtures.
 const REPLAY_PROVIDERS = [{
-  id: 'tokamak-official',
-  name: 'Tokamak',
+  id: 'replay-official',
+  name: 'Replay',
   models: [
-    { id: 'tokamak-1-preview', name: 'Tokamak 1 Preview', contextWindow: 128_000 },
+    { id: 'replay-1-preview', name: 'Replay 1 Preview', contextWindow: 128_000 },
     {
-      id: 'tokamak-1-vision',
-      name: 'Tokamak 1 Vision Experimental',
+      id: 'replay-1-vision',
+      name: 'Replay 1 Vision Experimental',
       contextWindow: 1_000_000,
       inputModalities: ['text', 'image'] as const,
       defaultMaxTokens: 256_000,
@@ -388,7 +388,7 @@ export interface LaunchOptions {
   replayContextWindow?: number
   /**
    * Boot only the shipped model routes and default model, with no replay or route-only adapter,
-   * while masking the process environment's TOKAMAK_API_KEY. This is the keyless first-run lane.
+   * while masking the process environment's CODE_AIO_LLM_API_KEY. This is the keyless first-run lane.
    */
   missingModelCredential?: boolean
   /** Leave the current welcome notice pending; ordinary scenarios pre-acknowledge it before browser boot. */
@@ -466,23 +466,23 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     : `/${(publicMount.prefix ?? 'tools/code-aio/').replace(/^\/+|\/+$/gu, '')}/`
   const browserHost = options.remoteAuthority ?? '127.0.0.1'
   if (mode === 'record') {
-    // Recorded fixtures route through `tokamak-official`, which no shipped adapter serves.
-    throw new Error('web e2e record mode needs a live adapter for the tokamak-official replay route; none is composed')
+    // Recorded fixtures route through `replay-official`, which no shipped adapter serves.
+    throw new Error('web e2e record mode needs a live adapter for the replay-official replay route; none is composed')
   }
   const maskModelCredential = options.missingModelCredential === true
   // A keyless run that replays recorded model calls pins the snapshot replay placeholder because
   // recordings ran with a real key. Other runs keep the launching environment, as their goldens do.
   const pinModelCredential = !maskModelCredential
     && options.replayFixture !== undefined && options.replayProvidersOnly !== true
-  const originalModelCredential = process.env.TOKAMAK_API_KEY
+  const originalModelCredential = process.env.CODE_AIO_LLM_API_KEY
   let credentialEnvironmentRestored = false
   const restoreCredentialEnvironment = (): void => {
     if (credentialEnvironmentRestored || (!maskModelCredential && !pinModelCredential)) return
     credentialEnvironmentRestored = true
     if (originalModelCredential === undefined) {
-      Reflect.deleteProperty(process.env, 'TOKAMAK_API_KEY')
+      Reflect.deleteProperty(process.env, 'CODE_AIO_LLM_API_KEY')
     } else {
-      process.env.TOKAMAK_API_KEY = originalModelCredential
+      process.env.CODE_AIO_LLM_API_KEY = originalModelCredential
     }
   }
   const workspaceParent = await realpath(tmpdir())
@@ -536,7 +536,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     if (failures.length > 1) throw new AggregateError(failures, 'web scaffold temp-root setup failed')
     throw error
   }
-  if (maskModelCredential) Reflect.deleteProperty(process.env, 'TOKAMAK_API_KEY')
+  if (maskModelCredential) Reflect.deleteProperty(process.env, 'CODE_AIO_LLM_API_KEY')
   if (pinModelCredential) Object.assign(process.env, REPLAY_CREDENTIAL_ENV)
 
   // The include patch set — the same layer stack the profile boot composes
@@ -561,7 +561,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     { id: 'ui-plugin-manager', config: { registryProbeEnabled: false } },
     ...options.missingModelCredential === true
       ? []
-      : [{ id: 'agent-default-model', config: { provider: 'tokamak-official', model: 'tokamak-1-preview' } }],
+      : [{ id: 'agent-default-model', config: { provider: 'replay-official', model: 'replay-1-preview' } }],
     ...extraOverlayPatches,
     { id: 'agent-preset-registry', config: { default: 'standard' } },
     { id: 'session-persistence-jsonl', config: { root: persistenceRoot } },

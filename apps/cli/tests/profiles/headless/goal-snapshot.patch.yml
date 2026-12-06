@@ -9,8 +9,8 @@
   config:
     agents:
       - id: main
-        provider: tokamak-official
-        model: tokamak-1-preview
+        provider: replay-official
+        model: replay-1-preview
         cwd: !!js process.cwd()
 
 - id: session-persistence-jsonl
@@ -23,7 +23,7 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
+          - id: replay-official
 
 - id: sandbox-policy
   inject: []

@@ -26,24 +26,24 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
-            name: Tokamak
+          - id: replay-official
+            name: Replay
             models:
-              - id: tokamak-1-preview
+              - id: replay-1-preview
                 contextWindow: 1000000
                 defaultMaxTokens: 256000
                 reasoningEfforts: ['off', 'low', 'high', 'max']
                 defaultReasoningEffort: max
-              - id: tokamak-1-pro
-          - id: tokamak-messages
-            name: Tokamak Messages
+              - id: replay-1-pro
+          - id: replay-messages
+            name: Replay Messages
             models:
-              - id: tokamak-1-preview
+              - id: replay-1-preview
                 contextWindow: 1000000
                 defaultMaxTokens: 256000
                 reasoningEfforts: ['off', 'low', 'high', 'max']
                 defaultReasoningEffort: max
-              - id: tokamak-1-pro
+              - id: replay-1-pro
 
 - id: tool-plugin-manager
   disabled: false

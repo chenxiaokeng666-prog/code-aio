@@ -95,8 +95,8 @@ def live_smoke(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
                 raise AssertionError(state.receipt_mode)
             return state.verify_result
 
-    monkeypatch.setenv("TOKAMAK_API_KEY", "unit-test-key")
-    monkeypatch.setenv("TOKAMAK_BASE_URL", "https://api.invalid")
+    monkeypatch.setenv("CODE_AIO_LLM_API_KEY", "unit-test-key")
+    monkeypatch.setenv("CODE_AIO_LLM_BASE_URL", "https://api.invalid")
     monkeypatch.setattr(code_aio, "Code AIO", ScriptedHarness)
     monkeypatch.setattr(globals_["secrets"], "token_hex", fresh_challenge)
     monkeypatch.setitem(globals_, "assert_zstd_session_log", state.checked_logs.append)

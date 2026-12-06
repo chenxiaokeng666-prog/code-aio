@@ -123,7 +123,7 @@ export function createElectronBuilderConfig(
       ...buildVersion === productVersion ? {} : { version: buildVersion },
       ...packaged === undefined ? {} : { codeAioBuildCommit: packaged.commit, codeAioBuildDirty: packaged.dirty },
     },
-    // tokamak-harness: the bundle, menu bar, Dock and installer name.
+    // The bundle, menu bar, Dock and installer name.
     productName: 'Code AIO',
     // The default copyright uses author.name; this line names the product instead.
     copyright: `Copyright © ${new Date().getFullYear()} \${productName}`,
@@ -153,7 +153,6 @@ export function createElectronBuilderConfig(
       'lib/welcome/**/*',
       'lib/preload-app.cjs',
       'lib/preload-mandatory.cjs',
-      'lib/preload-platform-account.cjs',
       'lib/preload-update-dialog.cjs',
       'lib/preload-welcome.cjs',
       'renderer/**/*',

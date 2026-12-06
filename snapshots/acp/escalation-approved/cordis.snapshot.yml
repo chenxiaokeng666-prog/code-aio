@@ -9,8 +9,8 @@
 - id: acp
   name: '@code-aio/code-aio-acp'
   config:
-    provider: tokamak-official
-    model: tokamak-1-preview
+    provider: replay-official
+    model: replay-1-preview
 
 - id: session-persistence-jsonl
   name: '@code-aio/code-aio-session-persistence-jsonl'
@@ -34,11 +34,11 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
-            name: Tokamak
+          - id: replay-official
+            name: Replay
             models:
-              - id: tokamak-1-preview
-              - id: tokamak-1-pro
+              - id: replay-1-preview
+              - id: replay-1-pro
 
     - id: subagent-settlement-marker
       name: './subagent-settlement-marker.ts'

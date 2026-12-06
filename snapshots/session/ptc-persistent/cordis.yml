@@ -8,8 +8,8 @@
 - id: agent-default-model
   name: '@code-aio/code-aio-agent-default-model'
   config:
-    provider: tokamak-official
-    model: tokamak-1-pro
+    provider: replay-official
+    model: replay-1-pro
 
 - id: session-persistence-jsonl
   name: '@code-aio/code-aio-session-persistence-jsonl'

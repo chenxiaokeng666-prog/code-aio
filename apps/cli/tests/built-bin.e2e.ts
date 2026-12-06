@@ -508,9 +508,9 @@ describe.skipIf(!existsSync(codeAioBin))('code-aio BUILT bin (node lib/bin.js, n
         ...process.env,
         CODE_AIO_HOME: home,
         CODE_AIO_TELEMETRY_DISABLED: '1',
-        TOKAMAK_API_KEY: 'built-sdk-profile-no-call',
-        TOKAMAK_BASE_URL: server.baseURL,
-        TOKAMAK_ALLOW_LOOPBACK_HTTP: '1',
+        CODE_AIO_LLM_API_KEY: 'built-sdk-profile-no-call',
+        CODE_AIO_LLM_BASE_URL: server.baseURL,
+        CODE_AIO_LLM_ALLOW_LOOPBACK_HTTP: '1',
       },
       extendEnv: false,
     })
@@ -535,7 +535,7 @@ describe.skipIf(!existsSync(codeAioBin))('code-aio BUILT bin (node lib/bin.js, n
         jsonrpc: '2.0',
         id: 1,
         method: 'initialize',
-        params: { cwd: home, provider: 'tokamak', model: 'tokamak/auto' },
+        params: { cwd: home, provider: 'local', model: 'local' },
       })}\n`)
       const initialized = await response(1)
       expect(initialized, `${JSON.stringify(initialized)}\n${stderr}`).toMatchObject({

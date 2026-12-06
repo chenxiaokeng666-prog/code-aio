@@ -1,8 +1,8 @@
 - id: agent-default-model
   name: '@code-aio/code-aio-agent-default-model'
   config:
-    provider: tokamak-official
-    model: tokamak-1-vision
+    provider: replay-official
+    model: replay-1-vision
 
 - id: session-persistence-jsonl
   name: '@code-aio/code-aio-session-persistence-jsonl'
@@ -28,14 +28,14 @@
       name: '@code-aio/code-aio-llm-replay'
       config:
         providers:
-          - id: tokamak-official
-            name: Tokamak
+          - id: replay-official
+            name: Replay
             models:
-              - id: tokamak-1-preview
+              - id: replay-1-preview
                 inputModalities: [text]
-              - id: tokamak-1-pro
+              - id: replay-1-pro
                 inputModalities: [text]
-              - id: tokamak-1-vision
+              - id: replay-1-vision
                 inputModalities: [text, image]
 
 - id: attachment-local

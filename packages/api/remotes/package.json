@@ -100,8 +100,6 @@
     "@code-aio/code-aio-plugin-market": "workspace:*",
     "@code-aio/code-aio-client-ui-plugin-manager": "workspace:*",
     "@code-aio/code-aio-office-to-pdf": "workspace:*",
-    "@code-aio/code-aio-api-account-controller": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-client-product-analytics": "workspace:*",
     "@code-aio/code-aio-agent-team": "workspace:*",
     "@code-aio/code-aio-client-ui-trajectory": "workspace:*",

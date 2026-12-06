@@ -88,7 +88,7 @@ async function runHeadlessPtySmoke(): Promise<string> {
       env: {
         CODE_AIO_HOME: home,
         CODE_AIO_AGENTS_HOME: join(cwd, '.agents'),
-        TOKAMAK_API_KEY: 'keyless-shutdown-no-call',
+        CODE_AIO_LLM_API_KEY: 'keyless-shutdown-no-call',
         CODE_AIO_TELEMETRY_DISABLED: '1',
         CODE_AIO_TEST_SHUTDOWN_ARM_FILE: join(cwd, 'shutdown-armed'),
       },

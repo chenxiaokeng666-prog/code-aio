@@ -44,7 +44,6 @@
     "@code-aio/code-aio-config-editor": "workspace:*",
     "@code-aio/code-aio-cordis-host-runner": "workspace:*",
     "@code-aio/code-aio-credentials": "workspace:*",
-    "@code-aio/code-aio-tokamak-account": "workspace:*",
     "@code-aio/code-aio-file-reference": "workspace:*",
     "@code-aio/code-aio-fs": "workspace:*",
     "@code-aio/code-aio-fs-local": "workspace:*",

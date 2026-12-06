@@ -84,9 +84,9 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
       expect(send).toHaveBeenCalledWith('code-aio-desktop:locale-changed', 'zh')
     } else {
       expect(exposed.has('codeAioWelcome')).toBe(true)
-      const bridge = exposed.get('codeAioWelcome') as { takeNotice(): Promise<unknown> }
-      void bridge.takeNotice()
-      expect(invoke).toHaveBeenCalledWith('code-aio-welcome:take-notice')
+      const bridge = exposed.get('codeAioWelcome') as { readLocalModel(): Promise<unknown> }
+      void bridge.readLocalModel()
+      expect(invoke).toHaveBeenCalledWith('code-aio-welcome:local-state')
     }
   })
 })

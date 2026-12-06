@@ -27,8 +27,8 @@ on:
         required: false
         default: false
     secrets:
-      TOKAMAK_API_KEY:
-        description: Real Tokamak API key for trusted installed-wheel pull-request tests.
+      CODE_AIO_LLM_API_KEY:
+        description: Real Gateway API key for trusted installed-wheel pull-request tests.
         required: false
   workflow_dispatch:
     inputs:
@@ -405,11 +405,11 @@ jobs:
               || !(github.event.pull_request.head.repo.fork
                    || github.event.pull_request.user.login == 'dependabot[bot]'))
         env:
-          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
+          CODE_AIO_LLM_API_KEY: ${{ secrets.CODE_AIO_LLM_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${TOKAMAK_API_KEY:-}" ]; then
-            echo "::notice title=Python real-API test disabled::The TOKAMAK_API_KEY repository secret is not configured, so the installed-wheel real API test is disabled. An admin can add the secret to enable it."
+          if [ -z "${CODE_AIO_LLM_API_KEY:-}" ]; then
+            echo "::notice title=Python real-API test disabled::The CODE_AIO_LLM_API_KEY repository secret is not configured, so the installed-wheel real API test is disabled. An admin can add the secret to enable it."
             echo "configured=false" >> "$GITHUB_OUTPUT"
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
@@ -425,10 +425,10 @@ jobs:
                    || github.event.pull_request.user.login == 'dependabot[bot]'))
         shell: pwsh
         env:
-          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
+          CODE_AIO_LLM_API_KEY: ${{ secrets.CODE_AIO_LLM_API_KEY }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:TOKAMAK_API_KEY)) {
-            Write-Output '::notice title=Python real-API test disabled::The TOKAMAK_API_KEY repository secret is not configured, so the installed-wheel real API test is disabled. An admin can add the secret to enable it.'
+          if ([string]::IsNullOrWhiteSpace($env:CODE_AIO_LLM_API_KEY)) {
+            Write-Output '::notice title=Python real-API test disabled::The CODE_AIO_LLM_API_KEY repository secret is not configured, so the installed-wheel real API test is disabled. An admin can add the secret to enable it.'
             'configured=false' >> $env:GITHUB_OUTPUT
           } else {
             'configured=true' >> $env:GITHUB_OUTPUT
@@ -440,8 +440,8 @@ jobs:
           && runner.os != 'Windows'
           && steps.live-preflight-posix.outputs.configured == 'true'
         env:
-          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
-          TOKAMAK_BASE_URL: https://api.tokamak.sh/v1
+          CODE_AIO_LLM_API_KEY: ${{ secrets.CODE_AIO_LLM_API_KEY }}
+          CODE_AIO_LLM_BASE_URL: https://gateway.example/v1
         run: |
           set -euo pipefail
           blackbox_root="$(python -c 'import tempfile; print(tempfile.mkdtemp(prefix="code-aio-sdk-blackbox-live-"))')"
@@ -459,8 +459,8 @@ jobs:
           && steps.live-preflight-windows.outputs.configured == 'true'
         shell: pwsh
         env:
-          TOKAMAK_API_KEY: ${{ secrets.TOKAMAK_API_KEY }}
-          TOKAMAK_BASE_URL: https://api.tokamak.sh/v1
+          CODE_AIO_LLM_API_KEY: ${{ secrets.CODE_AIO_LLM_API_KEY }}
+          CODE_AIO_LLM_BASE_URL: https://gateway.example/v1
         run: |
           $blackboxRoot = (& python -c 'import tempfile; print(tempfile.mkdtemp(prefix="code-aio-sdk-blackbox-live-"))').Trim()
           Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
