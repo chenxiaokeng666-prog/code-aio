@@ -117,7 +117,7 @@ We welcome bug reports, feature ideas, documentation fixes, and plugins.
 - 💡 **Have an idea?** Start a discussion or open a feature request.
 - 🧩 **Built a plugin?** Add the `code-aio-plugin` topic to your repository so others can find it.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. Everyone in the community is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## Safety
 
