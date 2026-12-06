@@ -1042,9 +1042,6 @@ importers:
       '@code-aio/code-aio-timeout':
         specifier: workspace:*
         version: link:../../packages/util/timeout
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../packages/credentials/tokamak-account
       '@code-aio/code-aio-token-meter':
         specifier: workspace:*
         version: link:../../packages/llm/token-meter
@@ -1244,9 +1241,6 @@ importers:
       '@code-aio/code-aio-plugin-manager':
         specifier: workspace:*
         version: link:../../packages/boot/plugin-manager
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../packages/credentials/tokamak-account
       '@code-aio/code-aio-util-file-drag':
         specifier: workspace:*
         version: link:../../packages/util/file-drag
@@ -1358,9 +1352,6 @@ importers:
       '@code-aio/code-aio-skill-office':
         specifier: workspace:*
         version: link:../../packages/skill/skill-office
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../packages/credentials/tokamak-account
       '@code-aio/code-aio-tool-workspace-dependencies':
         specifier: workspace:*
         version: link:../../packages/skill/tool-workspace-dependencies
@@ -1815,25 +1806,6 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
-  packages/api/account-controller:
-    dependencies:
-      zod:
-        specifier: 4.6.6
-        version: 4.6.6
-    devDependencies:
-      '@code-aio/code-aio-agent':
-        specifier: workspace:*
-        version: link:../../core/agent
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../credentials/tokamak-account
-      '@code-aio/code-aio-typert-protocol':
-        specifier: workspace:*
-        version: link:../../typert/protocol
-      '@code-aio/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-
   packages/api/gateway:
     dependencies:
       '@code-aio/code-aio-deque':
@@ -1991,9 +1963,6 @@ importers:
       '@code-aio/code-aio-agent-team':
         specifier: workspace:*
         version: link:../../team/agent-team
-      '@code-aio/code-aio-api-account-controller':
-        specifier: workspace:*
-        version: link:../account-controller
       '@code-aio/code-aio-api-gateway':
         specifier: workspace:*
         version: link:../gateway
@@ -2096,9 +2065,6 @@ importers:
       '@code-aio/code-aio-subagent':
         specifier: workspace:*
         version: link:../../subagent/subagent
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../credentials/tokamak-account
       '@code-aio/code-aio-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
@@ -3116,9 +3082,6 @@ importers:
       '@code-aio/code-aio-system-prompt':
         specifier: workspace:*
         version: link:../../core/system-prompt
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../credentials/tokamak-account
       '@code-aio/code-aio-token-meter':
         specifier: workspace:*
         version: link:../../llm/token-meter
@@ -3453,9 +3416,6 @@ importers:
       '@code-aio/code-aio-agent-tool-presentation':
         specifier: workspace:*
         version: link:../../core/agent-tool-presentation
-      '@code-aio/code-aio-api-account-controller':
-        specifier: workspace:*
-        version: link:../../api/account-controller
       '@code-aio/code-aio-api-job-controller':
         specifier: workspace:*
         version: link:../../api/job-controller
@@ -3540,6 +3500,9 @@ importers:
       '@code-aio/code-aio-client-ui-deliverables':
         specifier: workspace:*
         version: link:../../client/ui-deliverables
+      '@code-aio/code-aio-client-ui-desktop-onboarding':
+        specifier: workspace:*
+        version: link:../../client/ui-desktop-onboarding
       '@code-aio/code-aio-client-ui-directory-picker-browse':
         specifier: workspace:*
         version: link:../../client/ui-directory-picker-browse
@@ -3612,9 +3575,6 @@ importers:
       '@code-aio/code-aio-client-ui-settings':
         specifier: workspace:*
         version: link:../../client/ui-settings
-      '@code-aio/code-aio-client-ui-settings-account':
-        specifier: workspace:*
-        version: link:../../client/ui-settings-account
       '@code-aio/code-aio-client-ui-settings-agent-loop':
         specifier: workspace:*
         version: link:../../client/ui-settings-agent-loop
@@ -4129,9 +4089,6 @@ importers:
       '@code-aio/code-aio-settings':
         specifier: workspace:*
         version: link:../../settings/settings
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../credentials/tokamak-account
       '@code-aio/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
@@ -4985,6 +4942,49 @@ importers:
       react:
         specifier: ^18.2.0
         version: 18.3.1
+
+  packages/client/ui-desktop-onboarding:
+    dependencies:
+      '@code-aio/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@code-aio/code-aio-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@code-aio/code-aio-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@code-aio/code-aio-client-ui-chat':
+        specifier: workspace:*
+        version: link:../ui-chat
+      '@code-aio/code-aio-client-ui-layout':
+        specifier: workspace:*
+        version: link:../ui-layout
+      '@code-aio/code-aio-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@code-aio/code-aio-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@code-aio/code-aio-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
+      '@code-aio/code-aio-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@code-aio/code-aio-settings':
+        specifier: workspace:*
+        version: link:../../settings/settings
+      '@code-aio/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
 
   packages/client/ui-directory-picker-browse:
     devDependencies:
@@ -6349,91 +6349,6 @@ importers:
       react:
         specifier: ^18.2.0
         version: 18.3.1
-
-  packages/client/ui-settings-account:
-    dependencies:
-      '@code-aio/schemastery':
-        specifier: link:../../../vendor/schemastery
-        version: link:../../../vendor/schemastery
-    devDependencies:
-      '@code-aio/code-aio-api-remote-access':
-        specifier: workspace:*
-        version: link:../../api/remote-access
-      '@code-aio/code-aio-api-remotes':
-        specifier: workspace:*
-        version: link:../../api/remotes
-      '@code-aio/code-aio-client-locale':
-        specifier: workspace:*
-        version: link:../locale
-      '@code-aio/code-aio-client-product-analytics':
-        specifier: workspace:*
-        version: link:../product-analytics
-      '@code-aio/code-aio-client-store':
-        specifier: workspace:*
-        version: link:../store
-      '@code-aio/code-aio-client-test-runtime':
-        specifier: workspace:*
-        version: link:../../test-support/client-runtime
-      '@code-aio/code-aio-client-ui-chat':
-        specifier: workspace:*
-        version: link:../ui-chat
-      '@code-aio/code-aio-client-ui-layout':
-        specifier: workspace:*
-        version: link:../ui-layout
-      '@code-aio/code-aio-client-ui-model-selection':
-        specifier: workspace:*
-        version: link:../ui-model-selection
-      '@code-aio/code-aio-client-ui-primitives':
-        specifier: workspace:*
-        version: link:../ui-primitives
-      '@code-aio/code-aio-client-ui-renderer':
-        specifier: workspace:*
-        version: link:../ui-renderer
-      '@code-aio/code-aio-client-ui-settings':
-        specifier: workspace:*
-        version: link:../ui-settings
-      '@code-aio/code-aio-client-ui-settings-models':
-        specifier: workspace:*
-        version: link:../ui-settings-models
-      '@code-aio/code-aio-client-ui-sidebar-browser':
-        specifier: workspace:*
-        version: link:../ui-sidebar-browser
-      '@code-aio/code-aio-client-ui-sidebar-right':
-        specifier: workspace:*
-        version: link:../ui-sidebar-right
-      '@code-aio/code-aio-client-ui-slots':
-        specifier: workspace:*
-        version: link:../ui-slots
-      '@code-aio/code-aio-client-ui-theme':
-        specifier: workspace:*
-        version: link:../ui-theme
-      '@code-aio/code-aio-host-webserver':
-        specifier: workspace:*
-        version: link:../../host/webserver
-      '@code-aio/code-aio-settings':
-        specifier: workspace:*
-        version: link:../../settings/settings
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../credentials/tokamak-account
-      '@code-aio/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-      '@testing-library/react':
-        specifier: ^16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@types/big.js':
-        specifier: ^6.2.2
-        version: 6.2.2
-      big.js:
-        specifier: ^7.0.1
-        version: 7.0.1
-      react:
-        specifier: ^18.2.0
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.2.0
-        version: 18.3.1(react@18.3.1)
 
   packages/client/ui-settings-agent-loop:
     devDependencies:
@@ -8895,40 +8810,6 @@ importers:
       '@code-aio/code-aio-launch-environment':
         specifier: workspace:*
         version: link:../../util/launch-environment
-      '@code-aio/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-
-  packages/credentials/tokamak-account:
-    dependencies:
-      '@code-aio/schemastery':
-        specifier: link:../../../vendor/schemastery
-        version: link:../../../vendor/schemastery
-      zod:
-        specifier: 4.6.6
-        version: 4.6.6
-    devDependencies:
-      '@code-aio/code-aio-agent':
-        specifier: workspace:*
-        version: link:../../core/agent
-      '@code-aio/code-aio-authorization':
-        specifier: workspace:*
-        version: link:../authorization
-      '@code-aio/code-aio-brand':
-        specifier: workspace:*
-        version: link:../../util/brand
-      '@code-aio/code-aio-credentials':
-        specifier: workspace:*
-        version: link:../credentials
-      '@code-aio/code-aio-host-webserver':
-        specifier: workspace:*
-        version: link:../../host/webserver
-      '@code-aio/code-aio-llm':
-        specifier: workspace:*
-        version: link:../../llm/llm
-      '@code-aio/code-aio-util-values':
-        specifier: workspace:*
-        version: link:../../util/values
       '@code-aio/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
@@ -18378,9 +18259,6 @@ importers:
       '@code-aio/code-aio-system-prompt':
         specifier: workspace:*
         version: link:../../core/system-prompt
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../credentials/tokamak-account
       '@code-aio/code-aio-tool-executor-native':
         specifier: workspace:*
         version: link:../../core/tool-executor-native
@@ -18780,9 +18658,6 @@ importers:
       '@code-aio/code-aio-time-context':
         specifier: workspace:*
         version: link:../../packages/context/time-context
-      '@code-aio/code-aio-tokamak':
-        specifier: workspace:*
-        version: link:../tokamak
       '@code-aio/code-aio-tool-fs':
         specifier: workspace:*
         version: link:../../packages/fs/tool-fs
@@ -18923,46 +18798,6 @@ importers:
       '@code-aio/schemastery':
         specifier: link:../../vendor/schemastery
         version: link:../../vendor/schemastery
-
-  plugins/tokamak:
-    dependencies:
-      '@code-aio/code-aio-credentials':
-        specifier: workspace:*
-        version: link:../../packages/credentials/credentials
-      '@code-aio/code-aio-launch-environment':
-        specifier: workspace:*
-        version: link:../../packages/util/launch-environment
-      '@code-aio/code-aio-llm':
-        specifier: workspace:*
-        version: link:../../packages/llm/llm
-      '@code-aio/code-aio-plugin-api':
-        specifier: workspace:*
-        version: link:../plugin-api
-      '@code-aio/code-aio-tools':
-        specifier: workspace:*
-        version: link:../../packages/core/tools
-    devDependencies:
-      '@code-aio/code-aio-agent':
-        specifier: workspace:*
-        version: link:../../packages/core/agent
-      '@code-aio/code-aio-attachment':
-        specifier: workspace:*
-        version: link:../../packages/attachment/attachment
-      '@code-aio/code-aio-experimental-speech-to-text':
-        specifier: workspace:*
-        version: link:../../packages/experimental/speech-to-text
-      '@code-aio/code-aio-fs':
-        specifier: workspace:*
-        version: link:../../packages/fs/fs
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../packages/credentials/tokamak-account
-      '@code-aio/code-aio-working-directory':
-        specifier: workspace:*
-        version: link:../../packages/session/working-directory
-      '@code-aio/cordis':
-        specifier: workspace:~
-        version: link:../../vendor/cordis
 
   plugins/wall-of-quotes:
     dependencies:
@@ -19281,9 +19116,6 @@ importers:
       '@code-aio/code-aio-timeout':
         specifier: workspace:*
         version: link:../../packages/util/timeout
-      '@code-aio/code-aio-tokamak-account':
-        specifier: workspace:*
-        version: link:../../packages/credentials/tokamak-account
       '@code-aio/code-aio-token-meter':
         specifier: workspace:*
         version: link:../../packages/llm/token-meter
@@ -23121,9 +22953,6 @@ packages:
   '@types/babel__traverse@7.28.0':
     resolution: {integrity: sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q==}
 
-  '@types/big.js@6.2.2':
-    resolution: {integrity: sha512-e2cOW9YlVzFY2iScnGBBkplKsrn2CsObHQ2Hiw4V1sSyiGbgWL8IyqE3zFi1Pt5o1pdAtYkDAIsF3KKUPjdzaA==}
-
   '@types/body-parser@1.19.6':
     resolution: {integrity: sha512-HLFeCYgz89uk22N5Qg3dvGvsv46B8GLvKKo1zKG4NybA8U2DiEO3w9lqGg29t/tfLRJpJ6iQxnVw4OnB7MoM9g==}
 
@@ -23977,9 +23806,6 @@ packages:
   big-integer@1.6.52:
     resolution: {integrity: sha512-QxD8cf2eVqJOOz63z6JIN9BzvVs/dlySa5HGSBH5xtR8dPteIRQnBxxKqkNTiT6jbDTF6jAfrd4oMcND9RGbQg==}
     engines: {node: '>=0.6'}
-
-  big.js@7.0.1:
-    resolution: {integrity: sha512-iFgV784tD8kq4ccF1xtNMZnXeZzVuXWWM+ERFzKQjv+A5G9HC8CY3DuV45vgzFFcW+u2tIvmF95+AzWgs6BjCg==}
 
   bignumber.js@9.3.1:
     resolution: {integrity: sha512-Ko0uX15oIUS7wJ3Rb30Fs6SkVbLmPBAKdlm7q9+ak9bbIeFf0MwuBsQV6z7+X768/cHsfg+WlysDWJcmthjsjQ==}
@@ -31305,8 +31131,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.7
 
-  '@types/big.js@6.2.2': {}
-
   '@types/body-parser@1.19.6':
     dependencies:
       '@types/connect': 3.4.38
@@ -32274,8 +32098,6 @@ snapshots:
       require-from-string: 2.0.2
 
   big-integer@1.6.52: {}
-
-  big.js@7.0.1: {}
 
   bignumber.js@9.3.1: {}
 
