@@ -125,7 +125,7 @@ Code AIO is **experimental developer-preview software**. It can run model-genera
 
 ## Acknowledgements
 
-Code AIO builds on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI and on changes to it by Menlo Research. It is powered by [Cordis](https://github.com/cordiverse/cordis). Thanks to everyone who contributed to these projects.
+Code AIO builds on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI. It is powered by [Cordis](https://github.com/cordiverse/cordis). Thanks to everyone who contributed to these projects.
 
 If you use Code AIO in research, please cite the upstream project:
 
@@ -143,4 +143,4 @@ If you use Code AIO in research, please cite the upstream project:
 
 Code AIO is released under the [MIT License](LICENSE).
 
-The original DeepSeek Harness is Copyright (c) 2026 DeepSeek. Menlo Research's changes are Copyright (c) 2026 Menlo Research. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists third-party dependencies and their licenses.
+See [LICENSE](LICENSE) for the full copyright notices. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists third-party dependencies and their licenses.
